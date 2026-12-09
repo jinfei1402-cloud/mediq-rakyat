@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MediQ-Rakyat v4.2 | Hospital Sultanah Bahiyah</title>
+<title>MediQ-Rakyat v4.95 | Hospital Sultanah Bahiyah</title>
 <style>
 :root{
   --navy:#071b36; --navy2:#0e325c; --blue:#1677e8; --cyan:#1ecad3;
@@ -46,7 +46,7 @@ button,input,select,textarea{font:inherit}
 .account-box{background:#f8fafc;border:1px solid var(--line);border-radius:14px;padding:15px}
 .account-box label{display:block;font-size:11px;font-weight:750;color:#334155;margin-bottom:5px}
 .account-box select,.account-box input{width:100%;border:1px solid #cbd5e1;border-radius:10px;padding:9px 12px;background:#fff;color:var(--ink);font-size:12px;outline:none;margin-bottom:10px}
-.demo-disclaimer{background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:10px 12px;font-size:11px;color:#92400e;line-height:1.45}
+.demo-disclaimer{background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:10px 12px;font-size:11px;color:#92400e;line-height:1.45;display:flex;flex-direction:column;gap:8px}
 
 /* MAIN APP LAYOUT */
 .app{max-width:1320px;margin:16px auto;padding:0 16px;display:grid;grid-template-columns:256px minmax(0,1fr);gap:18px;align-items:start}
@@ -76,7 +76,7 @@ button,input,select,textarea{font:inherit}
 .avatar{width:32px;height:32px;border-radius:50%;background:#dff6f5;color:#087d86;display:grid;place-items:center;font-weight:800;font-size:12px;flex-shrink:0}
 .user small{display:block;color:var(--muted);font-size:10px}
 .logout-top-btn{border:1px solid #fecaca;background:#fef2f2;color:#dc2626;padding:7px 12px;border-radius:10px;font-size:12px;font-weight:750;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:.15s}
-.logout-top-btn:hover{background:#dc2626;color:#fff}
+.logout-top-btn:hover{background:var(--red);color:#fff}
 
 /* COMPONENTS */
 .hero{background:linear-gradient(115deg,#082447,#0e4d78 65%,#087f91);color:#fff;border-radius:20px;padding:22px 26px;position:relative;overflow:hidden;box-shadow:var(--shadow)}
@@ -87,23 +87,25 @@ button,input,select,textarea{font:inherit}
 .hero p{font-size:12.5px;line-height:1.55;color:#c5d9e9;margin:0 0 14px}
 .hero-actions{display:flex;gap:8px;flex-wrap:wrap}
 .btn{border:0;border-radius:10px;padding:9px 14px;font-size:12px;font-weight:750;cursor:pointer;transition:.15s;display:inline-flex;align-items:center;gap:6px}
-.btn:hover{transform:translateY(-1px);filter:brightness(1.03)}
+.btn:hover:not(:disabled){transform:translateY(-1px);filter:brightness(1.03)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
 .btn-primary{background:linear-gradient(100deg,#22d3d5,#268af4);color:#052443;box-shadow:0 4px 12px rgba(22,165,197,.22)}
 .btn-white{background:#fff;color:#0b3a60}
 .btn-outline{background:#fff;border:1px solid var(--line);color:var(--ink)}
 .btn-green{background:var(--green);color:#fff}
 .btn-amber{background:var(--amber);color:#fff}
 .btn-red{background:var(--red);color:#fff}
+.btn-confirm-cancel{background:#991b1b;color:#fff;box-shadow:0 0 0 2px rgba(239,68,68,.35)}
 .btn-dark{background:var(--navy);color:#fff}
 .btn-sm{padding:6px 10px;font-size:11px;border-radius:8px}
 
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:14px 0}
 .stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow);display:flex;flex-direction:column;justify-content:space-between;min-height:92px}
 .stat span{font-size:11px;color:var(--muted);display:block;font-weight:600}
-.stat strong{display:block;font-size:21px;margin:4px 0 2px;color:var(--navy)}
+.stat strong{display:block;font-size:20px;margin:4px 0 2px;color:var(--navy)}
 .stat small{font-size:11px;font-weight:600}
 
-.grid-2{display:grid;grid-template-columns:1.1fr .9fr;gap:14px;margin-top:14px;align-items:stretch}
+.grid-2{display:grid;grid-template-columns:1fr 1.1fr;gap:14px;margin-top:14px;align-items:stretch}
 .grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:10px;align-items:stretch}
 .panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow);display:flex;flex-direction:column}
 .panel h3{font-size:14.5px;margin:0 0 10px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
@@ -137,6 +139,9 @@ button,input,select,textarea{font:inherit}
 .st-cancelled,.st-missed{background:var(--red-bg);color:#b91c1c}
 .st-serving{background:#e0f2fe;color:#0369a1}
 .gender-tag{display:inline-block;padding:2px 7px;border-radius:999px;font-size:10px;font-weight:700;background:#eef2ff;color:#3730a3}
+.sev-tag-mild{display:inline-block;padding:2px 8px;border-radius:999px;font-size:10px;font-weight:800;background:var(--green-bg);color:#047857;border:1px solid #a7f3d0}
+.sev-tag-mod{display:inline-block;padding:2px 8px;border-radius:999px;font-size:10px;font-weight:800;background:var(--amber-bg);color:#b45309;border:1px solid #fde68a}
+.sev-tag-sev{display:inline-block;padding:2px 8px;border-radius:999px;font-size:10px;font-weight:800;background:var(--red-bg);color:#b91c1c;border:1px solid #fecaca}
 
 /* FEATURES & LISTS */
 .features{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
@@ -146,24 +151,36 @@ button,input,select,textarea{font:inherit}
 .feature b{display:block;font-size:12px}
 .feature small{display:block;color:var(--muted);font-size:10px;line-height:1.35;margin-top:3px}
 
-.list-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid var(--line)}
+.list-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid var(--line);flex-wrap:wrap}
 .list-row:first-child{border-top:0;padding-top:0}
 .datebox{width:42px;height:46px;border-radius:10px;background:#eaf5ff;color:#1269b6;display:grid;place-items:center;font-size:11px;font-weight:800;text-align:center;flex-shrink:0;line-height:1.2}
 
 /* QUEUE CARD & MULTI-QUEUE */
-.queue-card{background:linear-gradient(130deg,#eafaff,#eff5ff);border:1px solid #cde4f7;border-radius:14px;padding:15px}
-.queue-number{font-size:30px;font-weight:900;color:#0c4777;margin:4px 0}
+.queue-card{background:linear-gradient(130deg,#eafaff,#eff5ff);border:1px solid #cde4f7;border-radius:14px;padding:14px 15px;cursor:pointer;transition:.15s}
+.queue-card:hover{border-color:#7dd3fc}
+.queue-card.selected-mini{border-color:var(--blue);box-shadow:0 0 0 2px rgba(22,119,232,.12)}
+.queue-number{font-size:28px;font-weight:900;color:#0c4777;margin:4px 0}
 .progress{height:8px;background:#d8e8f1;border-radius:10px;overflow:hidden}
 .progress i{display:block;height:100%;background:linear-gradient(90deg,#21c9c8,#2787ee);border-radius:10px;transition:width .3s}
 
+.dash-queue-stack{display:flex;flex-direction:column;gap:10px}
 .multi-queue-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:12px;margin:12px 0}
 .q-item-card{border:1.5px solid var(--line);background:#f9fcff;border-radius:14px;padding:14px;transition:.15s;cursor:pointer}
 .q-item-card.selected{border-color:var(--blue);background:#eff6ff;box-shadow:0 0 0 2px rgba(22,119,232,.12)}
 
+.checkin-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:12px;margin-top:12px}
+.ci-person-card{border:1.5px solid var(--line);background:#f9fcff;border-radius:14px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.ci-person-card.checked{border-color:#6ee7b7;background:#f0fdf4}
+
 .triage-box{border-radius:12px;padding:12px 14px;margin:10px 0;border:1px solid var(--line);line-height:1.55;font-size:12px}
 .triage-green{background:var(--green-bg);border-color:#a7f3d0;color:#065f46}
 .triage-yellow{background:var(--amber-bg);border-color:#fde68a;color:#92400e}
-.triage-red{background:var(--red-bg);border-color:#fecaca;color:#991b1b}
+.triage-red{background:var(--red-bg);border-color:#fca5a5;color:#991b1b}
+
+/* PHARMACY TICKETS */
+.pharm-ticket-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:12px;margin-top:14px}
+.pharm-card{border:1.5px solid #bae6fd;background:linear-gradient(135deg,#f0f9ff,#f8fafc);border-radius:14px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.pharm-card.collected{border-color:#a7f3d0;background:#f0fdf4;opacity:.9}
 
 /* MOCK INDOOR MAP */
 .map-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;background:#f8fbff;border:1.5px dashed #93c5fd;border-radius:14px;padding:14px;margin-top:10px}
@@ -179,8 +196,8 @@ button,input,select,textarea{font:inherit}
 .field input,.field select{width:100%;border:1px solid #cbd5e1;border-radius:10px;padding:9px 12px;background:#fff;color:var(--ink);font-size:12px;outline:none}
 .field input:focus,.field select:focus{border-color:var(--blue);box-shadow:0 0 0 2px rgba(22,119,232,.12)}
 .wide{grid-column:1/-1}
-.slot-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin-top:6px}
-.slot{border:1px solid #cbd5e1;background:#fff;padding:8px;border-radius:9px;font-size:11px;font-weight:700;cursor:pointer;text-align:center}
+.slot-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;margin-top:6px}
+.slot{border:1px solid #cbd5e1;background:#fff;padding:8px 10px;border-radius:9px;font-size:11px;font-weight:700;cursor:pointer;text-align:center}
 .slot.selected{background:var(--blue);color:#fff;border-color:var(--blue)}
 .slot.full{background:#f1f5f9;color:#94a3b8;border-color:#e2e8f0;cursor:not-allowed;text-decoration:line-through}
 
@@ -201,7 +218,8 @@ tr:hover td{background:#fafcff}
 
 .notice{background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:10px 14px;font-size:11px;line-height:1.5;color:#92400e;margin:10px 0}
 .info-box{background:#eff6ff;border:1px solid #bfdbfe;border-radius:12px;padding:11px 14px;font-size:12px;line-height:1.5;color:#1e40af;margin:10px 0}
-.qr{width:92px;height:92px;background:repeating-conic-gradient(#0f172a 0% 25%,#fff 0% 50%) 50%/12px 12px;border:6px solid #fff;outline:1px solid #cbd5e1;border-radius:8px;flex-shrink:0}
+.emergency-lock-box{background:#fef2f2;border:1.5px solid #f87171;border-radius:12px;padding:12px 14px;font-size:12px;line-height:1.55;color:#991b1b;margin:10px 0}
+.qr{width:76px;height:76px;background:repeating-conic-gradient(#0f172a 0% 25%,#fff 0% 50%) 50%/10px 10px;border:5px solid #fff;outline:1px solid #cbd5e1;border-radius:8px;flex-shrink:0}
 .toast{position:fixed;bottom:20px;right:20px;background:var(--navy);color:#fff;padding:11px 16px;border-radius:12px;font-size:12px;font-weight:600;box-shadow:0 12px 28px rgba(0,0,0,.22);z-index:999;animation:fadeIn .2s}
 @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 
@@ -270,14 +288,14 @@ tr:hover td{background:#fafcff}
 
         <div id="patientLoginBox" class="account-box">
           <label data-i18n="pLoginNameLbl">2. Masukkan Nama Penuh Pesakit:</label>
-          <input id="patientLoginName" data-i18n-ph="pLoginNamePh" placeholder="Contoh: Ainaa Afiqah">
+          <input id="patientLoginName" data-i18n-ph="pLoginNamePh" placeholder="Contoh: HO JIN FEI">
           <label data-i18n="pLoginGenderLbl">Jantina Pesakit:</label>
           <select id="patientLoginGender">
             <option value="female" data-i18n="genFemaleOpt">Perempuan</option>
             <option value="male" data-i18n="genMaleOpt">Lelaki</option>
           </select>
-          <label data-i18n="pLoginIcLbl">No. Kad Pengenalan / IC:</label>
-          <input id="patientLoginIc" placeholder="020514-02-5432">
+          <label data-i18n="pLoginIcLbl">No. Kad Pengenalan / IC (Pilihan / Auto):</label>
+          <input id="patientLoginIc" data-i18n-ph="pLoginIcPh" placeholder="Boleh kosong (auto-jana)">
           <button class="btn btn-primary" style="width:100%;justify-content:center;padding:11px;font-size:13px" onclick="loginPatient()">
             <span data-i18n="btnEnterPortal">Log Masuk ke Portal</span> →
           </button>
@@ -293,7 +311,10 @@ tr:hover td{background:#fafcff}
       </div>
 
       <div class="demo-disclaimer">
-        <b data-i18n="demoNoteTitle">Nota Prototaip:</b> <span data-i18n="demoNoteText">Pesakit perlu log masuk dahulu sebelum profil dan rekod dipaparkan. Akaun kakitangan & pentadbir disediakan sebagai sampel demo.</span>
+        <div><b data-i18n="demoNoteTitle">Nota Prototaip:</b> <span data-i18n="demoNoteText">Gejala ringan diluluskan automatik oleh AI manakala sederhana menunggu Admin.</span></div>
+        <div>
+          <button type="button" class="btn btn-outline btn-sm" onclick="resetDemoStorage()" data-i18n="btnResetDemo"></button>
+        </div>
       </div>
     </div>
   </div>
@@ -323,7 +344,7 @@ tr:hover td{background:#fafcff}
         <nav class="nav">
           <button class="active" data-target="p-dashboard"><span class="ico">⌂</span><span data-i18n="navDash">Dashboard</span></button>
           <button data-target="p-booking"><span class="ico">＋</span><span data-i18n="navBook">Tempah Temujanji</span></button>
-          <button data-target="p-appointments"><span class="ico">▦</span><span data-i18n="navMyAppt">Temujanji Saya</span><span class="badge" id="pApptBadge">1</span></button>
+          <button data-target="p-appointments"><span class="ico">▦</span><span data-i18n="navMyAppt">Temujanji Saya</span><span class="badge" id="pApptBadge">0</span></button>
           <button data-target="p-checkin"><span class="ico">✓</span><span data-i18n="navCheckin">Digital Check-in</span></button>
           <button data-target="p-queue"><span class="ico">◷</span><span data-i18n="navQueue">Giliran Maya</span></button>
           <button data-target="p-crowd"><span class="ico">🏥</span><span data-i18n="navInfo">Info & Kesesakan</span></button>
@@ -349,7 +370,7 @@ tr:hover td{background:#fafcff}
         <div class="nav-label" data-i18n="menuAdmin">Pengurusan Hospital</div>
         <nav class="nav">
           <button class="active" data-target="a-dashboard"><span class="ico">📊</span><span data-i18n="aNavDash">Dashboard Pengurusan</span></button>
-          <button data-target="a-appointments"><span class="ico">📅</span><span data-i18n="aNavAppt">Kelulusan Temujanji</span><span class="badge" id="hPendingBadge">1</span></button>
+          <button data-target="a-appointments"><span class="ico">📅</span><span data-i18n="aNavAppt">Kelulusan Temujanji</span><span class="badge" id="hPendingBadge">0</span></button>
           <button data-target="a-crowd"><span class="ico">🚦</span><span data-i18n="aNavCrowd">Kawalan Kesesakan</span></button>
           <button data-target="a-staff"><span class="ico">👩‍⚕️</span><span data-i18n="aNavStaff">Jadual Staf & Kaunter</span></button>
           <button data-target="a-reports"><span class="ico">📈</span><span data-i18n="aNavReports">Laporan & Analitik</span></button>
@@ -388,6 +409,8 @@ tr:hover td{background:#fafcff}
           </div>
         </div>
 
+        <button type="button" class="btn btn-outline btn-sm" onclick="resetDemoStorage()" data-i18n="btnResetDemo"></button>
+
         <button class="logout-top-btn" onclick="logout()">
           ⏻ <span data-i18n="btnLogoutShort">Log Keluar</span>
         </button>
@@ -412,18 +435,8 @@ tr:hover td{background:#fafcff}
       <div class="stats">
         <div class="stat">
           <span data-i18n="statNextAppt">Temujanji Seterusnya</span>
-          <strong id="dashNextDate">07 Dec 2026</strong>
+          <strong id="dashNextDate">-</strong>
           <small style="color:var(--green)" id="dashNextDept"></small>
-        </div>
-        <div class="stat">
-          <span data-i18n="statQueue">Nombor Giliran Aktif</span>
-          <strong id="dashQueueNum"></strong>
-          <small style="color:var(--blue)" id="dashQueueAhead"></small>
-        </div>
-        <div class="stat">
-          <span data-i18n="statWait">Anggaran Masa Menunggu</span>
-          <strong id="dashWaitTime">36 min</strong>
-          <small style="color:var(--muted)" id="dashCounterSmall"></small>
         </div>
       </div>
 
@@ -435,10 +448,9 @@ tr:hover td{background:#fafcff}
         <div class="grid-3" id="dashCrowdCards"></div>
       </div>
 
-      <!-- 4快捷入口卡片：第3个已替换为药房服务 -->
       <div class="features">
         <button class="feature" onclick="navTo('p-booking')"><div class="ficon">📅</div><b data-i18n="qaBook">Tempah Temujanji</b><small data-i18n="qaBookSub">Carian gejala, laluan klinik & slot</small></button>
-        <button class="feature" onclick="navTo('p-checkin')"><div class="ficon">📲</div><b data-i18n="qaCheckin">Digital Check-in</b><small data-i18n="qaCheckinSub">Belum tiba / Check-in / Batal</small></button>
+        <button class="feature" onclick="navTo('p-checkin')"><div class="ficon">📲</div><b data-i18n="qaCheckin">Digital Check-in</b><small data-i18n="qaCheckinSub">Sokong berbilang orang / keluarga</small></button>
         <button class="feature" onclick="navTo('p-pharmacy')"><div class="ficon">💊</div><b data-i18n="qaPharm">Perkhidmatan Farmasi</b><small data-i18n="qaPharmSub">Temujanji ambil ubat ulangan</small></button>
         <button class="feature" onclick="navTo('p-navigation')"><div class="ficon">🗺️</div><b data-i18n="navMap">Peta Dalaman Hospital</b><small data-i18n="qaMapSub">Panduan arah klinik & farmasi</small></button>
       </div>
@@ -450,18 +462,7 @@ tr:hover td{background:#fafcff}
         </div>
         <div class="panel">
           <h3>◷ <span data-i18n="queueSnapTitle">Ringkasan Giliran Semasa</span></h3>
-          <div class="queue-card">
-            <div style="display:flex;justify-content:space-between;font-size:11px;color:#475569;gap:8px">
-              <span id="dashQueueDeptCounter"></span>
-              <span id="dashServingNow"></span>
-            </div>
-            <div class="queue-number" id="dashCardQueue">A024</div>
-            <div class="progress"><i id="dashProgress" style="width:65%"></i></div>
-            <div style="display:flex;justify-content:space-between;font-size:11px;color:#475569;margin-top:8px">
-              <span id="dashAheadText"></span>
-              <b id="dashWaitText">~36 min</b>
-            </div>
-          </div>
+          <div id="dashQueueStack" class="dash-queue-stack"></div>
           <button class="btn btn-primary" style="width:100%;margin-top:12px;justify-content:center" onclick="navTo('p-queue')" data-i18n="btnOpenFullQueue">🎟️ Buka Giliran Maya Penuh →</button>
         </div>
       </div>
@@ -485,8 +486,8 @@ tr:hover td{background:#fafcff}
           <h3>🔎 <span data-i18n="smartSearchTitle"></span></h3>
           <div style="display:flex;gap:8px;flex-wrap:wrap">
             <input id="symptomSearchInput" style="flex:1;min-width:220px;border:1px solid #cbd5e1;border-radius:10px;padding:9px 12px;font-size:12px"
-              data-i18n-ph="smartSearchPh" placeholder="" onkeyup="evaluateTriageRules()">
-            <button type="button" class="btn btn-dark btn-sm" onclick="evaluateTriageRules()" data-i18n="btnSearchSym"></button>
+              data-i18n-ph="smartSearchPh" placeholder="" onkeyup="onSeverityInputChange()">
+            <button type="button" class="btn btn-dark btn-sm" onclick="onSeverityInputChange()" data-i18n="btnSearchSym"></button>
           </div>
 
           <div style="margin-top:10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap">
@@ -497,6 +498,7 @@ tr:hover td{background:#fafcff}
           </div>
 
           <div id="aiTriageResult" class="triage-box triage-green"></div>
+          <div id="emergencyLockNotice" class="emergency-lock-box hidden"></div>
         </div>
 
         <div class="panel" style="margin-bottom:14px">
@@ -550,7 +552,7 @@ tr:hover td{background:#fafcff}
         <div class="form-grid">
           <div class="field">
             <label data-i18n="lblBookingPatientName"></label>
-            <input id="bkPatientName" oninput="syncManualBookingName(); evaluateTriageRules()" placeholder="">
+            <input id="bkPatientName" oninput="syncManualBookingName(); renderBookingPreview()" placeholder="">
           </div>
 
           <div class="field">
@@ -560,12 +562,18 @@ tr:hover td{background:#fafcff}
 
           <div class="field">
             <label data-i18n="lblSelectDept"></label>
-            <select id="bkDept" onchange="populateDoctorOptions(); evaluateTriageRules()"></select>
+            <select id="bkDept" onchange="populateDoctorOptions(); renderBookingPreview()"></select>
+          </div>
+
+          <div class="field">
+            <label data-i18n="lblSeverityLevel"></label>
+            <select id="bkSeveritySelect" onchange="onManualSeveritySelect()"></select>
+            <small id="sevHintText" class="muted" style="display:block;margin-top:4px"></small>
           </div>
 
           <div class="field">
             <label data-i18n="lblPatientGender"></label>
-            <select id="bkPatientGender" onchange="evaluateTriageRules()">
+            <select id="bkPatientGender" onchange="renderBookingPreview()">
               <option value="female" data-i18n="genFemaleOpt"></option>
               <option value="male" data-i18n="genMaleOpt"></option>
             </select>
@@ -573,41 +581,34 @@ tr:hover td{background:#fafcff}
 
           <div class="field">
             <label data-i18n="lblDoctorPref"></label>
-            <select id="bkDoctorPref" onchange="populateDoctorOptions(); evaluateTriageRules()"></select>
+            <select id="bkDoctorPref" onchange="populateDoctorOptions(); renderBookingPreview()"></select>
           </div>
 
           <div class="field">
             <label data-i18n="lblMatchedDoctor"></label>
-            <select id="bkDoctorSelect" onchange="evaluateTriageRules()"></select>
+            <select id="bkDoctorSelect" onchange="renderBookingPreview()"></select>
             <small id="docMatchStatus" class="muted" style="display:block;margin-top:4px"></small>
           </div>
 
           <div class="field">
             <label data-i18n="lblSelectDate"></label>
-            <input type="date" id="bkDate" value="2026-12-07">
+            <input type="date" id="bkDate" value="2026-12-10" onchange="renderSlotGrid(); renderBookingPreview()">
           </div>
 
           <div class="field wide">
             <label data-i18n="lblSelectSlot"></label>
-            <div class="slot-grid" id="slotGrid">
-              <button type="button" class="slot" onclick="selectSlot(this,'08:30 AM')">08:30 AM</button>
-              <button type="button" class="slot full" disabled>09:30 AM (<span data-i18n="slotFull"></span>)</button>
-              <button type="button" class="slot selected" onclick="selectSlot(this,'10:30 AM')">10:30 AM</button>
-              <button type="button" class="slot" onclick="selectSlot(this,'11:30 AM')">11:30 AM</button>
-              <button type="button" class="slot full" disabled>02:00 PM (<span data-i18n="slotFull"></span>)</button>
-              <button type="button" class="slot" onclick="selectSlot(this,'03:00 PM')">03:00 PM</button>
-            </div>
+            <div class="slot-grid" id="slotGrid"></div>
           </div>
 
           <div class="field wide">
             <label data-i18n="lblReason"></label>
-            <input id="bkReason" data-i18n-ph="reasonPh" placeholder="" onkeyup="evaluateTriageRules()">
+            <input id="bkReason" data-i18n-ph="reasonPh" placeholder="" onkeyup="onSeverityInputChange()">
           </div>
         </div>
 
         <div id="precheckPreviewBox" class="info-box"></div>
 
-        <button class="btn btn-primary" onclick="submitBooking()" data-i18n="btnSubmitBooking"></button>
+        <button id="btnSubmitBooking" class="btn btn-primary" onclick="submitBooking()" data-i18n="btnSubmitBooking"></button>
         <div id="bookingReceipt" class="info-box hidden" style="margin-top:14px"></div>
       </div>
     </section>
@@ -630,15 +631,15 @@ tr:hover td{background:#fafcff}
           <div class="form-grid" style="margin:10px 0">
             <div class="field">
               <label data-i18n="lblNewDate"></label>
-              <input type="date" id="reschedDate" value="2026-12-09">
+              <input type="date" id="reschedDate" value="2026-12-11">
             </div>
             <div class="field">
               <label data-i18n="lblNewTime"></label>
               <select id="reschedTime">
-                <option value="08:30 AM">08:30 AM</option>
-                <option value="10:30 AM">10:30 AM</option>
-                <option value="11:30 AM">11:30 AM</option>
-                <option value="03:00 PM">03:00 PM</option>
+                <option value="08:00 AM – 09:00 AM">08:00 AM – 09:00 AM</option>
+                <option value="10:00 AM – 11:00 AM">10:00 AM – 11:00 AM</option>
+                <option value="11:00 AM – 12:00 PM">11:00 AM – 12:00 PM</option>
+                <option value="03:00 PM – 04:00 PM">03:00 PM – 04:00 PM</option>
               </select>
             </div>
           </div>
@@ -652,32 +653,16 @@ tr:hover td{background:#fafcff}
       </div>
     </section>
 
-    <!-- DIGITAL CHECK-IN -->
+    <!-- DIGITAL CHECK-IN (ONLY APPROVED APPOINTMENTS) -->
     <section id="p-checkin" class="page">
       <div class="page-card">
         <div class="eyebrow" data-i18n="ciEyebrow"></div>
         <h2 data-i18n="ciTitle"></h2>
         <p class="muted" data-i18n="ciSub"></p>
 
-        <div class="grid-2">
-          <div class="panel" style="background:#f8fbff">
-            <h3 data-i18n="ciStep1"></h3>
-            <div class="info-box" style="margin-top:0" id="patientCheckinInfoBox"></div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap">
-              <button class="btn btn-primary" onclick="updatePatientArrival('Checked-in')" data-i18n="btnArrivedCheckin"></button>
-              <button class="btn btn-amber" onclick="updatePatientArrival('Not Arrived')" data-i18n="btnNotArrived"></button>
-              <button class="btn btn-red" onclick="updatePatientArrival('Cancelled')" data-i18n="btnCancelAttend"></button>
-            </div>
-          </div>
+        <div class="info-box" id="ciMultiSummaryBox"></div>
 
-          <div class="panel" style="text-align:center">
-            <h3 style="justify-content:center" data-i18n="ciStep2"></h3>
-            <div style="display:flex;justify-content:center;margin:10px 0"><div class="qr"></div></div>
-            <div style="font-size:12px;color:var(--muted)" data-i18n="ciQueueLbl"></div>
-            <div style="font-size:32px;font-weight:900;color:var(--blue)" id="ciQueueDisplay">-</div>
-            <div style="font-size:12px;font-weight:700" id="ciDeptCounter"></div>
-          </div>
-        </div>
+        <div class="checkin-grid" id="multiCheckinGrid"></div>
       </div>
     </section>
 
@@ -695,39 +680,39 @@ tr:hover td{background:#fafcff}
           <div class="multi-queue-grid" id="multiQueueCardsGrid"></div>
         </div>
 
-        <div class="queue-card" style="margin-top:12px">
+        <div id="vqDetailCard" class="queue-card" style="margin-top:12px">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
             <div>
-              <span style="font-size:11px;font-weight:800;color:var(--blue)" id="vqHeaderDept"></span>
-              <div class="queue-number" id="vqNumber">A024</div>
-              <div style="font-size:12px;font-weight:700" id="vqPatientNameLine"></div>
+              <span style="font-size:11px;font-weight:800;color:var(--blue)" id="vqHeaderDept">-</span>
+              <div class="queue-number" id="vqNumber">-</div>
+              <div style="font-size:12px;font-weight:700" id="vqPatientNameLine">-</div>
             </div>
             <div style="text-align:right">
-              <span class="status-pill st-waiting" id="vqStatusPill"></span>
-              <div style="font-size:11px;color:var(--muted);margin-top:6px"><span data-i18n="lblLastUpdate"></span> <b id="vqUpdated"></b></div>
+              <span class="status-pill st-waiting" id="vqStatusPill">-</span>
+              <div style="font-size:11px;color:var(--muted);margin-top:6px"><span data-i18n="lblLastUpdate"></span> <b id="vqUpdated">-</b></div>
             </div>
           </div>
 
-          <div class="progress" style="margin:12px 0"><i id="vqProgress" style="width:65%"></i></div>
+          <div class="progress" style="margin:12px 0"><i id="vqProgress" style="width:0%"></i></div>
 
           <div class="stats" style="margin:10px 0">
-            <div class="stat"><span data-i18n="lblCurrentServing"></span><strong id="vqServing">A012</strong></div>
-            <div class="stat"><span data-i18n="lblPatientsAhead"></span><strong id="vqAhead">12</strong></div>
-            <div class="stat"><span data-i18n="lblEstWait"></span><strong id="vqWait">36 min</strong></div>
+            <div class="stat"><span data-i18n="lblCurrentServing"></span><strong id="vqServing">-</strong></div>
+            <div class="stat"><span data-i18n="lblPatientsAhead"></span><strong id="vqAhead">-</strong></div>
+            <div class="stat"><span data-i18n="lblEstWait"></span><strong id="vqWait">-</strong></div>
           </div>
 
           <div class="panel" style="padding:12px;margin:10px 0;box-shadow:none">
             <b style="font-size:12px" data-i18n="etaBreakdownTitle"></b>
             <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:6px;font-size:12px">
-              <span><span data-i18n="etaRegLbl"></span> <b id="etaReg"></b></span>
-              <span><span data-i18n="etaConsultLbl"></span> <b id="etaConsult"></b></span>
-              <span><span data-i18n="etaPharmLbl"></span> <b id="etaPharm"></b></span>
+              <span><span data-i18n="etaRegLbl"></span> <b id="etaReg">-</b></span>
+              <span><span data-i18n="etaConsultLbl"></span> <b id="etaConsult">-</b></span>
+              <span><span data-i18n="etaPharmLbl"></span> <b id="etaPharm">-</b></span>
             </div>
           </div>
 
           <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
             <button class="btn btn-primary" onclick="simulateQueueStep()" data-i18n="btnSimQueue"></button>
-            <button class="btn btn-red" onclick="unableToAttend()" data-i18n="btnUnableAttend"></button>
+            <button id="vqUnableBtn" class="btn btn-red" onclick="handleUnableToAttendClick()" data-i18n="btnUnableAttend"></button>
           </div>
         </div>
 
@@ -799,24 +784,44 @@ tr:hover td{background:#fafcff}
       </div>
     </section>
 
-    <!-- PHARMACY -->
+    <!-- PHARMACY (LIGHTWEIGHT REALISTIC REPEAT PRESCRIPTION FAST-TRACK) -->
     <section id="p-pharmacy" class="page">
       <div class="page-card">
         <div class="eyebrow" data-i18n="pharmEyebrow"></div>
         <h2 data-i18n="pharmTitle"></h2>
         <p class="muted" data-i18n="pharmSub"></p>
 
-        <div class="info-box" data-i18n="pharmEligibleBox"></div>
+        <div class="info-box" id="pharmLiveSummaryBox"></div>
+
+        <div class="panel" style="background:#f8fbff;margin:12px 0">
+          <h3>💊 <span data-i18n="pharmQuickPresetTitle"></span></h3>
+          <div class="chip-row" id="pharmPresetChips"></div>
+        </div>
 
         <div class="form-grid">
-          <div class="field"><label data-i18n="lblRxRef"></label><input id="rxRef" value="RX-HSB-88412"></div>
-          <div class="field"><label data-i18n="lblPharmDate"></label><input type="date" id="pharmDate" value="2026-12-07"></div>
+          <div class="field">
+            <label data-i18n="lblPharmRecipient"></label>
+            <select id="pharmRecipientSelect"></select>
+          </div>
+          <div class="field">
+            <label data-i18n="lblRxRef"></label>
+            <input id="rxRef" value="RX-HSB-88412" placeholder="RX-HSB-88412">
+          </div>
+          <div class="field">
+            <label data-i18n="lblPharmMedNote"></label>
+            <input id="pharmMedNote" data-i18n-ph="pharmMedNotePh" placeholder="">
+          </div>
+          <div class="field">
+            <label data-i18n="lblPharmDate"></label>
+            <input type="date" id="pharmDate" value="2026-12-10">
+          </div>
           <div class="field">
             <label data-i18n="lblPharmSlot"></label>
             <select id="pharmSlot">
-              <option>09:00 AM – 09:30 AM</option>
-              <option>10:30 AM – 11:00 AM</option>
-              <option>02:30 PM – 03:00 PM</option>
+              <option value="09:00 AM – 09:30 AM">09:00 AM – 09:30 AM</option>
+              <option value="10:30 AM – 11:00 AM">10:30 AM – 11:00 AM</option>
+              <option value="02:30 PM – 03:00 PM">02:30 PM – 03:00 PM</option>
+              <option value="03:30 PM – 04:00 PM">03:30 PM – 04:00 PM</option>
             </select>
           </div>
           <div class="field">
@@ -827,15 +832,9 @@ tr:hover td{background:#fafcff}
 
         <button class="btn btn-primary" onclick="generatePharmTicket()" data-i18n="btnGenPharm"></button>
 
-        <div id="pharmTicketBox" class="info-box hidden" style="margin-top:14px">
-          <div style="display:flex;align-items:center;gap:16px">
-            <div class="qr"></div>
-            <div>
-              <span class="status-pill st-confirmed" data-i18n="pharmReadyBadge"></span>
-              <h3 style="margin:6px 0"><span data-i18n="pharmQueueLbl"></span> PH-0284</h3>
-              <div id="pharmTicketMeta" style="font-size:12px"></div>
-            </div>
-          </div>
+        <div style="margin-top:18px">
+          <h3 style="font-size:14px;margin:0 0 8px;color:var(--navy)" data-i18n="pharmMyTicketsTitle"></h3>
+          <div id="pharmTicketList" class="pharm-ticket-list"></div>
         </div>
       </div>
     </section>
@@ -849,11 +848,35 @@ tr:hover td{background:#fafcff}
 
         <div class="info-box" data-i18n="famTipBox"></div>
 
+        <!-- INLINE EDIT FAMILY MEMBER BOX -->
+        <div id="editFamilyBox" class="panel hidden" style="background:#f8fbff;border-color:#93c5fd;margin:12px 0">
+          <h3>✏️ <span data-i18n="editFamTitle"></span></h3>
+          <div class="form-grid" style="margin:10px 0">
+            <div class="field"><label data-i18n="lblFamName"></label><input id="editFamName"></div>
+            <div class="field"><label data-i18n="lblFamIc"></label><input id="editFamIc"></div>
+            <div class="field">
+              <label data-i18n="lblFamGender"></label>
+              <select id="editFamGender">
+                <option value="female" data-i18n="genFemaleOpt"></option>
+                <option value="male" data-i18n="genMaleOpt"></option>
+              </select>
+            </div>
+            <div class="field">
+              <label data-i18n="lblFamRel"></label>
+              <select id="editFamRel"></select>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button type="button" class="btn btn-primary btn-sm" onclick="saveEditedFamilyMember()" data-i18n="btnSaveFamEdit"></button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="closeEditFamily()" data-i18n="btnClose"></button>
+          </div>
+        </div>
+
         <div id="familyList" style="margin:14px 0"></div>
 
         <div class="form-grid" style="background:#f8fafc;padding:14px;border-radius:14px;border:1px solid var(--line)">
           <div class="field"><label data-i18n="lblFamName"></label><input id="famName" data-i18n-ph="famNamePh" placeholder=""></div>
-          <div class="field"><label data-i18n="lblFamIc"></label><input id="famIc" placeholder="550812-02-5124"></div>
+          <div class="field"><label data-i18n="lblFamIc"></label><input id="famIc" placeholder="Boleh kosong (auto-jana)"></div>
           <div class="field">
             <label data-i18n="lblFamGender"></label>
             <select id="famGender">
@@ -1109,50 +1132,65 @@ tr:hover td{background:#fafcff}
 </div>
 
 <script>
-const CLINICS = {
+const STORAGE_KEY = 'mediq_rakyat_hsb_v495_state';
+const SLOT_CAPACITY = 50;
+const TIME_SLOTS = [
+  '08:00 AM – 09:00 AM',
+  '09:00 AM – 10:00 AM',
+  '10:00 AM – 11:00 AM',
+  '11:00 AM – 12:00 PM',
+  '02:00 PM – 03:00 PM',
+  '03:00 PM – 04:00 PM'
+];
+
+const DEFAULT_CLINICS = {
   outpt: {
-    key: 'outpt',
+    key: 'outpt', prefix: 'OU', nextSeq: 88,
     short: { ms: 'Pesakit Luar', en: 'Outpatient', zh: '普通门诊' },
     name: { ms: 'Klinik Pesakit Luar', en: 'Outpatient Clinic', zh: '普通门诊' },
     counter: { ms: 'Kaunter 3', en: 'Counter 3', zh: '3 号柜台' },
     baseWaiting: 16, counters: 3, hours: '8:00 AM – 5:00 PM'
   },
   ortho: {
-    key: 'ortho',
+    key: 'ortho', prefix: 'OR', nextSeq: 32,
     short: { ms: 'Ortopedik', en: 'Orthopaedic', zh: '骨科' },
     name: { ms: 'Klinik Ortopedik', en: 'Orthopaedic Clinic', zh: '骨科诊室' },
     counter: { ms: 'Kaunter 2', en: 'Counter 2', zh: '2 号柜台' },
     baseWaiting: 11, counters: 2, hours: '8:00 AM – 5:00 PM'
   },
   dental: {
-    key: 'dental',
+    key: 'dental', prefix: 'DE', nextSeq: 21,
     short: { ms: 'Pergigian', en: 'Dental', zh: '牙科' },
     name: { ms: 'Klinik Pergigian', en: 'Dental Clinic', zh: '牙科诊室' },
     counter: { ms: 'Kerusi 2', en: 'Dental Chair 2', zh: '2 号牙椅' },
     baseWaiting: 8, counters: 2, hours: '8:00 AM – 5:00 PM'
   },
   ent: {
-    key: 'ent',
+    key: 'ent', prefix: 'EN', nextSeq: 15,
     short: { ms: 'ENT', en: 'ENT', zh: '耳鼻喉' },
     name: { ms: 'Klinik ENT (Telinga, Hidung, Tekak)', en: 'ENT Clinic', zh: '耳鼻喉科' },
     counter: { ms: 'Bilik 1', en: 'ENT Room 1', zh: '1 号诊室' },
     baseWaiting: 6, counters: 2, hours: '8:00 AM – 5:00 PM'
   },
   og: {
-    key: 'og',
+    key: 'og', prefix: 'OG', nextSeq: 40,
     short: { ms: 'O&G', en: 'O&G', zh: '妇产科' },
     name: { ms: 'Klinik Ibu & Bersalin (O&G)', en: 'O&G / Maternal Clinic', zh: '妇产与孕妇科' },
     counter: { ms: 'Bilik Ibu 1', en: 'Maternal Room 1', zh: '妇幼 1 室' },
     baseWaiting: 13, counters: 2, hours: '8:00 AM – 5:00 PM'
   },
   paed: {
-    key: 'paed',
+    key: 'paed', prefix: 'PA', nextSeq: 19,
     short: { ms: 'Pediatrik', en: 'Paediatric', zh: '儿科' },
     name: { ms: 'Klinik Pediatrik', en: 'Paediatric Clinic', zh: '儿科诊室' },
     counter: { ms: 'Kaunter 1', en: 'Paed Counter 1', zh: '儿科 1 号台' },
     baseWaiting: 7, counters: 2, hours: '8:00 AM – 5:00 PM'
   }
 };
+
+function cloneDefaultClinics() {
+  return JSON.parse(JSON.stringify(DEFAULT_CLINICS));
+}
 
 const DOCTORS = [
   { id: 'D01', name: 'Dr. Haziq bin Zulkifli', gender: 'male', deptKey: 'outpt' },
@@ -1169,14 +1207,155 @@ const DOCTORS = [
   { id: 'D12', name: 'Dr. Farhana Rahman', gender: 'female', deptKey: 'paed' }
 ];
 
+function createInitialState() {
+  return {
+    clinics: cloneDefaultClinics(),
+    moderateNextSeq: 1,
+    pharmNextSeq: 101,
+    appointments: [],
+    queueList: [],
+    pharmTickets: [],
+    family: [],
+    notifications: [
+      { titleKey: 'notifNoApptTitle', msgKey: 'notifNoApptMsg', timeKey: 'justNow' }
+    ]
+  };
+}
+
+let state = createInitialState();
+
+function saveToStorage() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {
+    console.warn('Storage save skipped:', e);
+  }
+}
+
+function loadFromStorage() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('mediq_rakyat_hsb_v494_state');
+    if (!raw) return;
+    const parsed = JSON.parse(raw);
+    const fresh = createInitialState();
+    state = {
+      clinics: parsed.clinics ? { ...cloneDefaultClinics(), ...parsed.clinics } : fresh.clinics,
+      moderateNextSeq: typeof parsed.moderateNextSeq === 'number' ? parsed.moderateNextSeq : 1,
+      pharmNextSeq: typeof parsed.pharmNextSeq === 'number' ? parsed.pharmNextSeq : 101,
+      appointments: Array.isArray(parsed.appointments) ? parsed.appointments : [],
+      queueList: Array.isArray(parsed.queueList) ? parsed.queueList : [],
+      pharmTickets: Array.isArray(parsed.pharmTickets) ? parsed.pharmTickets : [],
+      family: Array.isArray(parsed.family) ? parsed.family.map((f, i) => ({
+        id: f.id || `FAM-${i + 1}`,
+        ...f
+      })) : [],
+      notifications: Array.isArray(parsed.notifications) && parsed.notifications.length ? parsed.notifications : fresh.notifications
+    };
+  } catch (e) {
+    state = createInitialState();
+  }
+}
+
+function resetDemoStorage() {
+  clearPendingCancel();
+  try {
+    localStorage.removeItem(STORAGE_KEY);
+    localStorage.removeItem('mediq_rakyat_hsb_v494_state');
+  } catch (e) {}
+  state = createInitialState();
+  selectedQueueTicketNo = null;
+  bookingForDependent = null;
+  editingFamilyId = null;
+  reschedulingId = null;
+  selectedSeverity = 'Mild';
+  isEmergencyRedFlag = false;
+  selectedSlot = TIME_SLOTS[2];
+  document.getElementById('bookingReceipt')?.classList.add('hidden');
+  document.getElementById('rescheduleBox')?.classList.add('hidden');
+  document.getElementById('editFamilyBox')?.classList.add('hidden');
+  toast(currentLang === 'zh'
+    ? '已重置演示数据'
+    : currentLang === 'en'
+    ? 'Demo data reset'
+    : 'Data demo telah ditetapkan semula');
+  renderAll();
+}
+
+function allocateNextQueueNo(deptKey, severity = 'Mild') {
+  if (severity === 'Moderate') {
+    const num = state.moderateNextSeq || 1;
+    state.moderateNextSeq = num + 1;
+    return `M${num}`;
+  }
+  const c = state.clinics[deptKey];
+  if (!c) return 'Q' + Math.floor(10 + Math.random() * 80);
+  const num = c.nextSeq || 10;
+  c.nextSeq = num + 1;
+  return `${c.prefix}${num}`;
+}
+
+function allocateNextPharmNo() {
+  const num = state.pharmNextSeq || 101;
+  state.pharmNextSeq = num + 1;
+  return `PH-${String(num).padStart(4, '0')}`;
+}
+
+function getSlotBookedCount(date, slotStr) {
+  return state.appointments.filter(a => a.date === date && a.time === slotStr && a.status !== 'Cancelled').length;
+}
+
+function getActiveBookingForPerson(personName, options = {}) {
+  const targetName = (personName || '').trim().toLowerCase();
+  if (!targetName) return null;
+
+  const { isDependent = false, dependentId = '', dependentIc = '', selfName = '', selfIc = '' } = options;
+
+  return state.appointments.find(a => {
+    if (a.status !== 'Pending' && a.status !== 'Confirmed') return false;
+    const apptName = (a.patient || '').trim().toLowerCase();
+    if (apptName !== targetName) return false;
+
+    if (isDependent) {
+      if (dependentId && a.dependentId === dependentId) return true;
+      if (dependentIc && a.patientIc && a.patientIc.trim() === dependentIc.trim()) return true;
+      if (!a.isDependent && selfName && apptName === selfName.trim().toLowerCase()) {
+        return false;
+      }
+      return !a.dependentId && !a.patientIc;
+    } else {
+      if (a.isDependent && selfIc && a.patientIc && a.patientIc.trim() !== selfIc.trim()) {
+        return false;
+      }
+      return !a.isDependent;
+    }
+  }) || null;
+}
+
+function isValidPatientName(name) {
+  const cleaned = (name || '').trim();
+  if (cleaned.length < 2) return false;
+  const hasLetter = /[A-Za-z\u4e00-\u9fff]/.test(cleaned);
+  const allowedCharsOnly = /^[A-Za-z\u4e00-\u9fff\s.'-]+$/.test(cleaned);
+  return hasLetter && allowedCharsOnly;
+}
+
+function generateRandomDemoIc() {
+  const yy = String(Math.floor(70 + Math.random() * 34)).padStart(2, '0');
+  const mm = String(Math.floor(1 + Math.random() * 12)).padStart(2, '0');
+  const dd = String(Math.floor(1 + Math.random() * 28)).padStart(2, '0');
+  const stateCode = ['02', '03', '07', '10', '01', '04'][Math.floor(Math.random() * 6)];
+  const seq = String(Math.floor(1000 + Math.random() * 8999));
+  return `${yy}${mm}${dd}-${stateCode}-${seq}`;
+}
+
 function clinicName(key, lang = currentLang) {
-  return (CLINICS[key] && CLINICS[key].name[lang]) || key;
+  return (state.clinics[key] && state.clinics[key].name[lang]) || key;
 }
 function clinicShort(key, lang = currentLang) {
-  return (CLINICS[key] && CLINICS[key].short[lang]) || key;
+  return (state.clinics[key] && state.clinics[key].short[lang]) || key;
 }
 function clinicCounter(key, lang = currentLang) {
-  return (CLINICS[key] && CLINICS[key].counter[lang]) || '';
+  return (state.clinics[key] && state.clinics[key].counter[lang]) || '';
 }
 function genderLabel(g, lang = currentLang) {
   if (g === 'female') return lang === 'zh' ? '女' : lang === 'en' ? 'Female' : 'Perempuan';
@@ -1184,12 +1363,25 @@ function genderLabel(g, lang = currentLang) {
   return lang === 'zh' ? '无偏好' : lang === 'en' ? 'No Pref' : 'Tiada';
 }
 
+function severityLabel(sev, lang = currentLang) {
+  if (sev === 'Moderate') return lang === 'zh' ? '中度' : lang === 'en' ? 'Moderate' : 'Sederhana';
+  if (sev === 'Severe') return lang === 'zh' ? '严重' : lang === 'en' ? 'Severe' : 'Kritikal';
+  return lang === 'zh' ? '轻度' : lang === 'en' ? 'Mild' : 'Ringan';
+}
+
+function severityBadge(sev, lang = currentLang) {
+  const lbl = severityLabel(sev, lang);
+  if (sev === 'Moderate') return `<span class="sev-tag-mod">🟡 ${lbl}</span>`;
+  if (sev === 'Severe') return `<span class="sev-tag-sev">🔴 ${lbl}</span>`;
+  return `<span class="sev-tag-mild">🟢 ${lbl}</span>`;
+}
+
 function toast(text) {
   const el = document.createElement('div');
   el.className = 'toast';
   el.textContent = text;
   document.body.appendChild(el);
-  setTimeout(() => el.remove(), 2400);
+  setTimeout(() => el.remove(), 2800);
 }
 
 const presetStaffAdmin = {
@@ -1223,15 +1415,17 @@ const i18n = {
     roleTabPatient: 'Pesakit', roleTabPatientSub: 'Pesakit & Keluarga',
     roleTabStaff: 'Kakitangan', roleTabStaffSub: 'Doktor & Kaunter',
     roleTabAdmin: 'Pentadbir', roleTabAdminSub: 'Pengurusan Hospital',
-    pLoginNameLbl: '2. Masukkan Nama Penuh Pesakit:',
-    pLoginNamePh: 'Contoh: Ainaa Afiqah',
+    pLoginNameLbl: '2. Masukkan Nama Penuh Pesakit (Huruf):',
+    pLoginNamePh: 'Contoh: HO JIN FEI',
     pLoginGenderLbl: 'Jantina Pesakit:',
     genFemaleOpt: 'Perempuan', genMaleOpt: 'Lelaki',
-    pLoginIcLbl: 'No. Kad Pengenalan / IC:',
+    pLoginIcLbl: 'No. Kad Pengenalan / IC (Pilihan / Auto):',
+    pLoginIcPh: 'Boleh kosong (auto-jana)',
     choosePresetLabel: '2. Pilih Akaun Kakitangan / Pentadbir Demo:',
     btnEnterPortal: 'Log Masuk ke Portal',
     demoNoteTitle: 'Nota Prototaip:',
-    demoNoteText: 'Pesakit perlu log masuk dahulu sebelum profil dan rekod dipaparkan. Akaun kakitangan & pentadbir disediakan sebagai sampel demo.',
+    demoNoteText: 'Gejala ringan diluluskan automatik oleh AI manakala sederhana menunggu Admin.',
+    btnResetDemo: '↺ Set Semula Data Demo',
     activeHospital: 'Hospital Aktif:',
     menuPatient: 'Menu Pesakit', menuStaff: 'Operasi Kaunter & Klinik', menuAdmin: 'Pengurusan Hospital',
     navDash: 'Dashboard', navBook: 'Tempah Temujanji', navMyAppt: 'Temujanji Saya',
@@ -1246,21 +1440,22 @@ const i18n = {
     heroDesc: 'Semak tahap kesesakan klinik sebelum bertolak, buat Digital Check-in dan pantau nombor giliran secara langsung.',
     btnBookNow: 'Tempah Temujanji', btnCheckinNow: 'Digital Check-in', btnViewQueue: 'Lihat Giliran',
     btnOpenFullQueue: '🎟️ Buka Giliran Maya Penuh →',
-    statNextAppt: 'Temujanji Seterusnya', statQueue: 'Nombor Giliran Aktif', statWait: 'Anggaran Masa Menunggu',
+    statNextAppt: 'Temujanji Seterusnya',
     crowdCardTitle: 'Status Kesesakan Semasa Hospital', btnViewAllDept: 'Lihat Semua Klinik →',
-    qaBook: 'Tempah Temujanji', qaBookSub: 'Carian gejala, laluan klinik & slot',
-    qaCheckin: 'Digital Check-in', qaCheckinSub: 'Belum tiba / Check-in / Batal',
+    qaBook: 'Tempah Temujanji', qaBookSub: 'AI saringan, had slot 50 & giliran',
+    qaCheckin: 'Digital Check-in', qaCheckinSub: 'Sokong berbilang orang / keluarga',
     qaPharm: 'Perkhidmatan Farmasi', qaPharmSub: 'Temujanji ambil ubat ulangan',
     qaMapSub: 'Panduan arah klinik & farmasi',
     notifTitle: 'Notifikasi & Kemas Kini Terkini', queueSnapTitle: 'Ringkasan Giliran Semasa',
-    bkEyebrow: 'Pilihan A · Kelulusan Manual Penuh & Agihan Doktor Mengikut Jantina',
+    bkEyebrow: 'AI Auto-Lulus (Ringan) · Kelulusan Admin (Sederhana) · Had 50/Slot',
     bkTitle: 'Tempah Temujanji Hospital',
-    bkSub: 'Pilih nama pesakit, gejala, jantina, keutamaan jantina doktor dan slot masa.',
+    bkSub: 'Maksimum 50 pesakit setiap slot 1 jam; setiap individu hanya boleh ada 1 tempahan aktif sehingga selesai.',
     lblBookingPatientName: 'Nama Pesakit Yang Ditempah',
-    optATitle: '⚙️ Kaedah Kelulusan & Agihan Doktor (Pilihan A):',
-    optAManualRule: '• Semua permohonan temujanji masuk ke status Menunggu Kelulusan untuk disahkan secara manual oleh Admin; setiap klinik mempunyai 1 doktor lelaki & 1 doktor perempuan.',
-    smartSearchTitle: 'Penilaian Gejala (Ringan / Sederhana / Kritikal) & Cadangan Klinik',
-    smartSearchPh: 'Contoh: demam ringan, susulan, berdebar ringan, gastrik ringan...',
+    lblSeverityLevel: 'Tahap Keterukan (Ringan / Sederhana)',
+    optATitle: '⚙️ Peraturan Kelulusan & Giliran AI:',
+    optAManualRule: '• Ringan: AI meluluskan automatik & menjana nombor klinik (OU/OR/DE/EN/OG/PA). Sederhana: Menunggu Admin luluskan & menjana nombor siri M (M1, M2...). Setiap individu hanya boleh menempah 1 kali sehingga selesai.',
+    smartSearchTitle: 'Penilaian Gejala AI (Ringan / Sederhana / Kritikal) & Cadangan Klinik',
+    smartSearchPh: 'Contoh: demam ringan, susulan, sakit gigi, sakit dada teruk...',
     btnSearchSym: 'Nilai Gejala',
     demoSamplesLbl: 'Contoh Pantas:',
     sampleMild: '🟢 Ringan: Demam Ringan / Susulan',
@@ -1273,11 +1468,11 @@ const i18n = {
     catBone: 'Tulang & Sendi', catBoneSub: 'Terseliuh, patah tulang, lutut/pinggang',
     catSkin: 'Kulit & Luka Ringan', catSkinSub: 'Ruam, gatal kulit, luka kecil',
     catWomen: 'Wanita & Kehamilan', catWomenSub: 'Pemeriksaan hamil, haid, sakit puan',
-    catKids: 'Kanak-Kanak (< 14 thn)', catKidsSub: 'Demam/batuk kanak-kanak → Klinik Pediatrik',
+    catKids: 'Kanak-Kanak (kurang 14 thn)', catKidsSub: 'Demam/batuk kanak-kanak → Klinik Pediatrik',
     catEmerg: 'Kecemasan / Red Flag', catEmergSub: 'Sakit dada teruk, pendarahan, pengsan',
     lblSelectHosp: 'Pilih Hospital / Klinik', lblSelectDept: 'Klinik Dicadang / Terpilih',
     lblPatientGender: 'Jantina Pesakit', lblDoctorPref: 'Keutamaan Jantina Doktor', lblMatchedDoctor: 'Doktor Calon Mengikut Jantina & Klinik',
-    lblSelectDate: 'Tarikh Pilihan', lblSelectSlot: 'Pilih Slot Masa', slotFull: 'Penuh',
+    lblSelectDate: 'Tarikh Pilihan', lblSelectSlot: 'Pilih Slot Masa 1 Jam (Maks. 50 Pesakit / Slot)', slotFull: 'Penuh (50/50)',
     lblReason: 'Catatan / Gejala Pesakit', reasonPh: 'Contoh: Demam ringan / Temujanji susulan',
     btnSubmitBooking: 'Hantar Permohonan Temujanji →',
     myApptEyebrow: 'Rekod Temujanji & Penjadualan Semula', myApptTitle: 'Temujanji Saya',
@@ -1285,12 +1480,11 @@ const i18n = {
     tabUpcoming: 'Akan Datang', tabPast: 'Selesai', tabCancelled: 'Dibatalkan',
     reschedTitle: 'Jadualkan Semula Temujanji', lblNewDate: 'Tarikh Baharu', lblNewTime: 'Slot Masa Baharu',
     btnConfirmResched: '✓ Sahkan Slot Baharu', btnClose: 'Tutup',
-    ciEyebrow: 'Pengesahan Ketibaan Hospital', ciTitle: 'Digital Check-in',
-    ciSub: 'Status asal semua pesakit adalah Belum Tiba. Sila kemas kini status kehadiran anda:',
-    ciStep1: '1. Status Kehadiran Hari Ini', ciStep2: '2. Pas Ketibaan & Nombor Giliran', ciQueueLbl: 'Nombor Giliran Aktif:',
+    ciEyebrow: 'Pengesahan Ketibaan (Temujanji Diluluskan Sahaja)', ciTitle: 'Digital Check-in',
+    ciSub: 'Temujanji ringan yang diluluskan AI atau sederhana yang diluluskan Admin dipaparkan di sini:',
     btnArrivedCheckin: '📲 Sudah Tiba & Check-in', btnNotArrived: '⏳ Belum Tiba', btnCancelAttend: '✕ Batal / Tidak Dapat Hadir',
     vqEyebrow: 'Giliran Maya & Kemas Kini Nombor Semasa', vqTitle: 'Giliran Maya Saya',
-    vqSub: 'Pantau giliran serentak bagi diri anda & ahli keluarga yang ditempah.',
+    vqSub: 'Ringan menggunakan awalan klinik (OU/OR/DE/EN/OG/PA); sederhana menggunakan urutan M (M1, M2...).',
     multiQueueTitle: '👥 Paparan Serentak Giliran Aktif (Klik kad untuk kawalan terperinci):',
     lblLastUpdate: 'Kemas kini terakhir:', lblCurrentServing: 'Sedang Dilayan',
     lblPatientsAhead: 'Pesakit Di Hadapan', lblEstWait: 'Anggaran Masa Menunggu',
@@ -1309,17 +1503,23 @@ const i18n = {
     zEnt: 'Zon D · Klinik ENT', zEntSub: 'Aras 1 · Lobi Lif B',
     zOg: 'Zon E · Klinik Ibu & Bersalin (O&G)', zOgSub: 'Aras 2 · Sayap Wanita & Kanak-Kanak',
     zPaed: 'Zon F · Klinik Pediatrik & Farmasi', zPaedSub: 'Aras Tanah · Berhampiran Pintu Keluar',
-    pharmEyebrow: 'Pengambilan Ubat Ulangan', pharmTitle: 'Perkhidmatan Farmasi',
-    pharmSub: 'Tempah slot pengambilan ubat ulangan yang telah disahkan oleh pegawai farmasi hospital.',
-    pharmEligibleBox: '✅ Kelayakan Preskripsi: Preskripsi ulangan disahkan. Tiket ekspres mengurangkan barisan menunggu.',
-    lblRxRef: 'No. Rujukan Preskripsi Ulangan', lblPharmDate: 'Tarikh Pengambilan', lblPharmSlot: 'Slot Masa Pengambilan', lblPharmCounter: 'Kaunter Farmasi',
-    pharmCnt1: 'Kaunter Ekspres Lobi Farmasi', pharmCnt2: 'Kaunter Farmasi Klinik Pakar',
-    btnGenPharm: 'Jana Tiket Pengambilan Ubat →', pharmReadyBadge: 'Sedia Untuk Pengambilan', pharmQueueLbl: 'No. Farmasi:',
+    pharmEyebrow: 'Pengambilan Ubat Susulan / Kronik', pharmTitle: 'Perkhidmatan Farmasi Fast-Track',
+    pharmSub: 'Khusus untuk pesakit susulan (ubat kronik / jangka panjang) menempah slot masa terus ke kaunter farmasi tanpa menunggu lama di lobi.',
+    pharmQuickPresetTitle: 'Contoh Preskripsi Ulangan Sah (Klik untuk isi pantas):',
+    lblPharmRecipient: 'Penerima Ubat (Sendiri / Keluarga)',
+    lblRxRef: 'No. Rujukan Preskripsi Ulangan (cth: RX-HSB-88412)',
+    lblPharmMedNote: 'Catatan Ubat Ulangan (Pilihan)',
+    pharmMedNotePh: 'Contoh: Ubat darah tinggi & kencing manis (bekalan 1 bulan)',
+    lblPharmDate: 'Tarikh Pengambilan', lblPharmSlot: 'Slot Masa Pengambilan', lblPharmCounter: 'Kaunter Farmasi',
+    pharmCnt1: 'Kaunter Ekspres Lobi Farmasi (Tingkap 1–2)', pharmCnt2: 'Kaunter Farmasi Klinik Pakar',
+    btnGenPharm: 'Tempah Slot Ambil Ubat Fast-Track →',
+    pharmMyTicketsTitle: '🎟️ Tiket Pengambilan Ubat Ulangan Saya (Disimpan):',
     famEyebrow: 'Akses Penjaga & Tanggungan', famTitle: 'Pas Pengurusan Keluarga',
-    famSub: 'Daftarkan ibu bapa warga emas atau anak kecil supaya anda boleh menempah temujanji bagi pihak mereka dan memantau giliran mereka.',
+    famSub: 'Daftarkan ibu bapa atau anak; setiap individu (dengan IC berasingan) mempunyai had 1 tempahan aktif sehingga selesai.',
     famTipBox: '💡 Cara Penggunaan: Tambah ahli keluarga di bawah → Klik “Tempah Untuk Ahli Ini” untuk menempah bagi pihak mereka.',
+    editFamTitle: 'Kemaskini Maklumat Ahli Keluarga', btnSaveFamEdit: '✓ Simpan Maklumat Ahli',
     lblFamName: 'Nama Ahli Keluarga', famNamePh: 'Contoh: Hajah Fatimah binti Ahmad',
-    lblFamIc: 'No. Kad Pengenalan / MyKid', lblFamGender: 'Jantina Ahli Keluarga', lblFamRel: 'Hubungan',
+    lblFamIc: 'No. Kad Pengenalan / MyKid (Pilihan / Auto)', lblFamGender: 'Jantina Ahli Keluarga', lblFamRel: 'Hubungan',
     relParent: 'Ibu Bapa', relChild: 'Anak', relSpouse: 'Pasangan',
     btnAddFam: '＋ Daftar Pas Keluarga',
     profEyebrow: 'Akaun Pesakit & Aksesibiliti', profTitle: 'Profil & Tetapan Pengguna',
@@ -1332,8 +1532,8 @@ const i18n = {
     sActiveQueueHdr: '🟢 Giliran Aktif Anda', sHistoryQueueHdr: '📁 Rekod Selesai / Terlepas Anda',
     sTodayEyebrow: 'Jadual Harian Klinik', sTodayTitle: 'Senarai Temujanji Anda Hari Ini',
     sTodaySub: 'Paparan jadual pesakit yang diagihkan kepada anda.',
-    aApptEyebrow: 'Tadbir Urus Temujanji Hospital', aApptTitle: 'Kelulusan Manual & Agihan Doktor Temujanji',
-    aApptSub: 'Admin meluluskan permohonan secara manual dan sistem menugaskan doktor mengikut klinik & pilihan jantina.',
+    aApptEyebrow: 'Tadbir Urus Temujanji Hospital', aApptTitle: 'Kelulusan Temujanji Sederhana & Agihan Doktor',
+    aApptSub: 'Gejala ringan diluluskan automatik oleh AI; gejala sederhana diluluskan oleh Admin dengan nombor siri M.',
     lblSearch: 'Carian Nama / ID', lblFilterDept: 'Tapis Klinik', lblFilterStatus: 'Tapis Status',
     allClinicsOpt: 'Semua Klinik', allStatusOpt: 'Semua Status',
     thDoctorPrefMatch: 'Keutamaan & Doktor Diagih', thTriageMode: 'Tahap & Mod Kelulusan',
@@ -1359,15 +1559,17 @@ const i18n = {
     roleTabPatient: 'Patient', roleTabPatientSub: 'Patients & Family',
     roleTabStaff: 'Staff', roleTabStaffSub: 'Doctors & Counter',
     roleTabAdmin: 'Admin', roleTabAdminSub: 'Hospital Management',
-    pLoginNameLbl: '2. Enter Patient Full Name:',
-    pLoginNamePh: 'Example: Ainaa Afiqah',
+    pLoginNameLbl: '2. Enter Patient Full Name (Letters):',
+    pLoginNamePh: 'Example: HO JIN FEI',
     pLoginGenderLbl: 'Patient Gender:',
     genFemaleOpt: 'Female', genMaleOpt: 'Male',
-    pLoginIcLbl: 'IC / Passport No.:',
+    pLoginIcLbl: 'IC / Passport No. (Optional / Auto):',
+    pLoginIcPh: 'Leave blank (auto-generated)',
     choosePresetLabel: '2. Choose Demo Staff / Admin Account:',
     btnEnterPortal: 'Login to Portal',
     demoNoteTitle: 'Prototype Note:',
-    demoNoteText: 'Patients log in first before personal records appear. Staff & admin accounts are provided as demo samples.',
+    demoNoteText: 'Mild cases are auto-approved by AI; moderate cases require Admin approval.',
+    btnResetDemo: '↺ Reset Demo Data',
     activeHospital: 'Active Hospital:',
     menuPatient: 'Patient Menu', menuStaff: 'Counter & Clinic Operations', menuAdmin: 'Hospital Management',
     navDash: 'Dashboard', navBook: 'Book Appointment', navMyAppt: 'My Appointments',
@@ -1382,21 +1584,22 @@ const i18n = {
     heroDesc: 'Check clinic crowd levels before leaving home, complete Digital Check-in, and track your queue live.',
     btnBookNow: 'Book Appointment', btnCheckinNow: 'Digital Check-in', btnViewQueue: 'View Queue',
     btnOpenFullQueue: '🎟️ Open Full Virtual Queue →',
-    statNextAppt: 'Next Appointment', statQueue: 'Active Queue Number', statWait: 'Estimated Wait Time',
+    statNextAppt: 'Next Appointment',
     crowdCardTitle: 'Live Hospital Crowd Status', btnViewAllDept: 'View All Clinics →',
-    qaBook: 'Book Appointment', qaBookSub: 'Symptom search, clinic routing & slot',
-    qaCheckin: 'Digital Check-in', qaCheckinSub: 'Not arrived / Check-in / Cancel',
+    qaBook: 'Book Appointment', qaBookSub: 'AI triage, 50/slot cap & queue',
+    qaCheckin: 'Digital Check-in', qaCheckinSub: 'Multi-person / family check-in',
     qaPharm: 'Pharmacy Services', qaPharmSub: 'Repeat medication pickup booking',
     qaMapSub: 'Walking directions to clinic & pharmacy',
     notifTitle: 'Latest Notifications & Updates', queueSnapTitle: 'Current Queue Snapshot',
-    bkEyebrow: 'Option A · Full Manual Approval & Gender-Matched Doctor Assignment',
+    bkEyebrow: 'AI Auto-Approve (Mild) · Admin Approval (Moderate) · Max 50 / Slot',
     bkTitle: 'Book Hospital Appointment',
-    bkSub: 'Select patient name, symptoms, gender, doctor gender preference, and slot.',
+    bkSub: 'Up to 50 patients per 1-hour slot; each person may have 1 active booking until completed.',
     lblBookingPatientName: 'Patient Name Being Booked',
-    optATitle: '⚙️ Approval & Doctor Assignment Rule (Option A):',
-    optAManualRule: '• All bookings start as Pending for manual Admin approval; each clinic has 1 male & 1 female doctor.',
-    smartSearchTitle: 'Symptom Evaluator (Mild / Moderate / Severe) & Clinic Recommendation',
-    smartSearchPh: 'Example: mild fever, follow-up, mild palpitation, mild gastric...',
+    lblSeverityLevel: 'Severity Level (Mild / Moderate)',
+    optATitle: '⚙️ AI Approval & Queue Rules:',
+    optAManualRule: '• Mild: Auto-approved by AI with clinic prefix queue (OU/OR/DE/EN/OG/PA). Moderate: Pending Admin approval, then assigned M sequence (M1, M2...). Each individual can book once until completed.',
+    smartSearchTitle: 'AI Symptom Evaluator (Mild / Moderate / Severe) & Clinic Recommendation',
+    smartSearchPh: 'Example: mild fever, follow-up, toothache, severe chest pain...',
     btnSearchSym: 'Evaluate',
     demoSamplesLbl: 'Quick Examples:',
     sampleMild: '🟢 Mild: Mild Fever / Follow-up',
@@ -1409,11 +1612,11 @@ const i18n = {
     catBone: 'Bones & Joints', catBoneSub: 'Sprain, fracture, knee/back pain',
     catSkin: 'Skin & Minor Wound', catSkinSub: 'Rash, itchiness, minor cuts',
     catWomen: 'Women & Maternal', catWomenSub: 'Pregnancy checkup, menstrual, gynae',
-    catKids: 'Children (< 14 yrs)', catKidsSub: 'Child fever/cough → Paediatric Clinic',
+    catKids: 'Children (under 14 yrs)', catKidsSub: 'Child fever/cough → Paediatric Clinic',
     catEmerg: 'Emergency / Red Flag', catEmergSub: 'Severe chest pain, bleeding, fainting',
     lblSelectHosp: 'Select Hospital / Clinic', lblSelectDept: 'Recommended / Selected Clinic',
     lblPatientGender: 'Patient Gender', lblDoctorPref: 'Doctor Gender Preference', lblMatchedDoctor: 'Candidate Doctor (By Gender & Clinic)',
-    lblSelectDate: 'Preferred Date', lblSelectSlot: 'Select Time Slot', slotFull: 'Full',
+    lblSelectDate: 'Preferred Date', lblSelectSlot: 'Select 1-Hour Time Slot (Max 50 / Slot)', slotFull: 'Full (50/50)',
     lblReason: 'Patient Notes / Symptoms', reasonPh: 'Example: Mild fever / Follow-up appointment',
     btnSubmitBooking: 'Submit Appointment Request →',
     myApptEyebrow: 'Appointment Records & Rescheduling', myApptTitle: 'My Appointments',
@@ -1421,12 +1624,11 @@ const i18n = {
     tabUpcoming: 'Upcoming', tabPast: 'Completed', tabCancelled: 'Cancelled',
     reschedTitle: 'Reschedule Appointment', lblNewDate: 'New Date', lblNewTime: 'New Time Slot',
     btnConfirmResched: '✓ Confirm New Slot', btnClose: 'Close',
-    ciEyebrow: 'Hospital Arrival Verification', ciTitle: 'Digital Check-in',
-    ciSub: 'All patients start as Not Arrived. Update your arrival status below:',
-    ciStep1: "1. Today's Arrival Status", ciStep2: '2. Arrival Pass & Queue Number', ciQueueLbl: 'Active Queue Number:',
+    ciEyebrow: 'Arrival Verification (Approved Appointments Only)', ciTitle: 'Digital Check-in',
+    ciSub: 'Mild appointments auto-approved by AI or moderate appointments approved by Admin appear here:',
     btnArrivedCheckin: '📲 Arrived & Check-in', btnNotArrived: '⏳ Not Arrived', btnCancelAttend: '✕ Cancel / Cannot Attend',
     vqEyebrow: 'Virtual Queue & Live Serving Update', vqTitle: 'My Virtual Queue',
-    vqSub: 'Track queues simultaneously for yourself and booked family members.',
+    vqSub: 'Mild uses clinic prefix (OU/OR/DE/EN/OG/PA); moderate uses M sequence (M1, M2...).',
     multiQueueTitle: '👥 Simultaneous Active Queues (Click any card to inspect & advance):',
     lblLastUpdate: 'Last updated:', lblCurrentServing: 'Currently Serving',
     lblPatientsAhead: 'Patients Ahead', lblEstWait: 'Estimated Wait Time',
@@ -1445,17 +1647,23 @@ const i18n = {
     zEnt: 'Zone D · ENT Clinic', zEntSub: 'Level 1 · Lift Lobby B',
     zOg: 'Zone E · O&G / Maternal Clinic', zOgSub: 'Level 2 · Women & Child Wing',
     zPaed: 'Zone F · Paediatric Clinic & Pharmacy', zPaedSub: 'Ground Floor · Near Exit',
-    pharmEyebrow: 'Repeat Medication Collection', pharmTitle: 'Fast-Track Pharmacy Services',
-    pharmSub: 'Book a collection slot for verified repeat prescriptions.',
-    pharmEligibleBox: '✅ Prescription Eligibility: Repeat prescription verified. Express ticket reduces lobby waiting.',
-    lblRxRef: 'Repeat Prescription Ref No.', lblPharmDate: 'Collection Date', lblPharmSlot: 'Collection Time Slot', lblPharmCounter: 'Pharmacy Counter',
-    pharmCnt1: 'Pharmacy Lobby Express Counter', pharmCnt2: 'Specialist Clinic Pharmacy Counter',
-    btnGenPharm: 'Generate Collection Ticket →', pharmReadyBadge: 'Ready for Collection', pharmQueueLbl: 'Pharmacy No.:',
+    pharmEyebrow: 'Repeat / Long-Term Medication Collection', pharmTitle: 'Fast-Track Pharmacy Services',
+    pharmSub: 'Exclusively for follow-up patients on chronic/repeat prescriptions to pre-book a fast-track pharmacy pickup slot without lobby queues.',
+    pharmQuickPresetTitle: 'Valid Repeat Prescription Examples (Click to autofill):',
+    lblPharmRecipient: 'Medication Recipient (Self / Family)',
+    lblRxRef: 'Repeat Prescription Ref No. (e.g. RX-HSB-88412)',
+    lblPharmMedNote: 'Medication Notes (Optional)',
+    pharmMedNotePh: 'Example: Hypertension & diabetes repeat supply (1 month)',
+    lblPharmDate: 'Collection Date', lblPharmSlot: 'Collection Time Slot', lblPharmCounter: 'Pharmacy Counter',
+    pharmCnt1: 'Pharmacy Lobby Express Counter (Windows 1–2)', pharmCnt2: 'Specialist Clinic Pharmacy Counter',
+    btnGenPharm: 'Book Fast-Track Pickup Slot →',
+    pharmMyTicketsTitle: '🎟️ My Saved Repeat Medication Pickup Tickets:',
     famEyebrow: 'Caregiver & Dependent Access', famTitle: 'Family Management Pass',
-    famSub: 'Register elderly parents or young children so you can book appointments on their behalf and track their queue.',
+    famSub: 'Register family members; each individual (with their own IC) can have 1 active booking until completed.',
     famTipBox: '💡 How to Use: Add a family member below → Click “Book For Member” to book on their behalf.',
+    editFamTitle: 'Edit Family Member Details', btnSaveFamEdit: '✓ Save Member Details',
     lblFamName: 'Family Member Name', famNamePh: 'Example: Hajah Fatimah binti Ahmad',
-    lblFamIc: 'IC / MyKid No.', lblFamGender: 'Member Gender', lblFamRel: 'Relationship',
+    lblFamIc: 'IC / MyKid No. (Optional / Auto)', lblFamGender: 'Member Gender', lblFamRel: 'Relationship',
     relParent: 'Parent', relChild: 'Child', relSpouse: 'Spouse',
     btnAddFam: '＋ Register Family Pass',
     profEyebrow: 'Patient Account & Accessibility', profTitle: 'Profile & Settings',
@@ -1468,8 +1676,8 @@ const i18n = {
     sActiveQueueHdr: '🟢 Your Active Queue', sHistoryQueueHdr: '📁 Your Completed / Missed History',
     sTodayEyebrow: 'Clinic Daily Schedule', sTodayTitle: "Today's Patients Assigned to You",
     sTodaySub: 'Daily view of appointments assigned to your doctor account.',
-    aApptEyebrow: 'Hospital Appointment Governance', aApptTitle: 'Manual Approval & Doctor Assignment',
-    aApptSub: 'Admin approves requests manually and assigns a doctor matching clinic and gender preference.',
+    aApptEyebrow: 'Hospital Appointment Governance', aApptTitle: 'Moderate Approval & Doctor Assignment',
+    aApptSub: 'Mild cases are auto-approved by AI; moderate cases are approved by Admin with M queue numbers.',
     lblSearch: 'Search Name / ID', lblFilterDept: 'Filter Clinic', lblFilterStatus: 'Filter Status',
     allClinicsOpt: 'All Clinics', allStatusOpt: 'All Status',
     thDoctorPrefMatch: 'Preference & Assigned Doctor', thTriageMode: 'Severity & Approval Mode',
@@ -1495,15 +1703,17 @@ const i18n = {
     roleTabPatient: '病人端', roleTabPatientSub: '病人与家属',
     roleTabStaff: '医护柜台端', roleTabStaffSub: '医生与柜台',
     roleTabAdmin: '医院管理端', roleTabAdminSub: '医院管理层',
-    pLoginNameLbl: '2. 请输入病人姓名：',
-    pLoginNamePh: '例如：Ainaa Afiqah',
+    pLoginNameLbl: '2. 请输入病人姓名（建议英文，如 HO JIN FEI）：',
+    pLoginNamePh: '例如：HO JIN FEI',
     pLoginGenderLbl: '病人性别：',
     genFemaleOpt: '女', genMaleOpt: '男',
-    pLoginIcLbl: '身份证号码 / IC：',
+    pLoginIcLbl: '身份证号码 / IC（可留空自动生成或随便填）：',
+    pLoginIcPh: '可留空自动生成',
     choosePresetLabel: '2. 选择示范医护 / 管理员账号：',
     btnEnterPortal: '登入工作台',
     demoNoteTitle: '原型演示说明：',
-    demoNoteText: '病人需先输入资料登入后才会出现在系统中；医护与管理员账号已预设方便演示切换。',
+    demoNoteText: '轻度病症由 AI 自动同意并派诊室号；中度病症需 Admin 审批并派统一中度序号（M1, M2...）。',
+    btnResetDemo: '↺ 重置演示数据',
     activeHospital: '当前示范医院：',
     menuPatient: '病人功能菜单', menuStaff: '前线柜台与诊室操作', menuAdmin: '医院管理层后台',
     navDash: '主页总览', navBook: '预约看诊', navMyAppt: '我的预约',
@@ -1518,25 +1728,26 @@ const i18n = {
     heroDesc: '出发前查看各诊室繁忙程度，到院一键 Digital Check-in，手机实时追踪叫号进度。',
     btnBookNow: '预约看诊', btnCheckinNow: '到院 Check-in', btnViewQueue: '查看排队进度',
     btnOpenFullQueue: '🎟️ 打开完整虚拟排队 →',
-    statNextAppt: '下一次预约', statQueue: '当前排队号码', statWait: '预计等待时间',
+    statNextAppt: '下一次预约',
     crowdCardTitle: '医院各诊室实时人流状态', btnViewAllDept: '查看所有诊室 →',
-    qaBook: '预约看诊', qaBookSub: '轻中重判断、医生性别偏好与时段',
-    qaCheckin: '到院签到', qaCheckinSub: '未到 / 已签到 / 取消',
+    qaBook: '预约看诊', qaBookSub: 'AI 自动审批、每时段限50人、每人各1单',
+    qaCheckin: '到院签到', qaCheckinSub: '支持多人 / 家属分别签到',
     qaPharm: '药房服务', qaPharmSub: '复诊重复处方快速取药',
     qaMapSub: '诊室与药房步行指引',
     notifTitle: '最新通知与系统动态', queueSnapTitle: '当前排队进度概览',
-    bkEyebrow: '方案 A · 全部人工审批 + 批准时按性别分配医生',
+    bkEyebrow: '轻度 AI 自动同意 · 中度 Admin 审批 · 每时段最多 50 人 · 每人各自完成后可再约',
     bkTitle: '预约政府医院看诊',
-    bkSub: '确认或修改预约看诊人姓名，输入症状，选择性别、医生性别偏好与时段。',
+    bkSub: '每个1小时时段最多收 50 位病人；每位独立人员（不同 IC 或各自档案）当前预约未完成前不能再约下一单。',
     lblBookingPatientName: '预约看诊人姓名（可确认或修改）',
-    optATitle: '⚙️ 方案 A 规则（人工审批 + 按性别分配医生）：',
-    optAManualRule: '• 所有预约提交后统一为“待审核（Pending）”，由管理员人工确认批准；每个诊室配备 1 位男医生与 1 位女医生（共 12 位），批准后仅归属该位医生。',
-    smartSearchTitle: '症状分级（轻度/中度/严重）与推荐诊室评估',
-    smartSearchPh: '例如：轻微发烧、复诊、轻微心慌、轻微胃胀、反酸、牙痛...',
+    lblSeverityLevel: '病症严重程度（轻度 / 中度）',
+    optATitle: '⚙️ AI 自动审批与排队规则：',
+    optAManualRule: '• 轻度病症：AI 自动同意并按性别分配医生，生成各诊室号段（OU / OR / DE / EN / OG / PA）。中度病症：需 Admin 批准后才同意，并使用独立统一序号（M1, M2...）。每位病人各自完成后才可再预约。',
+    smartSearchTitle: 'AI 症状分级（轻度/中度/严重）与推荐诊室评估',
+    smartSearchPh: '例如：轻微发烧、复诊、牙痛、剧烈胸痛...',
     btnSearchSym: '评估并推荐诊室',
     demoSamplesLbl: '一键演示样例：',
-    sampleMild: '🟢 轻度：轻微发烧 / 常规复诊',
-    sampleMod: '🟡 中度：牙痛 / 多症状组合',
+    sampleMild: '🟢 轻度：轻微发烧 / 常规复诊（AI 自动同意）',
+    sampleMod: '🟡 中度：牙痛 / 多症状组合（需 Admin 审批）',
     sampleSevere: '🔴 严重：剧烈胸痛 / 呼吸困难',
     catSectionTitle: '选择症状 / 就诊大类（8 个直观入口）',
     catHeadEnt: '头颈五官与牙科', catHeadEntSub: '眼、耳、鼻、喉、牙齿、头晕/头痛',
@@ -1549,21 +1760,20 @@ const i18n = {
     catEmerg: '急诊/危重红线', catEmergSub: '剧烈胸痛、大出血、昏迷',
     lblSelectHosp: '选择医院 / 诊所', lblSelectDept: '推荐 / 已选诊室',
     lblPatientGender: '病人性别', lblDoctorPref: '医生性别偏好', lblMatchedDoctor: '备选医生（按诊室与性别）',
-    lblSelectDate: '选择期望日期', lblSelectSlot: '选择可用时段', slotFull: '已满',
+    lblSelectDate: '选择期望日期', lblSelectSlot: '选择 1 小时时段（每个时段最多 50 人）', slotFull: '已满 50/50',
     lblReason: '病人备注 / 症状描述', reasonPh: '例如：轻微发烧 / 复诊',
-    btnSubmitBooking: '提交预约申请（待人工审核） →',
+    btnSubmitBooking: '提交预约申请 →',
     myApptEyebrow: '预约记录与一键改期', myApptTitle: '我的预约',
     myApptSub: '查看、改期或取消您的预约记录。',
     tabUpcoming: '即将到来', tabPast: '已完成', tabCancelled: '已取消',
     reschedTitle: '一键改期预约', lblNewDate: '新预约日期', lblNewTime: '新预约时段',
     btnConfirmResched: '✓ 确认新时段', btnClose: '关闭',
-    ciEyebrow: '到院报到状态核实', ciTitle: '到院数字签到',
-    ciSub: '所有病人初始状态均为“还未到”，请在下方选择您的到院状态：',
-    ciStep1: '1. 今日到院状态选择', ciStep2: '2. 到院通行证与排队号码', ciQueueLbl: '当前有效排队号码：',
+    ciEyebrow: '已确认预约 · 到院签到', ciTitle: '到院数字签到',
+    ciSub: '轻度（AI 已自动同意）或中度（Admin 已批准）的预约会出现在这里进行签到：',
     btnArrivedCheckin: '📲 已到院并签到', btnNotArrived: '⏳ 还未到', btnCancelAttend: '✕ 取消 / 无法前往',
     vqEyebrow: '虚拟排队与实时叫号更新', vqTitle: '我的虚拟排队',
-    vqSub: '同时查看您自己及已预约家属的排队号、前方人数与预计等待时间。',
-    multiQueueTitle: '👥 多人排队同时总览（点击任意卡片可切换下方详细叫号控制）：',
+    vqSub: '轻度使用 OU/OR/DE/EN/OG/PA 诊室号段；中度使用统一序号（M1, M2...）。',
+    multiQueueTitle: '👥 已生效排队同时总览（点击任意卡片可切换下方详细叫号控制）：',
     lblLastUpdate: '最后更新时间：', lblCurrentServing: '当前正在看诊',
     lblPatientsAhead: '前方等待人数', lblEstWait: '预计等待时间',
     etaBreakdownTitle: '⏱️ 各环节预计时间：',
@@ -1581,17 +1791,23 @@ const i18n = {
     zEnt: 'D 区 · 耳鼻喉科', zEntSub: '二楼 · B 电梯厅',
     zOg: 'E 区 · 妇产与孕妇科', zOgSub: '三楼 · 妇幼专区',
     zPaed: 'F 区 · 儿科与快速药房', zPaedSub: '一楼 · 靠近出口处',
-    pharmEyebrow: '复诊重复处方取药', pharmTitle: '快速药房服务',
-    pharmSub: '为已核准的复诊重复处方预约取药时段。',
-    pharmEligibleBox: '✅ 处方核验状态：重复处方已核准，使用快速取药凭证可减少大厅等待。',
-    lblRxRef: '重复处方编号', lblPharmDate: '取药日期', lblPharmSlot: '取药时间段', lblPharmCounter: '取药柜台',
-    pharmCnt1: '药房大厅快速柜台', pharmCnt2: '专科诊室药房柜台',
-    btnGenPharm: '生成药房取药凭证 →', pharmReadyBadge: '已就绪可取药', pharmQueueLbl: '药房号码：',
+    pharmEyebrow: '复诊重复处方 / 长期药快取', pharmTitle: '快速药房服务（Ubat Ulangan）',
+    pharmSub: '专为复诊拿长期慢性病药（如高血压、糖尿病等）的病人设置，提前预约取药时段后直接到快速药房窗口领药，无需在大厅干等。',
+    pharmQuickPresetTitle: '有效复诊重复处方样例（点击一键填入）：',
+    lblPharmRecipient: '领药人（本人 / 已绑定家属）',
+    lblRxRef: '复诊重复处方编号（如 RX-HSB-88412）',
+    lblPharmMedNote: '长期用药备注（选填）',
+    pharmMedNotePh: '例如：高血压与血糖控制药物（1 个月药量）',
+    lblPharmDate: '取药日期', lblPharmSlot: '取药时间段', lblPharmCounter: '取药窗口',
+    pharmCnt1: '药房大厅快速窗口（1–2 号窗）', pharmCnt2: '专科诊室药房窗口',
+    btnGenPharm: '预约快速领药窗口并生成凭证 →',
+    pharmMyTicketsTitle: '🎟️ 我的长期药快取凭证（已保存至本地记录）：',
     famEyebrow: '家属与被监护人代管', famTitle: '家属代管通行证',
-    famSub: '绑定家中长辈或儿童资料后，您可直接用自己的账号帮他们预约看诊，并查看他们的排队状态。',
-    famTipBox: '💡 使用说明：在下方添加家属 → 点击“帮 TA 预约”可直接代为预约。',
+    famSub: '绑定家人后，系统按“姓名 + 证件号/家属档案”独立计算：即使与本人同名（如 Ho Jin Fei），只要是独立家属档案/不同 IC 也不会互相锁死；同一人当前预约未完成前不能再约下一单。',
+    famTipBox: '💡 使用说明：添加家属后，点击“帮 TA 预约”可直接代为预约；如需修改名字或移除家属，可点击右侧“编辑”或“移除”。',
+    editFamTitle: '修改家属资料', btnSaveFamEdit: '✓ 保存家属修改',
     lblFamName: '家属姓名', famNamePh: '例如：Hajah Fatimah binti Ahmad',
-    lblFamIc: '身份证 / 儿童证件号', lblFamGender: '家属性别', lblFamRel: '亲属关系',
+    lblFamIc: '身份证 / 儿童证件号（可留空自动生成）', lblFamGender: '家属性别', lblFamRel: '亲属关系',
     relParent: '父母', relChild: '子女', relSpouse: '配偶',
     btnAddFam: '＋ 绑定家属通行证',
     profEyebrow: '病人账号与无障碍设置', profTitle: '个人资料与设置',
@@ -1604,11 +1820,11 @@ const i18n = {
     sActiveQueueHdr: '🟢 您的正在排队名单', sHistoryQueueHdr: '📁 您的已完成 / 已过号记录',
     sTodayEyebrow: '本诊室日常排程', sTodayTitle: '分配给您的今日预约名单',
     sTodaySub: '仅展示归属您名下的今日预约。',
-    aApptEyebrow: '全院预约审批管理', aApptTitle: '全院预约人工审批与按性别分配医生',
-    aApptSub: '管理员人工确认批准后，系统会按诊室和医生性别偏好分配男/女医生。',
+    aApptEyebrow: '全院预约审批管理', aApptTitle: '中度预约人工审批与按性别分配医生',
+    aApptSub: '轻度病症已由 AI 自动同意；中度病症需 Admin 人工审批并派发统一中度序号（M1, M2...）。',
     lblSearch: '搜索姓名 / ID', lblFilterDept: '按诊室筛选', lblFilterStatus: '按状态筛选',
     allClinicsOpt: '全部诊室', allStatusOpt: '全部状态',
-    thDoctorPrefMatch: '性别偏好与分配医生', thTriageMode: '分级与审批模式',
+    thDoctorPrefMatch: '性别偏好与分配医生', thTriageMode: '严重程度与审批方式',
     aCrowdEyebrow: '诊室拥挤调控', aCrowdTitle: '人流拥挤度监控与调控',
     aCrowdSub: '增开（＋）或减少（－）柜台后，预计等待时间与拥挤等级会实时变化。',
     thActiveCnt: '开放柜台数',
@@ -1627,44 +1843,109 @@ const i18n = {
 let currentLang = 'ms';
 let loginSelectedRole = 'patient';
 let activeUser = null;
-let selectedSlot = '10:30 AM';
+let selectedSeverity = 'Mild';
+let isEmergencyRedFlag = false;
+let selectedSlot = TIME_SLOTS[2];
 let reschedulingId = null;
 let bookingForDependent = null;
+let editingFamilyId = null;
 let currentCategory = 'head_ent';
 let currentApptTab = 'upcoming';
 let selectedQueueTicketNo = null;
+let pendingCancelKey = null;
+let pendingCancelTimer = null;
 
-const state = {
-  appointments: [
-    { id: 'MQ-101', patient: 'Muhammad Hafiz', patientGender: 'male', deptKey: 'outpt', docPref: 'male', matchedDoc: 'Dr. Haziq bin Zulkifli', matchedDocGender: 'male', severity: 'Mild', screeningMode: 'Manual Approval', date: '2026-12-07', time: '09:30 AM', status: 'Confirmed', arrival: 'Not Arrived', queueNo: 'A022' },
-    { id: 'MQ-102', patient: 'Siti Sarah', patientGender: 'female', deptKey: 'outpt', docPref: 'female', matchedDoc: '-', matchedDocGender: null, severity: 'Moderate', screeningMode: 'Manual Approval', date: '2026-12-07', time: '10:00 AM', status: 'Pending', arrival: 'Not Arrived', queueNo: '-' },
-    { id: 'MQ-103', patient: 'Lim Wei Jie', patientGender: 'male', deptKey: 'ortho', docPref: 'male', matchedDoc: 'Dr. Azman Hakim', matchedDocGender: 'male', severity: 'Mild', screeningMode: 'Manual Approval', date: '2026-12-07', time: '10:30 AM', status: 'Confirmed', arrival: 'Not Arrived', queueNo: 'OR08' },
-    { id: 'MQ-104', patient: 'Nurul Huda', patientGender: 'female', deptKey: 'og', docPref: 'female', matchedDoc: 'Dr. Siti Khadijah', matchedDocGender: 'female', severity: 'Mild', screeningMode: 'Manual Approval', date: '2026-12-07', time: '11:00 AM', status: 'Confirmed', arrival: 'Checked-in', queueNo: 'OG05' },
-    { id: 'MQ-105', patient: 'Rajesh Kumar', patientGender: 'male', deptKey: 'dental', docPref: 'male', matchedDoc: '-', matchedDocGender: null, severity: 'Moderate', screeningMode: 'Manual Approval', date: '2026-12-07', time: '11:30 AM', status: 'Pending', arrival: 'Not Arrived', queueNo: '-' }
-  ],
-  queueList: [
-    { no: 'A022', patient: 'Muhammad Hafiz', deptKey: 'outpt', assignedDoc: 'Dr. Haziq bin Zulkifli', assignedDocGender: 'male', status: 'Serving', ahead: 4, servingNum: 18 },
-    { no: 'OR08', patient: 'Lim Wei Jie', deptKey: 'ortho', assignedDoc: 'Dr. Azman Hakim', assignedDocGender: 'male', status: 'Waiting', ahead: 7, servingNum: 1 },
-    { no: 'OG05', patient: 'Nurul Huda', deptKey: 'og', assignedDoc: 'Dr. Siti Khadijah', assignedDocGender: 'female', status: 'Called', ahead: 2, servingNum: 3 }
-  ],
-  family: [
-    { name: 'Hajah Fatimah binti Ahmad', gender: 'female', ic: '550812-02-5124', relKey: 'relParent', nextApptDate: '2026-12-09', deptKey: 'ortho', arrival: 'Not Arrived', time: '10:30 AM' }
-  ],
-  notifications: [
-    { titleKey: 'notifCheckinTitle', msgKey: 'notifCheckinMsg', timeKey: 'justNow' }
-  ]
-};
+function clearPendingCancel() {
+  pendingCancelKey = null;
+  if (pendingCancelTimer) {
+    clearTimeout(pendingCancelTimer);
+    pendingCancelTimer = null;
+  }
+}
+
+function getCancelButtonText(key, normalText) {
+  if (pendingCancelKey === key) {
+    if (key.startsWith('staff-missed-')) {
+      return currentLang === 'zh'
+        ? '⚠️ 请问确定要过号吗？（再按一次过号）'
+        : currentLang === 'en'
+        ? '⚠️ Confirm missed? (Click again)'
+        : '⚠️ Pasti terlepas? (Klik sekali lagi)';
+    }
+    if (key.startsWith('fam-remove-')) {
+      return currentLang === 'zh'
+        ? '⚠️ 确定要移除该家属吗？（再按一次确认）'
+        : currentLang === 'en'
+        ? '⚠️ Confirm remove member? (Click again)'
+        : '⚠️ Pasti buang ahli ini? (Klik sekali lagi)';
+    }
+    return currentLang === 'zh'
+      ? '⚠️ 请问确定要取消吗？（再按一次取消）'
+      : currentLang === 'en'
+      ? '⚠️ Confirm cancel? (Click again)'
+      : '⚠️ Pasti nak batal? (Klik sekali lagi)';
+  }
+  return normalText;
+}
+
+function getCancelButtonClass(key, baseClass = 'btn-red btn-sm') {
+  return pendingCancelKey === key ? `${baseClass} btn-confirm-cancel` : baseClass;
+}
+
+function triggerTwoStepCancel(key, onConfirmed) {
+  if (pendingCancelKey !== key) {
+    clearPendingCancel();
+    pendingCancelKey = key;
+    const isMissed = key.startsWith('staff-missed-');
+    const isRemoveFam = key.startsWith('fam-remove-');
+    const promptMsg = isMissed
+      ? (currentLang === 'zh'
+        ? '请问确定要过号吗？请再按多一次“过号”按钮确认。'
+        : currentLang === 'en'
+        ? 'Are you sure you want to mark as missed? Click again to confirm.'
+        : 'Adakah anda pasti mahu menandakan terlepas? Klik sekali lagi untuk mengesahkan.')
+      : isRemoveFam
+      ? (currentLang === 'zh'
+        ? '请问确定要移除该家属吗？请再按多一次“移除”按钮确认。'
+        : currentLang === 'en'
+        ? 'Are you sure you want to remove this family member? Click remove again to confirm.'
+        : 'Adakah anda pasti mahu membuang ahli keluarga ini? Klik sekali lagi untuk mengesahkan.')
+      : (currentLang === 'zh'
+        ? '请问确定要取消吗？请再按多一次取消按钮确认。'
+        : currentLang === 'en'
+        ? 'Are you sure you want to cancel? Click cancel again to confirm.'
+        : 'Adakah anda pasti mahu membatalkan? Klik batal sekali lagi untuk mengesahkan.');
+    toast(promptMsg);
+    renderAll();
+    pendingCancelTimer = setTimeout(() => {
+      pendingCancelKey = null;
+      renderAll();
+    }, 6000);
+    return;
+  }
+  clearPendingCancel();
+  onConfirmed();
+}
 
 function msgText(key) {
   const dict = {
-    notifCheckinTitle: { ms: 'Digital Check-in', en: 'Digital Check-in', zh: '到院签到提示' },
-    notifCheckinMsg: { ms: 'Status asal anda ialah Belum Tiba. Sila kemas kini apabila tiba.', en: 'Default status is Not Arrived. Please update upon arrival.', zh: '初始状态为还未到，到院后请及时更新状态。' },
+    notifNoApptTitle: {
+      ms: 'Tiada Temujanji Aktif',
+      en: 'No Active Appointment',
+      zh: '暂无预约记录'
+    },
+    notifNoApptMsg: {
+      ms: 'Gejala ringan diluluskan automatik oleh AI; gejala sederhana menunggu kelulusan Admin.',
+      en: 'Mild symptoms are auto-approved by AI; moderate symptoms await Admin approval.',
+      zh: '轻度病症由 AI 自动同意并生成诊室号；中度病症需 Admin 批准后才生成统一中度序号。'
+    },
     justNow: { ms: 'Baru sahaja', en: 'Just now', zh: '刚刚' }
   };
   return (dict[key] && dict[key][currentLang]) || key;
 }
 
 function selectLoginRole(role) {
+  clearPendingCancel();
   loginSelectedRole = role;
   document.querySelectorAll('.role-tab').forEach(t => t.classList.remove('active'));
   document.getElementById('rt-' + role).classList.add('active');
@@ -1689,62 +1970,28 @@ function selectLoginRole(role) {
 function loginPatient() {
   const rawName = document.getElementById('patientLoginName').value.trim();
   const rawGender = document.getElementById('patientLoginGender').value;
-  const rawIc = document.getElementById('patientLoginIc').value.trim() || '020514-02-5432';
-  if (!rawName) {
-    toast(currentLang === 'zh' ? '请先输入姓名' : currentLang === 'en' ? 'Please enter your name' : 'Sila masukkan nama anda');
+  const rawIcInput = document.getElementById('patientLoginIc').value.trim();
+  const rawIc = rawIcInput || generateRandomDemoIc();
+
+  if (!isValidPatientName(rawName)) {
+    toast(currentLang === 'zh'
+      ? '请输入有效姓名（如 HO JIN FEI），不能只填数字'
+      : currentLang === 'en'
+      ? 'Please enter a valid name (e.g. HO JIN FEI), not numbers only'
+      : 'Sila masukkan nama yang sah (cth: HO JIN FEI), bukan nombor sahaja');
     return;
   }
 
   const pId = 'MQ-' + Math.floor(100000 + Math.random() * 899999);
-  const qNum = 'A024';
-  const defaultDoc = pickDoctorForAppointment('outpt', rawGender, rawGender);
   activeUser = {
     role: 'patient',
     name: rawName,
     gender: rawGender,
     ic: rawIc,
-    patientId: pId,
-    deptKey: 'outpt',
-    queueNo: qNum,
-    servingNum: 12,
-    ahead: 12,
-    arrival: 'Not Arrived',
-    status: 'Not Arrived'
+    patientId: pId
   };
 
-  if (!state.appointments.find(a => a.patient === rawName)) {
-    state.appointments.unshift({
-      id: 'MQ-024',
-      patient: rawName,
-      patientGender: rawGender,
-      deptKey: 'outpt',
-      docPref: rawGender,
-      matchedDoc: '-',
-      matchedDocGender: null,
-      severity: 'Mild',
-      screeningMode: 'Manual Approval',
-      date: '2026-12-07',
-      time: '10:30 AM',
-      status: 'Pending',
-      arrival: 'Not Arrived',
-      queueNo: '-'
-    });
-  }
-
-  if (!state.queueList.find(q => q.no === qNum)) {
-    state.queueList.push({
-      no: qNum,
-      patient: rawName,
-      deptKey: 'outpt',
-      assignedDoc: defaultDoc.name,
-      assignedDocGender: defaultDoc.gender,
-      status: 'Waiting',
-      ahead: 12,
-      servingNum: 12
-    });
-  }
-  selectedQueueTicketNo = qNum;
-
+  selectedQueueTicketNo = null;
   enterAppShell();
 }
 
@@ -1756,6 +2003,7 @@ function loginStaffOrAdmin() {
 }
 
 function enterAppShell() {
+  clearPendingCancel();
   document.getElementById('loginView').classList.add('hidden');
   document.getElementById('appView').classList.remove('hidden');
 
@@ -1798,14 +2046,17 @@ function enterAppShell() {
   }
 
   applyLanguage();
+  renderSlotGrid();
   populateDoctorOptions();
-  evaluateTriageRules();
+  renderBookingPreview();
   renderAll();
 }
 
 function logout() {
+  clearPendingCancel();
   activeUser = null;
   bookingForDependent = null;
+  editingFamilyId = null;
   document.getElementById('appView').classList.add('hidden');
   document.getElementById('loginView').classList.remove('hidden');
   selectLoginRole(loginSelectedRole);
@@ -1813,11 +2064,17 @@ function logout() {
 }
 
 function navTo(pageId) {
+  clearPendingCancel();
   document.querySelectorAll('.page').forEach(p => p.classList.toggle('active', p.id === pageId));
   document.querySelectorAll('.nav button').forEach(b => b.classList.toggle('active', b.dataset.target === pageId));
   if (pageId === 'p-booking') {
     renderBookingTargetBanner();
+    renderSlotGrid();
   }
+  if (pageId === 'p-pharmacy') {
+    renderPharmacyView();
+  }
+  renderQueueViews();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
@@ -1826,14 +2083,16 @@ document.querySelectorAll('.nav button').forEach(btn => {
 });
 
 function setLang(lang) {
+  clearPendingCancel();
   currentLang = lang;
   document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
   const profSel = document.getElementById('profileLang');
   if (profSel) profSel.value = lang;
   selectLoginRole(loginSelectedRole);
   applyLanguage();
+  renderSlotGrid();
   populateDoctorOptions();
-  evaluateTriageRules();
+  renderBookingPreview();
   renderAll();
 }
 
@@ -1859,28 +2118,45 @@ function applyLanguage() {
     ? `<option value="HSB">Hospital Sultanah Bahiyah (Government Hospital)</option><option value="KK">Klinik Kesihatan Bandar Alor Setar (Health Clinic)</option>`
     : `<option value="HSB">Hospital Sultanah Bahiyah (Hospital Kerajaan)</option><option value="KK">Klinik Kesihatan Bandar Alor Setar</option>`;
 
-  const clinicOpts = Object.keys(CLINICS).map(k => `<option value="${k}">${clinicName(k)}</option>`).join('');
+  const clinicOpts = Object.keys(state.clinics).map(k => `<option value="${k}">${clinicName(k)}</option>`).join('');
   document.getElementById('bkDept').innerHTML = clinicOpts;
   document.getElementById('bkDept').value = prevDept;
 
+  const sevSel = document.getElementById('bkSeveritySelect');
+  if (sevSel) {
+    sevSel.innerHTML = currentLang === 'zh'
+      ? `<option value="Mild">🟢 轻度（AI 自动同意 · 派发诊室号）</option><option value="Moderate">🟡 中度（需 Admin 审批 · 派发 M 序号）</option>`
+      : currentLang === 'en'
+      ? `<option value="Mild">🟢 Mild (AI Auto-Approve · Clinic Queue)</option><option value="Moderate">🟡 Moderate (Admin Approval · M Queue)</option>`
+      : `<option value="Mild">🟢 Ringan (AI Auto-Lulus · Giliran Klinik)</option><option value="Moderate">🟡 Sederhana (Lulus Admin · Giliran M)</option>`;
+    sevSel.value = selectedSeverity === 'Moderate' ? 'Moderate' : 'Mild';
+  }
+
   const docPrefOpts = currentLang === 'zh'
-    ? `<option value="none">无性别偏好（批准时按默认排班分配）</option><option value="female">偏好女医生（1 位）</option><option value="male">偏好男医生（1 位）</option>`
+    ? `<option value="none">无性别偏好（按性别/排班分配）</option><option value="female">偏好女医生（1 位）</option><option value="male">偏好男医生（1 位）</option>`
     : currentLang === 'en'
-    ? `<option value="none">No Preference (Roster on Approval)</option><option value="female">Prefer Female Doctor (1)</option><option value="male">Prefer Male Doctor (1)</option>`
-    : `<option value="none">Tiada Keutamaan (Jadual Semasa Lulus)</option><option value="female">Keutamaan Doktor Perempuan (1)</option><option value="male">Keutamaan Doktor Lelaki (1)</option>`;
+    ? `<option value="none">No Preference (Roster)</option><option value="female">Prefer Female Doctor (1)</option><option value="male">Prefer Male Doctor (1)</option>`
+    : `<option value="none">Tiada Keutamaan (Jadual)</option><option value="female">Keutamaan Doktor Perempuan (1)</option><option value="male">Keutamaan Doktor Lelaki (1)</option>`;
   document.getElementById('bkDoctorPref').innerHTML = docPrefOpts;
   document.getElementById('bkDoctorPref').value = prevDocPref;
 
   document.getElementById('pharmCounterSelect').innerHTML = `
-    <option>${dict.pharmCnt1}</option>
-    <option>${dict.pharmCnt2}</option>
+    <option value="${dict.pharmCnt1}">${dict.pharmCnt1}</option>
+    <option value="${dict.pharmCnt2}">${dict.pharmCnt2}</option>
   `;
 
-  document.getElementById('famRel').innerHTML = `
+  const relOptionsHtml = `
     <option value="relParent">${dict.relParent}</option>
     <option value="relChild">${dict.relChild}</option>
     <option value="relSpouse">${dict.relSpouse}</option>
   `;
+  document.getElementById('famRel').innerHTML = relOptionsHtml;
+  const editFamRelEl = document.getElementById('editFamRel');
+  if (editFamRelEl) {
+    const prevEditRel = editFamRelEl.value;
+    editFamRelEl.innerHTML = relOptionsHtml;
+    if (prevEditRel) editFamRelEl.value = prevEditRel;
+  }
 
   document.getElementById('profileAccessSelect').innerHTML = `
     <option>${dict.accNone}</option>
@@ -1901,7 +2177,7 @@ function applyLanguage() {
   if (activeUser) {
     const titleEl = document.getElementById('pageTitle');
     if (activeUser.role === 'patient') {
-      titleEl.textContent = currentLang === 'zh' ? `下午好，${activeUser.name} 👋` : currentLang === 'en' ? `Good afternoon, ${activeUser.name} 👋` : `Selamat Petang, ${activeUser.name} 👋`;
+      titleEl.textContent = currentLang === 'zh' ? `上午好，${activeUser.name} 👋` : currentLang === 'en' ? `Good morning, ${activeUser.name} 👋` : `Selamat Pagi, ${activeUser.name} 👋`;
       document.getElementById('userRoleLabel').textContent = `${dict.roleTabPatient} (${genderLabel(activeUser.gender)}) · ${activeUser.patientId}`;
     } else if (activeUser.role === 'staff') {
       titleEl.textContent = `${activeUser.name} · ${clinicName(activeUser.deptKey)}`;
@@ -1914,7 +2190,50 @@ function applyLanguage() {
   }
 }
 
-function pickDoctorForAppointment(deptKey, docPref, patientGender) {
+function renderSlotGrid() {
+  const grid = document.getElementById('slotGrid');
+  if (!grid) return;
+  const dateVal = document.getElementById('bkDate')?.value || '2026-12-10';
+  const fullText = i18n[currentLang]?.slotFull || 'Full';
+
+  grid.innerHTML = TIME_SLOTS.map(slotStr => {
+    const cnt = getSlotBookedCount(dateVal, slotStr);
+    const isFull = cnt >= SLOT_CAPACITY;
+    const isSelected = !isFull && selectedSlot === slotStr;
+    const labelSuffix = isFull ? ` (${fullText})` : ` (${cnt}/${SLOT_CAPACITY})`;
+    return `
+      <button type="button"
+        class="slot ${isFull ? 'full' : ''} ${isSelected ? 'selected' : ''}"
+        ${isFull ? 'disabled' : `onclick="selectSlot(this, '${slotStr}')"`}>
+        ${slotStr}<br><span style="font-size:10px;opacity:.85">${labelSuffix}</span>
+      </button>
+    `;
+  }).join('');
+
+  if (getSlotBookedCount(dateVal, selectedSlot) >= SLOT_CAPACITY) {
+    const firstAvailable = TIME_SLOTS.find(s => getSlotBookedCount(dateVal, s) < SLOT_CAPACITY);
+    if (firstAvailable) {
+      selectedSlot = firstAvailable;
+      renderSlotGrid();
+    }
+  }
+}
+
+function selectSlot(btn, time) {
+  const dateVal = document.getElementById('bkDate')?.value || '2026-12-10';
+  if (getSlotBookedCount(dateVal, time) >= SLOT_CAPACITY) {
+    toast(currentLang === 'zh'
+      ? `该时段（${time}）已满 ${SLOT_CAPACITY} 人`
+      : currentLang === 'en'
+      ? `Slot ${time} is full (${SLOT_CAPACITY}/${SLOT_CAPACITY})`
+      : `Slot ${time} telah penuh (${SLOT_CAPACITY}/${SLOT_CAPACITY})`);
+    return;
+  }
+  selectedSlot = time;
+  renderSlotGrid();
+}
+
+function pickDoctorForAppointment(deptKey, docPref) {
   const deptDocs = DOCTORS.filter(d => d.deptKey === deptKey);
   if (deptDocs.length === 0) return { name: 'Dr. Duty Officer', gender: 'male' };
   if (docPref === 'female' || docPref === 'male') {
@@ -1928,10 +2247,8 @@ function isItemForCurrentStaff(item) {
   if (!activeUser || activeUser.role !== 'staff') return false;
   if (item.deptKey !== activeUser.deptKey) return false;
   const docName = item.matchedDoc || item.assignedDoc || '';
-  const docGender = item.matchedDocGender || item.assignedDocGender || null;
   if (docName && docName !== '-') return docName === activeUser.name;
   if (item.docPref && item.docPref !== 'none') return item.docPref === activeUser.gender;
-  if (docGender) return docGender === activeUser.gender;
   return true;
 }
 
@@ -1952,18 +2269,43 @@ function populateDoctorOptions() {
 
   if (statusEl) {
     statusEl.textContent = currentLang === 'zh'
-      ? `本诊室固定 1 位男医生 + 1 位女医生；批准后仅归属该医生，其他医生不会看到或叫号`
+      ? `本诊室固定 1 位男医生 + 1 位女医生；仅分配到的医生可看到并叫号`
       : currentLang === 'en'
       ? `1 male & 1 female doctor in this clinic; assigned doctor alone sees & calls the patient`
       : `1 doktor lelaki & 1 doktor perempuan; hanya doktor yang diagihkan memanggil pesakit`;
   }
 }
 
+function getCurrentBookingContext() {
+  const typedName = (document.getElementById('bkPatientName')?.value || '').trim();
+  const effectiveName = typedName || (bookingForDependent ? bookingForDependent.name : (activeUser ? activeUser.name : ''));
+  const matchedFamily = bookingForDependent
+    ? (state.family.find(f => f.id === bookingForDependent.id) || bookingForDependent)
+    : state.family.find(f => f.name.trim().toLowerCase() === effectiveName.toLowerCase());
+
+  const isDependent = Boolean(bookingForDependent && effectiveName.toLowerCase() === bookingForDependent.name.trim().toLowerCase());
+  const dependentId = isDependent ? (matchedFamily.id || bookingForDependent.id || '') : '';
+  const dependentIc = isDependent ? (matchedFamily.ic || bookingForDependent.ic || '') : '';
+  const selfName = activeUser ? activeUser.name : '';
+  const selfIc = activeUser ? activeUser.ic : '';
+  const sameAsUserName = Boolean(activeUser && effectiveName.trim().toLowerCase() === activeUser.name.trim().toLowerCase());
+
+  return {
+    effectiveName,
+    isDependent,
+    dependentId,
+    dependentIc,
+    selfName,
+    selfIc,
+    sameAsUserName
+  };
+}
+
 function syncManualBookingName() {
   if (!activeUser) return;
   const typed = document.getElementById('bkPatientName')?.value.trim() || '';
-  if (bookingForDependent && typed !== bookingForDependent.name) {
-    bookingForDependent = typed ? { name: typed, gender: document.getElementById('bkPatientGender').value } : null;
+  if (bookingForDependent && typed.toLowerCase() !== bookingForDependent.name.trim().toLowerCase()) {
+    bookingForDependent = null;
   }
   renderBookingTargetBanner();
 }
@@ -1971,22 +2313,31 @@ function syncManualBookingName() {
 function renderBookingTargetBanner() {
   const banner = document.getElementById('familyBookingBanner');
   if (!banner || !activeUser) return;
-  const currentName = (document.getElementById('bkPatientName')?.value || '').trim() || activeUser.name;
-  const isDep = bookingForDependent && currentName === bookingForDependent.name;
+  const ctx = getCurrentBookingContext();
+  const currentName = ctx.effectiveName || activeUser.name;
+  const activeForThisPerson = getActiveBookingForPerson(currentName, ctx);
 
   banner.classList.remove('hidden');
-  if (isDep) {
-    banner.innerHTML = currentLang === 'zh'
-      ? `👨‍👩‍👧 <b>当前正在帮家属预约：</b> 预约人姓名已切换为 <b>${currentName}</b>（您也可在下方“预约看诊人姓名”框再次确认或修改）。`
+  const dupNote = (ctx.isDependent && ctx.sameAsUserName)
+    ? (currentLang === 'zh'
+      ? ` <span style="color:#b45309">（提示：此家属档案与登录账号同名，系统已按独立家属档案/IC <b>${ctx.dependentIc}</b> 区分）</span>`
       : currentLang === 'en'
-      ? `👨‍👩‍👧 <b>Booking For Family Member:</b> Patient name set to <b>${currentName}</b> (you can also confirm/edit in the name field below).`
-      : `👨‍👩‍👧 <b>Menempah Untuk Ahli Keluarga:</b> Nama pesakit ditetapkan kepada <b>${currentName}</b> (boleh disemak/diubah di ruangan nama di bawah).`;
+      ? ` <span style="color:#b45309"> (Note: Same name as logged-in user; separated by dependent IC <b>${ctx.dependentIc}</b>)</span>`
+      : ` <span style="color:#b45309"> (Nota: Nama sama dengan pengguna; dibezakan melalui IC tanggungan <b>${ctx.dependentIc}</b>)</span>`)
+    : '';
+
+  if (activeForThisPerson) {
+    banner.innerHTML = currentLang === 'zh'
+      ? `⚠️ <b>${currentName}</b> 目前已有一笔未完成预约（<b>${activeForThisPerson.id}</b> · ${activeForThisPerson.date} ${activeForThisPerson.time}），需在该预约“已完成”后才能再为该人预约；其他独立人员仍可各自正常预约。${dupNote}`
+      : currentLang === 'en'
+      ? `⚠️ <b>${currentName}</b> already has an active booking (<b>${activeForThisPerson.id}</b> · ${activeForThisPerson.date} ${activeForThisPerson.time}); complete it before booking another for this person.${dupNote}`
+      : `⚠️ <b>${currentName}</b> sudah mempunyai tempahan aktif (<b>${activeForThisPerson.id}</b> · ${activeForThisPerson.date} ${activeForThisPerson.time}); selesaikan dahulu sebelum menempah lagi.${dupNote}`;
   } else {
     banner.innerHTML = currentLang === 'zh'
-      ? `🧑 <b>当前预约对象：</b> <b>${currentName}</b>（如要帮家属预约，可到“家属代管通行证”点“帮 TA 预约”，或直接修改下方“预约看诊人姓名”）。`
+      ? `🧑 <b>当前预约对象：</b> <b>${currentName}</b>（暂无未完成预约，可预约 1 笔；轻度 AI 自动同意，中度需 Admin 审批）。${dupNote}`
       : currentLang === 'en'
-      ? `🧑 <b>Booking For:</b> <b>${currentName}</b> (use Family Pass or edit Patient Name below to book for someone else).`
-      : `🧑 <b>Tempahan Untuk:</b> <b>${currentName}</b> (gunakan Pas Keluarga atau ubah Nama Pesakit di bawah).`;
+      ? `🧑 <b>Booking For:</b> <b>${currentName}</b> (eligible for 1 active booking; Mild auto-approved by AI, Moderate awaits Admin).${dupNote}`
+      : `🧑 <b>Tempahan Untuk:</b> <b>${currentName}</b> (layak 1 tempahan aktif; Ringan diluluskan AI, Sederhana menunggu Admin).${dupNote}`;
   }
 }
 
@@ -1994,45 +2345,50 @@ function selectCategory(catKey, btn) {
   currentCategory = catKey;
   document.querySelectorAll('.cat-card').forEach(c => c.classList.remove('active'));
   if (btn) btn.classList.add('active');
+  if (catKey === 'emergency') {
+    isEmergencyRedFlag = true;
+  } else {
+    isEmergencyRedFlag = false;
+  }
   renderCategoryRouting();
-  evaluateTriageRules();
+  renderBookingPreview();
 }
 
 function renderCategoryRouting() {
   const box = document.getElementById('routingQuestionBox');
   if (!box) return;
-  const qPrefix = currentLang === 'zh' ? '分诊追问选项：' : currentLang === 'en' ? 'Triage follow-up:' : 'Soalan saringan:';
+  const qPrefix = currentLang === 'zh' ? '分诊追问选项（点击可切换轻度/中度与诊室）：' : currentLang === 'en' ? 'Triage follow-up:' : 'Soalan saringan:';
   const map = {
     head_ent: [
-      { label: currentLang === 'zh' ? '轻微头痛/头晕/流鼻涕 → 普通门诊（轻度）' : currentLang === 'en' ? 'Mild headache/dizzy/runny nose → Outpatient (Mild)' : 'Sakit kepala/pening ringan → Pesakit Luar (Ringan)', key: 'outpt', sev: 'Mild' },
-      { label: currentLang === 'zh' ? '耳鸣/喉咙痛 → 耳鼻喉科（轻度）' : currentLang === 'en' ? 'Ear/throat → ENT (Mild)' : 'Telinga/tekak → ENT (Ringan)', key: 'ent', sev: 'Mild' },
-      { label: currentLang === 'zh' ? '牙痛/肿胀 → 牙科（中度）' : currentLang === 'en' ? 'Toothache/swelling → Dental (Moderate)' : 'Sakit gigi → Pergigian (Sederhana)', key: 'dental', sev: 'Moderate' }
+      { label: currentLang === 'zh' ? '轻微头痛/头晕/流鼻涕 → 普通门诊（轻度·AI自动同意）' : currentLang === 'en' ? 'Mild headache/dizzy/runny nose → Outpatient (Mild · Auto)' : 'Sakit kepala/pening ringan → Pesakit Luar (Ringan · Auto)', key: 'outpt', sev: 'Mild' },
+      { label: currentLang === 'zh' ? '耳鸣/喉咙痛 → 耳鼻喉科（轻度·AI自动同意）' : currentLang === 'en' ? 'Ear/throat → ENT (Mild · Auto)' : 'Telinga/tekak → ENT (Ringan · Auto)', key: 'ent', sev: 'Mild' },
+      { label: currentLang === 'zh' ? '牙痛/肿胀 → 牙科（中度·需Admin审批）' : currentLang === 'en' ? 'Toothache/swelling → Dental (Moderate · Admin)' : 'Sakit gigi → Pergigian (Sederhana · Admin)', key: 'dental', sev: 'Moderate' }
     ],
     chest_heart: [
-      { label: currentLang === 'zh' ? '轻微发烧/轻微咳嗽/轻微胸闷或心慌 → 先由普通门诊评估（轻度）' : currentLang === 'en' ? 'Mild fever/cough/mild palpitation → Outpatient assessment first (Mild)' : 'Demam/batuk/berdebar ringan → Penilaian Pesakit Luar dahulu (Ringan)', key: 'outpt', sev: 'Mild' },
-      { label: currentLang === 'zh' ? '⚠️ 剧烈胸痛/呼吸困难 → 急诊（严重）' : currentLang === 'en' ? '⚠️ Severe chest pain/breathing → ED (Severe)' : '⚠️ Sakit dada teruk/sesak nafas → ED (Kritikal)', key: 'outpt', sev: 'Severe' }
+      { label: currentLang === 'zh' ? '轻微发烧/轻微咳嗽/轻微胸闷或心慌 → 先由普通门诊评估（轻度·AI自动同意）' : currentLang === 'en' ? 'Mild fever/cough/mild palpitation → Outpatient first (Mild · Auto)' : 'Demam/batuk/berdebar ringan → Pesakit Luar dahulu (Ringan · Auto)', key: 'outpt', sev: 'Mild' },
+      { label: currentLang === 'zh' ? '🚨 剧烈胸痛/呼吸困难 → 急诊红线（暂停普通预约）' : currentLang === 'en' ? '🚨 Severe chest pain/breathing → Red Flag ED (Pause booking)' : '🚨 Sakit dada teruk/sesak nafas → Red Flag ED (Jeda tempahan)', key: 'outpt', sev: 'Severe' }
     ],
     gi_abdomen: [
-      { label: currentLang === 'zh' ? '轻微胃胀/反酸/轻微消化不良 → 先由普通门诊评估（轻度）' : currentLang === 'en' ? 'Mild bloating/acid reflux → Outpatient assessment first (Mild)' : 'Gastrik/kembung/pedih ulu hati ringan → Penilaian Pesakit Luar dahulu (Ringan)', key: 'outpt', sev: 'Mild' },
-      { label: currentLang === 'zh' ? '持续腹痛/腹泻 → 先由普通门诊评估（中度）' : currentLang === 'en' ? 'Ongoing abdominal pain/diarrhoea → Outpatient assessment (Moderate)' : 'Sakit perut berterusan/cirit-birit → Pesakit Luar (Sederhana)', key: 'outpt', sev: 'Moderate' }
+      { label: currentLang === 'zh' ? '轻微胃胀/反酸/轻微消化不良 → 先由普通门诊评估（轻度·AI自动同意）' : currentLang === 'en' ? 'Mild bloating/acid reflux → Outpatient first (Mild · Auto)' : 'Gastrik/kembung/pedih ulu hati ringan → Pesakit Luar dahulu (Ringan · Auto)', key: 'outpt', sev: 'Mild' },
+      { label: currentLang === 'zh' ? '持续腹痛/腹泻 → 先由普通门诊评估（中度·需Admin审批）' : currentLang === 'en' ? 'Ongoing abdominal pain/diarrhoea → Outpatient (Moderate · Admin)' : 'Sakit perut berterusan/cirit-birit → Pesakit Luar (Sederhana · Admin)', key: 'outpt', sev: 'Moderate' }
     ],
     bone_muscle: [
-      { label: currentLang === 'zh' ? '轻微酸痛/骨科复诊 → 骨科（轻度）' : currentLang === 'en' ? 'Mild ache/ortho follow-up → Ortho (Mild)' : 'Sakit ringan/susulan → Ortopedik (Ringan)', key: 'ortho', sev: 'Mild' },
-      { label: currentLang === 'zh' ? '扭伤/关节痛 → 骨科（中度）' : currentLang === 'en' ? 'Sprain/joint pain → Ortho (Moderate)' : 'Terseliuh/sendi → Ortopedik (Sederhana)', key: 'ortho', sev: 'Moderate' }
+      { label: currentLang === 'zh' ? '轻微酸痛/骨科复诊 → 骨科（轻度·AI自动同意）' : currentLang === 'en' ? 'Mild ache/ortho follow-up → Ortho (Mild · Auto)' : 'Sakit ringan/susulan → Ortopedik (Ringan · Auto)', key: 'ortho', sev: 'Mild' },
+      { label: currentLang === 'zh' ? '扭伤/关节痛 → 骨科（中度·需Admin审批）' : currentLang === 'en' ? 'Sprain/joint pain → Ortho (Moderate · Admin)' : 'Terseliuh/sendi → Ortopedik (Sederhana · Admin)', key: 'ortho', sev: 'Moderate' }
     ],
     skin: [
-      { label: currentLang === 'zh' ? '轻微皮疹/小伤口 → 普通门诊（轻度）' : currentLang === 'en' ? 'Mild rash/minor cut → Outpatient (Mild)' : 'Ruam/luka kecil → Pesakit Luar (Ringan)', key: 'outpt', sev: 'Mild' }
+      { label: currentLang === 'zh' ? '轻微皮疹/小伤口 → 普通门诊（轻度·AI自动同意）' : currentLang === 'en' ? 'Mild rash/minor cut → Outpatient (Mild · Auto)' : 'Ruam/luka kecil → Pesakit Luar (Ringan · Auto)', key: 'outpt', sev: 'Mild' }
     ],
     women_og: [
-      { label: currentLang === 'zh' ? '常规产检/复诊 → 妇产科（轻度）' : currentLang === 'en' ? 'Routine antenatal/follow-up → O&G (Mild)' : 'Pemeriksaan rutin/susulan → O&G (Ringan)', key: 'og', sev: 'Mild' },
-      { label: currentLang === 'zh' ? '月经异常/妇科检查 → 妇产科（中度）' : currentLang === 'en' ? 'Menstrual/gynae check → O&G (Moderate)' : 'Haid/sakit puan → O&G (Sederhana)', key: 'og', sev: 'Moderate' }
+      { label: currentLang === 'zh' ? '常规产检/复诊 → 妇产科（轻度·AI自动同意）' : currentLang === 'en' ? 'Routine antenatal/follow-up → O&G (Mild · Auto)' : 'Pemeriksaan rutin/susulan → O&G (Ringan · Auto)', key: 'og', sev: 'Mild' },
+      { label: currentLang === 'zh' ? '月经异常/妇科检查 → 妇产科（中度·需Admin审批）' : currentLang === 'en' ? 'Menstrual/gynae check → O&G (Moderate · Admin)' : 'Haid/sakit puan → O&G (Sederhana · Admin)', key: 'og', sev: 'Moderate' }
     ],
     kids: [
-      { label: currentLang === 'zh' ? '儿童轻微发烧/常规复诊 → 儿科（轻度）' : currentLang === 'en' ? 'Child mild fever/routine → Paediatric (Mild)' : 'Demam ringan/susulan kanak-kanak → Pediatrik (Ringan)', key: 'paed', sev: 'Mild' },
-      { label: currentLang === 'zh' ? '儿童持续发烧/多症状 → 儿科（中度）' : currentLang === 'en' ? 'Child persistent fever/multi-symptoms → Moderate' : 'Demam berterusan/pelbagai gejala → Sederhana', key: 'paed', sev: 'Moderate' }
+      { label: currentLang === 'zh' ? '儿童轻微发烧/常规复诊 → 儿科（轻度·AI自动同意）' : currentLang === 'en' ? 'Child mild fever/routine → Paediatric (Mild · Auto)' : 'Demam ringan/susulan kanak-kanak → Pediatrik (Ringan · Auto)', key: 'paed', sev: 'Mild' },
+      { label: currentLang === 'zh' ? '儿童持续发烧/多症状 → 儿科（中度·需Admin审批）' : currentLang === 'en' ? 'Child persistent fever/multi-symptoms → Moderate (Admin)' : 'Demam berterusan/pelbagai gejala → Sederhana (Admin)', key: 'paed', sev: 'Moderate' }
     ],
     emergency: [
-      { label: currentLang === 'zh' ? '🚨 危重红线：立即拨打 999 或前往急诊部' : currentLang === 'en' ? '🚨 Red Flag: Call 999 or go to Emergency Dept' : '🚨 Red Flag: Hubungi 999 atau terus ke Kecemasan', key: 'outpt', sev: 'Severe' }
+      { label: currentLang === 'zh' ? '🚨 危重红线：请立即拨打 999 或直接前往急诊部（已锁定常规预约）' : currentLang === 'en' ? '🚨 Red Flag: Call 999 or go directly to Emergency Dept (Routine booking paused)' : '🚨 Red Flag: Hubungi 999 atau terus ke Kecemasan (Tempahan biasa dijeda)', key: 'outpt', sev: 'Severe' }
     ]
   };
   const opts = map[currentCategory] || map.head_ent;
@@ -2045,25 +2401,57 @@ function renderCategoryRouting() {
 function applyFollowupRule(deptKey, sev) {
   document.getElementById('bkDept').value = deptKey;
   populateDoctorOptions();
-  evaluateTriageRules(sev);
+  if (sev === 'Severe') {
+    isEmergencyRedFlag = true;
+    renderBookingPreview();
+    return;
+  }
+  isEmergencyRedFlag = false;
+  selectedSeverity = sev;
+  const sevSel = document.getElementById('bkSeveritySelect');
+  if (sevSel) sevSel.value = selectedSeverity;
+  renderBookingPreview();
 }
 
 function loadSampleCase(level) {
   const input = document.getElementById('symptomSearchInput');
   if (level === 'mild') {
+    isEmergencyRedFlag = false;
     input.value = currentLang === 'zh' ? '轻微发烧与常规复诊' : currentLang === 'en' ? 'Mild fever and routine follow-up' : 'Demam ringan dan temujanji susulan';
     document.getElementById('bkDept').value = 'outpt';
+    selectedSeverity = 'Mild';
   } else if (level === 'moderate') {
+    isEmergencyRedFlag = false;
     input.value = currentLang === 'zh' ? '牙痛伴随多症状' : currentLang === 'en' ? 'Toothache with multiple symptoms' : 'Sakit gigi dengan pelbagai gejala';
     document.getElementById('bkDept').value = 'dental';
+    selectedSeverity = 'Moderate';
   } else {
+    isEmergencyRedFlag = true;
     input.value = currentLang === 'zh' ? '剧烈胸痛与呼吸困难' : currentLang === 'en' ? 'Severe chest pain and shortness of breath' : 'Sakit dada teruk dan sesak nafas';
   }
+  const sevSel = document.getElementById('bkSeveritySelect');
+  if (sevSel) sevSel.value = selectedSeverity;
   populateDoctorOptions();
-  evaluateTriageRules();
+  renderBookingPreview();
 }
 
-function evaluateTriageRules(forcedSeverity = null) {
+function onManualSeveritySelect() {
+  const sevSel = document.getElementById('bkSeveritySelect');
+  if (sevSel) {
+    selectedSeverity = sevSel.value === 'Moderate' ? 'Moderate' : 'Mild';
+  }
+  if (isEmergencyRedFlag) {
+    isEmergencyRedFlag = false;
+    if (currentCategory === 'emergency') {
+      currentCategory = 'head_ent';
+      document.querySelectorAll('.cat-card').forEach(c => c.classList.toggle('active', c.dataset.cat === 'head_ent'));
+      renderCategoryRouting();
+    }
+  }
+  renderBookingPreview();
+}
+
+function onSeverityInputChange() {
   const rawSym = (document.getElementById('symptomSearchInput')?.value || '').trim();
   const rawReason = (document.getElementById('bkReason')?.value || '').trim();
   const combined = (rawSym + ' ' + rawReason).toLowerCase();
@@ -2092,69 +2480,121 @@ function evaluateTriageRules(forcedSeverity = null) {
     }
   }
 
-  let severity = forcedSeverity || 'Mild';
-  const severeKws = ['剧烈胸痛', '胸痛', '呼吸困难', '透不过气', '大出血', '昏迷', '抽搐', 'chest pain', 'shortness of breath', 'breathing', 'bleeding', 'faint', 'sakit dada', 'sesak nafas', 'pendarahan', 'pengsan'];
+  const severeKws = ['剧烈胸痛', '呼吸困难', '透不过气', '大出血', '昏迷', '抽搐', 'severe chest pain', 'shortness of breath', 'breathing', 'bleeding', 'faint', 'sakit dada teruk', 'sesak nafas', 'pendarahan', 'pengsan'];
   const moderateKws = ['牙痛', '肿胀', '扭伤', '骨折', '持续腹痛', '高烧', 'toothache', 'swelling', 'sprain', 'fracture', 'multiple symptoms', 'sakit gigi', 'bengkak', 'terseliuh', 'pelbagai gejala'];
 
-  if (!forcedSeverity) {
-    if (severeKws.some(k => combined.includes(k))) severity = 'Severe';
-    else if (moderateKws.some(k => combined.includes(k))) severity = 'Moderate';
-    else severity = 'Mild';
+  if (combined.length > 0) {
+    if (severeKws.some(k => combined.includes(k))) {
+      isEmergencyRedFlag = true;
+    } else {
+      isEmergencyRedFlag = false;
+      if (moderateKws.some(k => combined.includes(k))) {
+        selectedSeverity = 'Moderate';
+      } else {
+        selectedSeverity = 'Mild';
+      }
+      const sevSel = document.getElementById('bkSeveritySelect');
+      if (sevSel) sevSel.value = selectedSeverity;
+    }
+  } else {
+    isEmergencyRedFlag = false;
   }
 
+  renderBookingPreview();
+}
+
+function renderBookingPreview() {
+  const deptKey = document.getElementById('bkDept')?.value || 'outpt';
+  const sevSel = document.getElementById('bkSeveritySelect');
+  const chosenSeverity = sevSel ? (sevSel.value === 'Moderate' ? 'Moderate' : 'Mild') : selectedSeverity;
+  selectedSeverity = chosenSeverity;
+
   const box = document.getElementById('aiTriageResult');
+  const lockNotice = document.getElementById('emergencyLockNotice');
   const preview = document.getElementById('precheckPreviewBox');
-  if (!box) return;
+  const sevHint = document.getElementById('sevHintText');
+  const submitBtn = document.getElementById('btnSubmitBooking');
 
-  box.classList.remove('triage-green', 'triage-yellow', 'triage-red');
+  if (submitBtn) {
+    submitBtn.disabled = isEmergencyRedFlag;
+  }
 
-  if (severity === 'Severe') {
-    box.classList.add('triage-red');
-    box.innerHTML = currentLang === 'zh'
-      ? `<b>🔴 严重/危重红线等级</b><br>检测到高危症状，请立即拨打 <b>999</b> 或直接前往<b>急诊部（Emergency Department）</b>。`
-      : currentLang === 'en'
-      ? `<b>🔴 Severe / Red Flag Level</b><br>High-risk symptoms detected. Call <b>999</b> or go directly to the <b>Emergency Department</b>.`
-      : `<b>🔴 Tahap Kritikal / Red Flag</b><br>Gejala berisiko tinggi dikesan. Hubungi <b>999</b> atau terus ke <b>Jabatan Kecemasan</b>.`;
-  } else if (severity === 'Moderate') {
-    box.classList.add('triage-yellow');
-    box.innerHTML = currentLang === 'zh'
-      ? `<b>🟡 中度等级 · 推荐诊室：${clinicName(deptKey)}</b><br>提交后将进入<b>人工审核（Admin 确认并按性别分配医生）</b>。`
-      : currentLang === 'en'
-      ? `<b>🟡 Moderate Level · Recommended Clinic: ${clinicName(deptKey)}</b><br>Routed for <b>Manual Admin Approval & Gender-Matched Doctor Assignment</b>.`
-      : `<b>🟡 Tahap Sederhana · Klinik Dicadang: ${clinicName(deptKey)}</b><br>Diserahkan untuk <b>Kelulusan Manual Admin & Agihan Doktor Mengikut Jantina</b>.`;
-  } else {
-    box.classList.add('triage-green');
-    box.innerHTML = currentLang === 'zh'
-      ? `<b>🟢 轻度等级 · 推荐诊室：${clinicName(deptKey)}</b><br>已识别为<strong>轻度</strong>情况，推荐诊室为 <b>${clinicName(deptKey)}</b>；提交后由 Admin 人工批准并按性别分配医生。`
-      : currentLang === 'en'
-      ? `<b>🟢 Mild Level · Recommended Clinic: ${clinicName(deptKey)}</b><br>Identified as <strong>Mild</strong>; recommended clinic is <b>${clinicName(deptKey)}</b>, pending Admin manual approval.`
-      : `<b>🟢 Tahap Ringan · Klinik Dicadang: ${clinicName(deptKey)}</b><br>Dikenal pasti sebagai tahap <strong>Ringan</strong>; klinik dicadang ialah <b>${clinicName(deptKey)}</b>.`;
+  if (lockNotice) {
+    if (isEmergencyRedFlag) {
+      lockNotice.classList.remove('hidden');
+      lockNotice.innerHTML = currentLang === 'zh'
+        ? `🚨 <b>已进入危重红线（Red Flag）保护提示：</b> 检测到危重症状，请立即拨打 <b>999</b> 或直接前往<b>急诊部（Emergency Department）</b>。为避免延误急救，<b>常规门诊预约提交按钮已暂停</b>；若仅为普通症状，请修改症状描述或切换为“轻度/中度”。`
+        : currentLang === 'en'
+        ? `🚨 <b>Red Flag Emergency Notice:</b> Critical symptoms detected. Call <b>999</b> or go directly to the <b>Emergency Department</b>. <b>Routine appointment submission is paused</b> to prevent care delays; edit symptoms or select Mild/Moderate for non-emergency bookings.`
+        : `🚨 <b>Notis Red Flag Kecemasan:</b> Gejala kritikal dikesan. Hubungi <b>999</b> atau terus ke <b>Jabatan Kecemasan</b>. <b>Penghantaran temujanji biasa dijeda</b> untuk mengelakkan kelewatan; ubah gejala atau pilih Ringan/Sederhana untuk tempahan biasa.`;
+    } else {
+      lockNotice.classList.add('hidden');
+      lockNotice.innerHTML = '';
+    }
+  }
+
+  if (sevHint) {
+    sevHint.textContent = chosenSeverity === 'Moderate'
+      ? (currentLang === 'zh'
+        ? '当前选择【中度】：需 Admin 审批，批准后生成 M 序号（如 M1, M2...）'
+        : currentLang === 'en'
+        ? 'Selected [Moderate]: awaits Admin approval, then assigned M queue (e.g. M1, M2...)'
+        : 'Dipilih [Sederhana]: menunggu kelulusan Admin, giliran siri M selepas lulus')
+      : (currentLang === 'zh'
+        ? '当前选择【轻度】：AI 自动同意并生成诊室排队号（如 OU/OR/DE/EN/OG/PA）'
+        : currentLang === 'en'
+        ? 'Selected [Mild]: AI auto-approves & assigns clinic queue (OU/OR/DE/EN/OG/PA)'
+        : 'Dipilih [Ringan]: AI meluluskan automatik & menjana nombor klinik');
+  }
+
+  if (box) {
+    box.classList.remove('triage-green', 'triage-yellow', 'triage-red');
+    if (isEmergencyRedFlag) {
+      box.classList.add('triage-red');
+      box.innerHTML = currentLang === 'zh'
+        ? `<b>🔴 严重/危重红线等级（Red Flag）</b><br>请立即拨打 <b>999</b> 或直接前往<b>急诊部（Emergency Department）</b>处理，勿等待常规门诊预约。`
+        : currentLang === 'en'
+        ? `<b>🔴 Severe / Red Flag Level</b><br>Call <b>999</b> or go directly to the <b>Emergency Department</b> immediately rather than waiting for a routine clinic slot.`
+        : `<b>🔴 Tahap Kritikal / Red Flag</b><br>Hubungi <b>999</b> atau terus ke <b>Jabatan Kecemasan</b> dengan segera tanpa menunggu slot klinik biasa.`;
+    } else if (chosenSeverity === 'Moderate') {
+      box.classList.add('triage-yellow');
+      box.innerHTML = currentLang === 'zh'
+        ? `<b>🟡 中度等级 · 诊室：${clinicName(deptKey)}</b><br>需由 <b>Admin 人工审批同意</b>；批准后将生成统一中度排队号（如 <b>M${state.moderateNextSeq}</b>）进入排队。`
+        : currentLang === 'en'
+        ? `<b>🟡 Moderate Level · Clinic: ${clinicName(deptKey)}</b><br>Requires <b>Admin approval</b>; once approved, receives unified moderate queue no. (e.g., <b>M${state.moderateNextSeq}</b>).`
+        : `<b>🟡 Tahap Sederhana · Klinik: ${clinicName(deptKey)}</b><br>Menunggu <b>kelulusan Admin</b>; selepas diluluskan akan menerima giliran siri M (cth: <b>M${state.moderateNextSeq}</b>).`;
+    } else {
+      const nextClinicPrefix = state.clinics[deptKey]?.prefix || 'OU';
+      const nextClinicSeq = state.clinics[deptKey]?.nextSeq || 10;
+      box.classList.add('triage-green');
+      box.innerHTML = currentLang === 'zh'
+        ? `<b>🟢 轻度等级 · 诊室：${clinicName(deptKey)}</b><br>AI 将<b>自动同意</b>并分配医生，直接生成诊室排队号（如 <b>${nextClinicPrefix}${nextClinicSeq}</b>）并进入排队。`
+        : currentLang === 'en'
+        ? `<b>🟢 Mild Level · Clinic: ${clinicName(deptKey)}</b><br>AI will <b>auto-approve</b>, assign a doctor, and generate clinic queue no. (e.g., <b>${nextClinicPrefix}${nextClinicSeq}</b>).`
+        : `<b>🟢 Tahap Ringan · Klinik: ${clinicName(deptKey)}</b><br>AI akan <b>meluluskan automatik</b> & menjana no. giliran klinik (cth: <b>${nextClinicPrefix}${nextClinicSeq}</b>).`;
+    }
   }
 
   if (preview) {
     const pName = (document.getElementById('bkPatientName')?.value || '').trim() || (activeUser ? activeUser.name : '-');
     const pGender = document.getElementById('bkPatientGender')?.value || 'female';
-    const dPref = document.getElementById('bkDoctorPref')?.value || 'none';
-    const sevText = severity === 'Mild'
-      ? (currentLang === 'zh' ? '轻度' : currentLang === 'en' ? 'Mild' : 'Ringan')
-      : severity === 'Moderate'
-      ? (currentLang === 'zh' ? '中度' : currentLang === 'en' ? 'Moderate' : 'Sederhana')
-      : (currentLang === 'zh' ? '严重' : currentLang === 'en' ? 'Severe' : 'Kritikal');
-    const modeText = currentLang === 'zh' ? '全部人工批准（待审核）' : currentLang === 'en' ? 'Manual Approval (Pending)' : 'Kelulusan Manual (Menunggu)';
+    const dateVal = document.getElementById('bkDate')?.value || '2026-12-10';
+    const slotCnt = getSlotBookedCount(dateVal, selectedSlot);
+    const sevBadgeHtml = isEmergencyRedFlag ? severityBadge('Severe') : severityBadge(chosenSeverity);
 
     preview.innerHTML = currentLang === 'zh'
-      ? `<b>预约摘要：</b> 预约人：<b>${pName}</b> · 性别：<b>${genderLabel(pGender)}</b> · 分级：<b>${sevText}</b> · 诊室：<b>${clinicName(deptKey)}</b> · 医生偏好：<b>${genderLabel(dPref)}</b> · 流程：<b>${modeText}</b>`
+      ? `<b>预约摘要：</b> 预约人：<b>${pName}</b>（${genderLabel(pGender)}）· 评估状态：${sevBadgeHtml} · 诊室：<b>${clinicName(deptKey)}</b> · 时段：<b>${selectedSlot}</b>（已占 ${slotCnt}/${SLOT_CAPACITY}）`
       : currentLang === 'en'
-      ? `<b>Booking Summary:</b> Patient: <b>${pName}</b> (${genderLabel(pGender)}) · Severity: <b>${sevText}</b> · Clinic: <b>${clinicName(deptKey)}</b> · Doctor Pref: <b>${genderLabel(dPref)}</b> · Flow: <b>${modeText}</b>`
-      : `<b>Ringkasan Tempahan:</b> Pesakit: <b>${pName}</b> (${genderLabel(pGender)}) · Tahap: <b>${sevText}</b> · Klinik: <b>${clinicName(deptKey)}</b> · Pilihan Doktor: <b>${genderLabel(dPref)}</b> · Aliran: <b>${modeText}</b>`;
+      ? `<b>Booking Summary:</b> Patient: <b>${pName}</b> (${genderLabel(pGender)}) · Status: ${sevBadgeHtml} · Clinic: <b>${clinicName(deptKey)}</b> · Slot: <b>${selectedSlot}</b> (${slotCnt}/${SLOT_CAPACITY})`
+      : `<b>Ringkasan Tempahan:</b> Pesakit: <b>${pName}</b> (${genderLabel(pGender)}) · Status: ${sevBadgeHtml} · Klinik: <b>${clinicName(deptKey)}</b> · Slot: <b>${selectedSlot}</b> (${slotCnt}/${SLOT_CAPACITY})`;
   }
 
-  return { deptKey, severity };
+  return { deptKey, severity: chosenSeverity };
 }
 
 function getDeptMetrics(key) {
-  const obj = CLINICS[key];
-  const deptAppts = state.appointments.filter(a => a.deptKey === key && a.status !== 'Cancelled' && a.status !== 'Completed');
+  const obj = state.clinics[key];
+  const deptAppts = state.appointments.filter(a => a.deptKey === key && a.status === 'Confirmed');
   const waitingCount = obj.baseWaiting + deptAppts.length;
   const estWaitMins = Math.max(8, Math.round((waitingCount * 5) / obj.counters));
   let level = 'Low';
@@ -2187,13 +2627,17 @@ function statusBadge(st) {
 }
 
 function renderAll() {
+  saveToStorage();
   renderCategoryRouting();
+  renderSlotGrid();
   populateDoctorOptions();
-  evaluateTriageRules();
+  renderBookingPreview();
   renderBookingTargetBanner();
   renderCrowdAndAdminDashboard();
   renderAppointmentsViews();
+  renderCheckinView();
   renderQueueViews();
+  renderPharmacyView();
   renderStaffViews();
   renderFamilyView();
   renderNotifications();
@@ -2202,7 +2646,7 @@ function renderAll() {
 }
 
 function renderCrowdAndAdminDashboard() {
-  const keys = Object.keys(CLINICS);
+  const keys = Object.keys(state.clinics);
   const minUnit = currentLang === 'zh' ? '分钟' : currentLang === 'en' ? 'min' : 'min';
   const patUnit = currentLang === 'zh' ? '人' : currentLang === 'en' ? 'patients' : 'pesakit';
   const cntUnit = currentLang === 'zh' ? '个柜台' : currentLang === 'en' ? 'counters' : 'kaunter';
@@ -2215,7 +2659,7 @@ function renderCrowdAndAdminDashboard() {
           <b style="font-size:12.5px">${clinicName(k)}</b>
           ${crowdBadge(m.level)}
         </div>
-        <div style="font-size:11px;color:var(--muted)">${m.waitingCount} ${patUnit} · ~${m.estWaitMins} ${minUnit} (${CLINICS[k].counters} ${cntUnit})</div>
+        <div style="font-size:11px;color:var(--muted)">${m.waitingCount} ${patUnit} · ~${m.estWaitMins} ${minUnit} (${state.clinics[k].counters} ${cntUnit})</div>
       </div>
     `;
   }).join('');
@@ -2228,7 +2672,7 @@ function renderCrowdAndAdminDashboard() {
         <td>${m.waitingCount} ${patUnit}</td>
         <td>~${m.estWaitMins} ${minUnit}</td>
         <td>${crowdBadge(m.level)}</td>
-        <td class="muted">${CLINICS[k].hours}</td>
+        <td class="muted">${state.clinics[k].hours}</td>
       </tr>
     `;
   }).join('');
@@ -2240,11 +2684,11 @@ function renderCrowdAndAdminDashboard() {
         <td><b>${clinicName(k)}</b></td>
         <td><b>${m.waitingCount}</b> ${patUnit}</td>
         <td><b>~${m.estWaitMins}</b> ${minUnit}</td>
-        <td><b>${CLINICS[k].counters}</b> ${cntUnit}</td>
+        <td><b>${state.clinics[k].counters}</b> ${cntUnit}</td>
         <td>${crowdBadge(m.level)}</td>
         <td style="display:flex;gap:6px;flex-wrap:wrap">
           <button class="btn btn-primary btn-sm" onclick="adjustCounter('${k}', 1)">＋</button>
-          <button class="btn btn-outline btn-sm" onclick="adjustCounter('${k}', -1)" ${CLINICS[k].counters <= 1 ? 'disabled' : ''}>－</button>
+          <button class="btn btn-outline btn-sm" onclick="adjustCounter('${k}', -1)" ${state.clinics[k].counters <= 1 ? 'disabled' : ''}>－</button>
         </td>
       </tr>
     `;
@@ -2268,7 +2712,7 @@ function renderCrowdAndAdminDashboard() {
   document.getElementById('adminTopStats').innerHTML = `
     <div class="stat"><span>${lbls[0]}</span><strong>${320 + state.appointments.length}</strong></div>
     <div class="stat"><span>${lbls[1]}</span><strong>${totalWaiting}</strong></div>
-    <div class="stat"><span>${lbls[2]}</span><strong>${keys.reduce((s, k) => s + CLINICS[k].counters, 0)}</strong></div>
+    <div class="stat"><span>${lbls[2]}</span><strong>${keys.reduce((s, k) => s + state.clinics[k].counters, 0)}</strong></div>
     <div class="stat"><span>${lbls[3]}</span><strong>${state.appointments.filter(a => a.status === 'Cancelled').length + 12}</strong></div>
   `;
 
@@ -2301,76 +2745,168 @@ function renderCrowdAndAdminDashboard() {
 }
 
 function adjustCounter(key, delta) {
-  const next = CLINICS[key].counters + delta;
+  const next = state.clinics[key].counters + delta;
   if (next < 1) return;
-  CLINICS[key].counters = next;
-  renderCrowdAndAdminDashboard();
-}
-
-function selectSlot(btn, time) {
-  document.querySelectorAll('.slot').forEach(s => s.classList.remove('selected'));
-  btn.classList.add('selected');
-  selectedSlot = time;
+  state.clinics[key].counters = next;
+  renderAll();
 }
 
 function submitBooking() {
   if (!activeUser || activeUser.role !== 'patient') return;
+  if (isEmergencyRedFlag) {
+    toast(currentLang === 'zh'
+      ? '危重红线状态下已暂停常规预约，请拨打 999 或前往急诊部'
+      : currentLang === 'en'
+      ? 'Routine booking is paused for Red Flag symptoms; call 999 or visit Emergency'
+      : 'Tempahan biasa dijeda untuk gejala Red Flag; hubungi 999 atau ke Kecemasan');
+    return;
+  }
+
   const date = document.getElementById('bkDate').value;
   if (!date) return;
 
-  const { deptKey, severity } = evaluateTriageRules();
+  const { deptKey, severity } = renderBookingPreview();
   const docPref = document.getElementById('bkDoctorPref')?.value || 'none';
   const inputName = (document.getElementById('bkPatientName')?.value || '').trim();
   const targetName = inputName || (bookingForDependent ? bookingForDependent.name : activeUser.name);
-  const targetGender = bookingForDependent && targetName === bookingForDependent.name
-    ? bookingForDependent.gender
+
+  if (!isValidPatientName(targetName)) {
+    toast(currentLang === 'zh'
+      ? '请输入有效的预约看诊人姓名'
+      : currentLang === 'en'
+      ? 'Please enter a valid patient name'
+      : 'Sila masukkan nama pesakit yang sah');
+    return;
+  }
+
+  const ctx = getCurrentBookingContext();
+  const existingActive = getActiveBookingForPerson(targetName, ctx);
+  if (existingActive) {
+    toast(currentLang === 'zh'
+      ? `${targetName} 已有未完成预约（${existingActive.id}），需完成后才能再预约`
+      : currentLang === 'en'
+      ? `${targetName} already has an active booking (${existingActive.id}); complete it first`
+      : `${targetName} sudah mempunyai tempahan aktif (${existingActive.id}); selesaikan dahulu`);
+    renderBookingTargetBanner();
+    return;
+  }
+
+  const currentSlotCount = getSlotBookedCount(date, selectedSlot);
+  if (currentSlotCount >= SLOT_CAPACITY) {
+    toast(currentLang === 'zh'
+      ? `该时段（${date} ${selectedSlot}）已满 ${SLOT_CAPACITY} 人，请选择其他时段`
+      : currentLang === 'en'
+      ? `Slot ${date} ${selectedSlot} has reached max ${SLOT_CAPACITY} patients`
+      : `Slot ${date} ${selectedSlot} telah mencapai had ${SLOT_CAPACITY} pesakit`);
+    renderSlotGrid();
+    return;
+  }
+
+  const matchedFam = ctx.isDependent
+    ? (state.family.find(f => f.id === ctx.dependentId) || bookingForDependent)
+    : null;
+
+  const targetGender = matchedFam
+    ? matchedFam.gender
     : (document.getElementById('bkPatientGender').value || activeUser.gender);
+
+  const targetIc = matchedFam ? matchedFam.ic : activeUser.ic;
   const newId = 'MQ-' + Math.floor(200 + Math.random() * 799);
-  const previewDoc = pickDoctorForAppointment(deptKey, docPref, targetGender);
-  const tempQueueNo = deptKey.slice(0, 2).toUpperCase() + Math.floor(30 + Math.random() * 60);
-
-  state.appointments.unshift({
-    id: newId,
-    patient: targetName,
-    patientGender: targetGender,
-    deptKey,
-    docPref,
-    matchedDoc: '-',
-    matchedDocGender: null,
-    severity,
-    screeningMode: 'Manual Approval',
-    date,
-    time: selectedSlot,
-    status: 'Pending',
-    arrival: 'Not Arrived',
-    queueNo: '-'
-  });
-
-  state.queueList.push({
-    no: tempQueueNo,
-    patient: targetName,
-    deptKey,
-    assignedDoc: previewDoc.name,
-    assignedDocGender: previewDoc.gender,
-    status: 'Waiting',
-    ahead: 8 + Math.floor(Math.random() * 7),
-    servingNum: 10
-  });
-  selectedQueueTicketNo = tempQueueNo;
-
   const receipt = document.getElementById('bookingReceipt');
   receipt.classList.remove('hidden');
-  receipt.innerHTML = currentLang === 'zh'
-    ? `✅ 已提交预约 <b>${newId}</b> · 预约人：<b>${targetName}</b>（${genderLabel(targetGender)}）· 诊室：<b>${clinicName(deptKey)}</b> · 偏好：<b>${genderLabel(docPref)}</b> · ${statusBadge('Pending')}`
-    : currentLang === 'en'
-    ? `✅ Submitted <b>${newId}</b> · Patient: <b>${targetName}</b> (${genderLabel(targetGender)}) · Clinic: <b>${clinicName(deptKey)}</b> · Pref: <b>${genderLabel(docPref)}</b> · ${statusBadge('Pending')}`
-    : `✅ Permohonan <b>${newId}</b> dihantar · Pesakit: <b>${targetName}</b> (${genderLabel(targetGender)}) · Klinik: <b>${clinicName(deptKey)}</b> · Pilihan: <b>${genderLabel(docPref)}</b> · ${statusBadge('Pending')}`;
+
+  if (severity === 'Mild') {
+    const assigned = pickDoctorForAppointment(deptKey, docPref);
+    const qNo = allocateNextQueueNo(deptKey, 'Mild');
+
+    state.appointments.unshift({
+      id: newId,
+      ownerUsername: activeUser.name,
+      patient: targetName,
+      patientGender: targetGender,
+      patientIc: targetIc,
+      isDependent: ctx.isDependent,
+      dependentId: ctx.dependentId || null,
+      deptKey,
+      docPref,
+      matchedDoc: assigned.name,
+      matchedDocGender: assigned.gender,
+      severity: 'Mild',
+      screeningMode: 'AI Auto-Approved',
+      date,
+      time: selectedSlot,
+      status: 'Confirmed',
+      arrival: 'Not Arrived',
+      queueNo: qNo
+    });
+
+    state.queueList.push({
+      apptId: newId,
+      no: qNo,
+      patient: targetName,
+      dependentId: ctx.dependentId || null,
+      deptKey,
+      severity: 'Mild',
+      assignedDoc: assigned.name,
+      assignedDocGender: assigned.gender,
+      status: 'Waiting',
+      ahead: 6 + state.queueList.length * 2,
+      servingNum: 10
+    });
+
+    selectedQueueTicketNo = qNo;
+    receipt.innerHTML = currentLang === 'zh'
+      ? `✅ <b>AI 已自动同意预约 ${newId}</b> · 预约人：<b>${targetName}</b>（${genderLabel(targetGender)} · IC: ${targetIc}）· 病症程度：${severityBadge('Mild')} · 诊室：<b>${clinicName(deptKey)}</b> · 医生：<b>${assigned.name}</b> · 排队号：<b>${qNo}</b>`
+      : currentLang === 'en'
+      ? `✅ <b>AI Auto-Approved ${newId}</b> · Patient: <b>${targetName}</b> (${genderLabel(targetGender)} · IC: ${targetIc}) · Severity: ${severityBadge('Mild')} · Clinic: <b>${clinicName(deptKey)}</b> · Doctor: <b>${assigned.name}</b> · Queue No.: <b>${qNo}</b>`
+      : `✅ <b>AI Meluluskan Automatik ${newId}</b> · Pesakit: <b>${targetName}</b> (${genderLabel(targetGender)} · IC: ${targetIc}) · Tahap: ${severityBadge('Mild')} · Klinik: <b>${clinicName(deptKey)}</b> · Doktor: <b>${assigned.name}</b> · Giliran: <b>${qNo}</b>`;
+
+    toast(currentLang === 'zh'
+      ? `轻度预约 ${newId} 已由 AI 自动同意，排队号 ${qNo}`
+      : currentLang === 'en'
+      ? `Mild booking ${newId} auto-approved by AI · Queue ${qNo}`
+      : `Tempahan ringan ${newId} diluluskan AI · Giliran ${qNo}`);
+  } else {
+    state.appointments.unshift({
+      id: newId,
+      ownerUsername: activeUser.name,
+      patient: targetName,
+      patientGender: targetGender,
+      patientIc: targetIc,
+      isDependent: ctx.isDependent,
+      dependentId: ctx.dependentId || null,
+      deptKey,
+      docPref,
+      matchedDoc: '-',
+      matchedDocGender: null,
+      severity: 'Moderate',
+      screeningMode: 'Admin Approval',
+      date,
+      time: selectedSlot,
+      status: 'Pending',
+      arrival: 'Not Arrived',
+      queueNo: '-'
+    });
+
+    receipt.innerHTML = currentLang === 'zh'
+      ? `⏳ 已提交预约 <b>${newId}</b> · 预约人：<b>${targetName}</b>（${genderLabel(targetGender)} · IC: ${targetIc}）· 病症程度：${severityBadge('Moderate')} · 诊室：<b>${clinicName(deptKey)}</b> · 当前为<b>待审核（需 Admin 批准后才同意并派发 M 序号）</b>`
+      : currentLang === 'en'
+      ? `⏳ Submitted <b>${newId}</b> · Patient: <b>${targetName}</b> (${genderLabel(targetGender)} · IC: ${targetIc}) · Severity: ${severityBadge('Moderate')} · Clinic: <b>${clinicName(deptKey)}</b> · <b>Pending Admin approval (M queue assigned upon approval)</b>`
+      : `⏳ Permohonan <b>${newId}</b> dihantar · Pesakit: <b>${targetName}</b> (${genderLabel(targetGender)} · IC: ${targetIc}) · Tahap: ${severityBadge('Moderate')} · Klinik: <b>${clinicName(deptKey)}</b> · <b>Menunggu kelulusan Admin (giliran siri M selepas lulus)</b>`;
+
+    toast(currentLang === 'zh'
+      ? `已提交中度预约 ${newId}（${targetName}），等待 Admin 审批`
+      : currentLang === 'en'
+      ? `Submitted moderate booking ${newId} for ${targetName} (Pending Admin)`
+      : `Permohonan sederhana ${newId} dihantar untuk ${targetName} (Menunggu Admin)`);
+  }
 
   bookingForDependent = null;
   renderAll();
 }
 
 function filterMyAppts(tab, btn) {
+  clearPendingCancel();
   currentApptTab = tab;
   document.querySelectorAll('.tabs .tab').forEach(t => t.classList.remove('active'));
   btn.classList.add('active');
@@ -2378,10 +2914,14 @@ function filterMyAppts(tab, btn) {
 }
 
 function openReschedule(id, currentDate, currentTime) {
+  clearPendingCancel();
   reschedulingId = id;
   document.getElementById('reschedIdLabel').textContent = id;
   document.getElementById('reschedDate').value = currentDate;
-  document.getElementById('reschedTime').value = currentTime;
+  const timeSel = document.getElementById('reschedTime');
+  if (timeSel && Array.from(timeSel.options).some(o => o.value === currentTime)) {
+    timeSel.value = currentTime;
+  }
   document.getElementById('rescheduleBox').classList.remove('hidden');
 }
 
@@ -2395,13 +2935,62 @@ function confirmReschedule() {
   const appt = state.appointments.find(a => a.id === reschedulingId);
   const newDate = document.getElementById('reschedDate').value;
   const newTime = document.getElementById('reschedTime').value;
-  if (appt && newDate) {
-    appt.date = newDate;
-    appt.time = newTime;
-    appt.status = 'Pending';
-    closeReschedule();
-    renderAll();
+  if (!appt || !newDate) return;
+
+  if (getSlotBookedCount(newDate, newTime) >= SLOT_CAPACITY) {
+    toast(currentLang === 'zh'
+      ? `新时段已满 ${SLOT_CAPACITY} 人`
+      : currentLang === 'en'
+      ? `New slot is full (${SLOT_CAPACITY}/${SLOT_CAPACITY})`
+      : `Slot baharu penuh (${SLOT_CAPACITY}/${SLOT_CAPACITY})`);
+    return;
   }
+
+  appt.date = newDate;
+  appt.time = newTime;
+  state.queueList = state.queueList.filter(q => q.apptId !== appt.id);
+
+  if (appt.severity === 'Mild') {
+    const assigned = pickDoctorForAppointment(appt.deptKey, appt.docPref);
+    appt.matchedDoc = assigned.name;
+    appt.matchedDocGender = assigned.gender;
+    appt.status = 'Confirmed';
+    appt.queueNo = allocateNextQueueNo(appt.deptKey, 'Mild');
+    state.queueList.push({
+      apptId: appt.id,
+      no: appt.queueNo,
+      patient: appt.patient,
+      dependentId: appt.dependentId || null,
+      deptKey: appt.deptKey,
+      severity: 'Mild',
+      assignedDoc: assigned.name,
+      assignedDocGender: assigned.gender,
+      status: 'Waiting',
+      ahead: 6 + state.queueList.length * 2,
+      servingNum: 10
+    });
+    selectedQueueTicketNo = appt.queueNo;
+  } else {
+    appt.status = 'Pending';
+    appt.queueNo = '-';
+    appt.matchedDoc = '-';
+    appt.matchedDocGender = null;
+  }
+
+  closeReschedule();
+  renderAll();
+}
+
+function getPatientScopeAppointments() {
+  if (!activeUser || activeUser.role !== 'patient') return [];
+  const familyNames = new Set(state.family.map(f => f.name));
+  const familyIds = new Set(state.family.map(f => f.id));
+  return state.appointments.filter(a =>
+    a.ownerUsername === activeUser.name ||
+    a.patient === activeUser.name ||
+    familyNames.has(a.patient) ||
+    (a.dependentId && familyIds.has(a.dependentId))
+  );
 }
 
 function renderAppointmentsViews() {
@@ -2409,13 +2998,7 @@ function renderAppointmentsViews() {
   document.getElementById('hPendingBadge').textContent = pendingCount;
 
   if (activeUser && activeUser.role === 'patient') {
-    const familyNames = state.family.map(f => f.name);
-    const bookedNames = state.appointments
-      .filter(a => a.patient === activeUser.name || familyNames.includes(a.patient))
-      .map(a => a.patient);
-    const myAppts = state.appointments.filter(a =>
-      a.patient === activeUser.name || familyNames.includes(a.patient) || bookedNames.includes(a.patient)
-    );
+    const myAppts = getPatientScopeAppointments();
     document.getElementById('pApptBadge').textContent = myAppts.filter(a => a.status !== 'Cancelled' && a.status !== 'Completed').length;
 
     const filtered = myAppts.filter(a => {
@@ -2424,32 +3007,39 @@ function renderAppointmentsViews() {
       return a.status === 'Cancelled';
     });
 
-    const btnLabels = {
-      ms: ['Jadual Semula', 'Batal'],
-      en: ['Reschedule', 'Cancel'],
-      zh: ['改期', '取消']
-    }[currentLang];
+    const reschedBtnLabel = currentLang === 'zh' ? '改期' : currentLang === 'en' ? 'Reschedule' : 'Jadual Semula';
+    const cancelBaseLabel = currentLang === 'zh' ? '取消' : currentLang === 'en' ? 'Cancel' : 'Batal';
+
+    const emptyApptMsg = currentLang === 'zh'
+      ? '目前还没有预约记录。请前往“预约看诊”提交申请。'
+      : currentLang === 'en'
+      ? 'No appointments yet. Go to Book Appointment to submit one.'
+      : 'Tiada rekod temujanji buat masa ini. Sila ke Tempah Temujanji.';
 
     document.getElementById('myApptsContainer').innerHTML = filtered.length === 0
-      ? `<p class="muted">—</p>`
+      ? `<p class="muted">${emptyApptMsg}</p>`
       : filtered.map(a => {
         const docInfo = a.matchedDoc && a.matchedDoc !== '-'
-          ? `<b>${a.matchedDoc}</b> (${genderLabel(a.matchedDocGender)})`
-          : `<i>${currentLang === 'zh' ? '待批准分配' : currentLang === 'en' ? 'Pending assignment' : 'Menunggu agihan'}</i>`;
+          ? `<b>${a.matchedDoc}</b> (${genderLabel(a.matchedDocGender)}) · ${currentLang === 'zh' ? '排队号：' : currentLang === 'en' ? 'Queue: ' : 'Giliran: '}<b>${a.queueNo}</b>`
+          : `<i>${currentLang === 'zh' ? '等待 Admin 批准后分配医生与 M 序号' : currentLang === 'en' ? 'Waiting for Admin approval & M queue no.' : 'Menunggu kelulusan Admin & giliran M'}</i>`;
+        const cKey = `appt-cancel-${a.id}`;
+        const roleTag = a.isDependent
+          ? `<span class="gender-tag" style="background:#fef3c7;color:#92400e">${currentLang === 'zh' ? '家属代管' : currentLang === 'en' ? 'Family Pass' : 'Pas Keluarga'}</span>`
+          : `<span class="gender-tag">${currentLang === 'zh' ? '本人' : currentLang === 'en' ? 'Self' : 'Sendiri'}</span>`;
         return `
           <div class="list-row">
             <div style="display:flex;align-items:center;gap:12px">
               <div class="datebox">${a.date.slice(8)}<br>${a.date.slice(5,7)}</div>
               <div>
-                <b>${clinicName(a.deptKey)}</b> <span class="muted">(${a.id})</span>
-                <div class="muted"><b>${a.patient}</b> <span class="gender-tag">${genderLabel(a.patientGender)}</span> · ${docInfo} · <b>${a.time}</b></div>
+                <b>${clinicName(a.deptKey)}</b> ${severityBadge(a.severity)} ${roleTag} <span class="muted">(${a.id})</span>
+                <div class="muted"><b>${a.patient}</b> <span class="gender-tag">${genderLabel(a.patientGender)}</span> ${a.patientIc ? `· IC: ${a.patientIc}` : ''} · ${docInfo} · <b>${a.time}</b></div>
               </div>
             </div>
             <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
               ${statusBadge(a.status)}
               ${(a.status === 'Confirmed' || a.status === 'Pending') ? `
-                <button class="btn btn-outline btn-sm" onclick="openReschedule('${a.id}','${a.date}','${a.time}')">🗓️ ${btnLabels[0]}</button>
-                <button class="btn btn-red btn-sm" onclick="cancelAppt('${a.id}')">${btnLabels[1]}</button>
+                <button class="btn btn-outline btn-sm" onclick="openReschedule('${a.id}','${a.date}','${a.time}')">🗓️ ${reschedBtnLabel}</button>
+                <button class="${getCancelButtonClass(cKey)}" onclick="requestCancelAppt('${a.id}')">${getCancelButtonText(cKey, cancelBaseLabel)}</button>
               ` : ''}
             </div>
           </div>
@@ -2467,189 +3057,380 @@ function renderAppointmentsViews() {
       && (statusF === 'ALL' || a.status === statusF);
   });
 
-  const approveTxt = currentLang === 'zh' ? '✓ 确认批准并派医' : currentLang === 'en' ? '✓ Approve & Assign' : '✓ Lulus & Agih';
-  const cancelTxt = currentLang === 'zh' ? '取消' : currentLang === 'en' ? 'Cancel' : 'Batal';
+  const approveTxt = currentLang === 'zh' ? '✓ 批准并派发 M 序号' : currentLang === 'en' ? '✓ Approve & Assign M' : '✓ Lulus & Agih M';
+  const cancelBaseTxt = currentLang === 'zh' ? '取消' : currentLang === 'en' ? 'Cancel' : 'Batal';
 
-  document.getElementById('adminApptTable').innerHTML = adminFiltered.map(a => {
-    const sevLabel = a.severity === 'Mild'
-      ? (currentLang === 'zh' ? '轻度' : currentLang === 'en' ? 'Mild' : 'Ringan')
-      : a.severity === 'Moderate'
-      ? (currentLang === 'zh' ? '中度' : currentLang === 'en' ? 'Moderate' : 'Sederhana')
-      : (currentLang === 'zh' ? '严重' : currentLang === 'en' ? 'Severe' : 'Kritikal');
-    const modeTxt = currentLang === 'zh' ? `${sevLabel} · 人工审批` : currentLang === 'en' ? `${sevLabel} · Manual` : `${sevLabel} · Manual`;
+  document.getElementById('adminApptTable').innerHTML = adminFiltered.length === 0
+    ? `<tr><td colspan="7" class="muted">${currentLang === 'zh' ? '暂无预约申请' : currentLang === 'en' ? 'No appointment requests' : 'Tiada permohonan temujanji'}</td></tr>`
+    : adminFiltered.map(a => {
+      const modeTxt = a.severity === 'Mild'
+        ? `${severityBadge('Mild')} <span class="muted">${currentLang === 'zh' ? '· AI 自动同意' : currentLang === 'en' ? '· AI Auto' : '· AI Auto'}</span>`
+        : `${severityBadge(a.severity)} <span class="muted">${currentLang === 'zh' ? '· 人工审批（M序号）' : currentLang === 'en' ? '· Manual (M)' : '· Manual (M)'}</span>`;
 
-    const assignedStr = a.matchedDoc && a.matchedDoc !== '-'
-      ? `<b>${a.matchedDoc}</b> <span class="gender-tag">${genderLabel(a.matchedDocGender)}</span>`
-      : `<span class="muted">${currentLang === 'zh' ? '未分配' : currentLang === 'en' ? 'Unassigned' : 'Belum diagih'}</span>`;
+      const assignedStr = a.matchedDoc && a.matchedDoc !== '-'
+        ? `<b>${a.matchedDoc}</b> <span class="gender-tag">${genderLabel(a.matchedDocGender)}</span> · <b>${a.queueNo}</b>`
+        : `<span class="muted">${currentLang === 'zh' ? '待 Admin 审批' : currentLang === 'en' ? 'Pending Admin' : 'Menunggu Admin'}</span>`;
 
-    return `
-      <tr>
-        <td><b>${a.id}</b></td>
-        <td>${a.patient} <span class="gender-tag">${genderLabel(a.patientGender)}</span></td>
-        <td>${clinicName(a.deptKey)}</td>
-        <td>
-          <span class="muted">${currentLang === 'zh' ? '偏好：' : currentLang === 'en' ? 'Pref: ' : 'Pilihan: '}<b>${genderLabel(a.docPref)}</b></span><br>
-          ${assignedStr}
-        </td>
-        <td>${modeTxt}</td>
-        <td>${statusBadge(a.status)}</td>
-        <td>
-          ${a.status === 'Pending' ? `<button class="btn btn-green btn-sm" onclick="adminApproveAppt('${a.id}')">${approveTxt}</button>` : ''}
-          ${a.status !== 'Cancelled' && a.status !== 'Completed' ? `<button class="btn btn-red btn-sm" onclick="cancelAppt('${a.id}')">${cancelTxt}</button>` : '<span class="muted">—</span>'}
-        </td>
-      </tr>
-    `;
-  }).join('');
+      const cKey = `admin-cancel-${a.id}`;
+
+      return `
+        <tr>
+          <td><b>${a.id}</b></td>
+          <td>${a.patient} <span class="gender-tag">${genderLabel(a.patientGender)}</span> ${severityBadge(a.severity)}</td>
+          <td>${clinicName(a.deptKey)}</td>
+          <td>
+            <span class="muted">${currentLang === 'zh' ? '偏好：' : currentLang === 'en' ? 'Pref: ' : 'Pilihan: '}<b>${genderLabel(a.docPref)}</b></span><br>
+            ${assignedStr}
+          </td>
+          <td>${modeTxt}</td>
+          <td>${statusBadge(a.status)}</td>
+          <td>
+            ${a.status === 'Pending' ? `<button class="btn btn-green btn-sm" onclick="adminApproveAppt('${a.id}')">${approveTxt}</button>` : ''}
+            ${a.status !== 'Cancelled' && a.status !== 'Completed' ? `<button class="${getCancelButtonClass(cKey)}" onclick="requestCancelAppt('${a.id}')">${getCancelButtonText(cKey, cancelBaseTxt)}</button>` : '<span class="muted">—</span>'}
+          </td>
+        </tr>
+      `;
+    }).join('');
 }
 
 function adminApproveAppt(id) {
+  clearPendingCancel();
   const appt = state.appointments.find(a => a.id === id);
   if (!appt) return;
-  const assigned = pickDoctorForAppointment(appt.deptKey, appt.docPref, appt.patientGender);
+  const assigned = pickDoctorForAppointment(appt.deptKey, appt.docPref);
   appt.matchedDoc = assigned.name;
   appt.matchedDocGender = assigned.gender;
   appt.status = 'Confirmed';
   if (appt.queueNo === '-') {
-    appt.queueNo = appt.deptKey.slice(0, 2).toUpperCase() + Math.floor(25 + Math.random() * 65);
+    appt.queueNo = allocateNextQueueNo(appt.deptKey, appt.severity);
   }
-  const existingQ = state.queueList.find(q => q.patient === appt.patient && q.deptKey === appt.deptKey);
+  const existingQ = state.queueList.find(q => q.apptId === appt.id);
   if (existingQ) {
     existingQ.no = appt.queueNo;
+    existingQ.patient = appt.patient;
+    existingQ.deptKey = appt.deptKey;
+    existingQ.severity = appt.severity;
     existingQ.assignedDoc = assigned.name;
     existingQ.assignedDocGender = assigned.gender;
+    existingQ.status = 'Waiting';
   } else {
     state.queueList.push({
+      apptId: appt.id,
       no: appt.queueNo,
       patient: appt.patient,
+      dependentId: appt.dependentId || null,
       deptKey: appt.deptKey,
+      severity: appt.severity,
       assignedDoc: assigned.name,
       assignedDocGender: assigned.gender,
       status: 'Waiting',
-      ahead: 9,
+      ahead: 6 + state.queueList.length * 2,
       servingNum: 10
     });
   }
+  selectedQueueTicketNo = appt.queueNo;
   toast(currentLang === 'zh'
-    ? `已批准并分配给 ${assigned.name}（${genderLabel(assigned.gender)}）`
+    ? `已批准 ${appt.patient} (${appt.id})，分配 ${assigned.name}，排队号 ${appt.queueNo}`
     : currentLang === 'en'
-    ? `Approved & assigned to ${assigned.name} (${genderLabel(assigned.gender)})`
-    : `Diluluskan & diagihkan kepada ${assigned.name} (${genderLabel(assigned.gender)})`);
+    ? `Approved ${appt.patient} (${appt.id}), assigned ${assigned.name}, queue ${appt.queueNo}`
+    : `Diluluskan ${appt.patient} (${appt.id}), diagihkan kepada ${assigned.name}, giliran ${appt.queueNo}`);
   renderAll();
 }
 
-function cancelAppt(id) {
+function executeCancelAppt(id) {
   const appt = state.appointments.find(a => a.id === id);
-  if (appt) { appt.status = 'Cancelled'; appt.arrival = 'Cancelled'; renderAll(); }
+  if (appt) {
+    appt.status = 'Cancelled';
+    appt.arrival = 'Cancelled';
+    state.queueList = state.queueList.filter(q => q.apptId !== appt.id);
+    toast(currentLang === 'zh'
+      ? `已取消预约 ${appt.id}（${appt.patient}），该人可重新预约`
+      : currentLang === 'en'
+      ? `Cancelled appointment ${appt.id} (${appt.patient})`
+      : `Temujanji ${appt.id} (${appt.patient}) telah dibatalkan`);
+    renderAll();
+  }
 }
 
-function updatePatientArrival(newArrival) {
-  if (!activeUser || activeUser.role !== 'patient') return;
-  activeUser.arrival = newArrival;
-  const appt = state.appointments.find(a => a.patient === activeUser.name && a.status !== 'Completed');
-  if (appt) {
-    appt.arrival = newArrival;
-    if (newArrival === 'Cancelled') { appt.status = 'Cancelled'; activeUser.status = 'Cancelled'; }
-    else if (newArrival === 'Checked-in') { appt.status = 'Confirmed'; activeUser.status = 'Waiting'; }
-    else { activeUser.status = 'Not Arrived'; }
+function requestCancelAppt(id) {
+  triggerTwoStepCancel(`appt-${id}`, () => executeCancelAppt(id));
+}
+
+function requestCancelInCheckin(apptId) {
+  triggerTwoStepCancel(`checkin-cancel-${apptId}`, () => updateApptArrivalById(apptId, 'Cancelled'));
+}
+
+function handleUnableToAttendClick() {
+  const tracked = getTrackedQueueItems();
+  const item = tracked.find(t => t.no === selectedQueueTicketNo) || tracked[0];
+  if (!item || !item.apptId) return;
+  triggerTwoStepCancel(`vq-unable-${item.apptId}`, () => updateApptArrivalById(item.apptId, 'Cancelled'));
+}
+
+function updateApptArrivalById(apptId, newArrival) {
+  const appt = state.appointments.find(a => a.id === apptId);
+  if (!appt) return;
+  if (appt.status !== 'Confirmed' && newArrival === 'Checked-in') {
+    toast(currentLang === 'zh' ? '该预约尚未经 Admin 批准，暂不能签到' : currentLang === 'en' ? 'Appointment not approved by Admin yet' : 'Temujanji belum diluluskan oleh Admin');
+    return;
   }
+  appt.arrival = newArrival;
+  if (newArrival === 'Cancelled') {
+    appt.status = 'Cancelled';
+    state.queueList = state.queueList.filter(q => q.apptId !== appt.id);
+  } else if (newArrival === 'Checked-in') {
+    const qItem = state.queueList.find(q => q.apptId === appt.id);
+    if (qItem && qItem.status === 'Not Arrived') qItem.status = 'Waiting';
+  }
+  toast(currentLang === 'zh'
+    ? `已更新 ${appt.patient} (${appt.id}) 的状态`
+    : currentLang === 'en'
+    ? `Updated status for ${appt.patient} (${appt.id})`
+    : `Status ${appt.patient} (${appt.id}) dikemas kini`);
   renderAll();
+}
+
+function renderCheckinView() {
+  if (!activeUser || activeUser.role !== 'patient') return;
+  const grid = document.getElementById('multiCheckinGrid');
+  const summary = document.getElementById('ciMultiSummaryBox');
+  if (!grid || !summary) return;
+
+  const approvedAppts = getPatientScopeAppointments().filter(a => a.status === 'Confirmed');
+  const pendingCount = getPatientScopeAppointments().filter(a => a.status === 'Pending').length;
+
+  if (approvedAppts.length === 0) {
+    summary.innerHTML = currentLang === 'zh'
+      ? `暂无已确认的预约可供签到${pendingCount > 0 ? `（另有 <b>${pendingCount}</b> 笔中度预约等待 Admin 批准）` : ''}。`
+      : currentLang === 'en'
+      ? `No confirmed appointments ready for check-in yet${pendingCount > 0 ? ` (<b>${pendingCount}</b> moderate booking(s) pending Admin approval)` : ''}.`
+      : `Tiada temujanji disahkan untuk check-in buat masa ini${pendingCount > 0 ? ` (<b>${pendingCount}</b> tempahan sederhana menunggu kelulusan Admin)` : ''}.`;
+    grid.innerHTML = '';
+    return;
+  }
+
+  const checkedCnt = approvedAppts.filter(a => a.arrival === 'Checked-in').length;
+  summary.innerHTML = currentLang === 'zh'
+    ? `👥 <b>共 ${approvedAppts.length} 笔已确认预约可签到</b>（已签到：<b>${checkedCnt}</b> 笔${pendingCount > 0 ? `；另有 ${pendingCount} 笔中度预约“待审核”` : ''}）。`
+    : currentLang === 'en'
+    ? `👥 <b>${approvedAppts.length} confirmed booking(s) ready for check-in</b> (Checked-in: <b>${checkedCnt}</b>${pendingCount > 0 ? `; ${pendingCount} moderate pending Admin` : ''}).`
+    : `👥 <b>${approvedAppts.length} temujanji disahkan sedia check-in</b> (Sudah check-in: <b>${checkedCnt}</b>${pendingCount > 0 ? `; ${pendingCount} menunggu Admin` : ''}).`;
+
+  const dict = i18n[currentLang];
+  const qLbl = currentLang === 'zh' ? '排队号：' : currentLang === 'en' ? 'Queue No.: ' : 'No. Giliran: ';
+
+  grid.innerHTML = approvedAppts.map(a => {
+    const isChecked = a.arrival === 'Checked-in';
+    const cKey = `checkin-cancel-${a.id}`;
+    return `
+      <div class="ci-person-card ${isChecked ? 'checked' : ''}">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
+            <div>
+              <b style="font-size:14px">${a.patient}</b>
+              <span class="gender-tag">${genderLabel(a.patientGender)}</span>
+              ${severityBadge(a.severity)}
+              <div class="muted" style="margin-top:3px">${clinicName(a.deptKey)} · ${a.date} · <b>${a.time}</b> (${a.id})</div>
+            </div>
+            ${statusBadge(a.arrival)}
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;margin-top:10px;padding:10px;background:#fff;border-radius:10px;border:1px solid var(--line)">
+            <div class="qr"></div>
+            <div>
+              <div class="muted">${qLbl}</div>
+              <div style="font-size:18px;font-weight:900;color:var(--blue)">${a.queueNo}</div>
+              <div class="muted">${statusBadge(a.status)}</div>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px">
+          <button type="button" class="btn btn-primary btn-sm" onclick="updateApptArrivalById('${a.id}', 'Checked-in')">${dict.btnArrivedCheckin}</button>
+          <button type="button" class="btn btn-amber btn-sm" onclick="updateApptArrivalById('${a.id}', 'Not Arrived')">${dict.btnNotArrived}</button>
+          <button type="button" class="${getCancelButtonClass(cKey)}" onclick="requestCancelInCheckin('${a.id}')">${getCancelButtonText(cKey, dict.btnCancelAttend)}</button>
+        </div>
+      </div>
+    `;
+  }).join('');
 }
 
 function getTrackedQueueItems() {
   if (!activeUser || activeUser.role !== 'patient') return [];
-  const familyNames = state.family.map(f => f.name);
-  const apptNames = state.appointments
-    .filter(a => a.patient === activeUser.name || familyNames.includes(a.patient))
-    .map(a => a.patient);
-  const allowedNames = new Set([activeUser.name, ...familyNames, ...apptNames]);
-  return state.queueList.filter(q => allowedNames.has(q.patient));
+  const approvedAppts = getPatientScopeAppointments().filter(a => a.status === 'Confirmed' && a.queueNo !== '-');
+  const results = [];
+
+  approvedAppts.forEach((a, idx) => {
+    let qItem = state.queueList.find(q => q.apptId === a.id);
+    if (!qItem) {
+      qItem = {
+        apptId: a.id,
+        no: a.queueNo,
+        patient: a.patient,
+        dependentId: a.dependentId || null,
+        deptKey: a.deptKey,
+        severity: a.severity,
+        assignedDoc: a.matchedDoc && a.matchedDoc !== '-' ? a.matchedDoc : '',
+        assignedDocGender: a.matchedDocGender || null,
+        status: 'Waiting',
+        ahead: 6 + idx * 3,
+        servingNum: 10
+      };
+      state.queueList.push(qItem);
+    } else {
+      qItem.no = a.queueNo;
+      qItem.patient = a.patient;
+      qItem.deptKey = a.deptKey;
+      qItem.severity = a.severity;
+      if (a.matchedDoc && a.matchedDoc !== '-') {
+        qItem.assignedDoc = a.matchedDoc;
+        qItem.assignedDocGender = a.matchedDocGender;
+      }
+    }
+    results.push(qItem);
+  });
+
+  return results;
 }
 
 function selectQueueCard(qNo) {
+  clearPendingCancel();
   selectedQueueTicketNo = qNo;
+  renderQueueViews();
+}
+
+function jumpToQueueItem(qNo) {
+  clearPendingCancel();
+  selectedQueueTicketNo = qNo;
+  navTo('p-queue');
   renderQueueViews();
 }
 
 function renderQueueViews() {
   if (!activeUser || activeUser.role !== 'patient') return;
+  const myAppts = getPatientScopeAppointments().filter(a => a.status !== 'Cancelled' && a.status !== 'Completed');
   const tracked = getTrackedQueueItems();
-  if (tracked.length > 0 && !tracked.some(t => t.no === selectedQueueTicketNo)) {
-    selectedQueueTicketNo = tracked[0].no;
-  }
-  const activeItem = tracked.find(t => t.no === selectedQueueTicketNo) || tracked[0] || {
-    no: activeUser.queueNo,
-    patient: activeUser.name,
-    deptKey: activeUser.deptKey,
-    assignedDoc: '-',
-    status: activeUser.status,
-    ahead: activeUser.ahead,
-    servingNum: activeUser.servingNum
-  };
 
   const minUnit = currentLang === 'zh' ? '分钟' : currentLang === 'en' ? 'min' : 'min';
   const waitUnit = currentLang === 'zh' ? '约 ' : currentLang === 'en' ? '~' : '~';
-  const estWait = activeItem.ahead * 3;
-  const pct = Math.min(100, Math.max(10, 100 - activeItem.ahead * 4));
-  const servingCode = 'A' + String(activeItem.servingNum).padStart(3, '0');
-  const notCheckedLabel = currentLang === 'zh' ? '尚未签到' : currentLang === 'en' ? 'Not Checked-in' : 'Belum Check-in';
-  const aheadLabel = currentLang === 'zh' ? `${activeItem.ahead} 人在前方` : currentLang === 'en' ? `${activeItem.ahead} ahead` : `${activeItem.ahead} di hadapan`;
+  const noneLabel = currentLang === 'zh' ? '暂无排队' : currentLang === 'en' ? 'No Queue' : 'Tiada Giliran';
 
-  document.getElementById('dashNextDept').textContent = `✓ ${clinicName(activeUser.deptKey)} · 10:30 AM`;
-  document.getElementById('dashQueueNum').textContent = activeUser.arrival === 'Checked-in' ? activeUser.queueNo : notCheckedLabel;
-  document.getElementById('dashQueueAhead').textContent = aheadLabel;
-  document.getElementById('dashWaitTime').textContent = `${estWait} ${minUnit}`;
-  document.getElementById('dashCounterSmall').textContent = clinicCounter(activeUser.deptKey);
-  document.getElementById('dashQueueDeptCounter').textContent = `${clinicName(activeUser.deptKey)} · ${clinicCounter(activeUser.deptKey)}`;
-  document.getElementById('dashCardQueue').textContent = activeUser.queueNo;
-  document.getElementById('dashProgress').style.width = pct + '%';
-  document.getElementById('dashAheadText').textContent = aheadLabel;
-  document.getElementById('dashWaitText').textContent = `${waitUnit}${estWait} ${minUnit}`;
-  document.getElementById('dashServingNow').innerHTML = `${i18n[currentLang].lblCurrentServing}: <b>${servingCode}</b>`;
+  const nextAppt = myAppts[0];
+  document.getElementById('dashNextDate').textContent = nextAppt ? `${nextAppt.date} · ${nextAppt.time}` : (currentLang === 'zh' ? '暂无预约' : currentLang === 'en' ? 'No Appointment' : 'Tiada Temujanji');
+  document.getElementById('dashNextDept').textContent = nextAppt
+    ? `${nextAppt.patient} · ${severityLabel(nextAppt.severity)} · ${clinicName(nextAppt.deptKey)} (${statusBadge(nextAppt.status).replace(/<[^>]+>/g,'')})${myAppts.length > 1 ? ` · +${myAppts.length - 1}` : ''}`
+    : '';
 
-  const multiGrid = document.getElementById('multiQueueCardsGrid');
-  if (multiGrid) {
-    multiGrid.innerHTML = tracked.map(q => {
-      const qWait = q.ahead * 3;
-      const isSel = q.no === activeItem.no;
-      const aheadTxt = currentLang === 'zh' ? `前方 ${q.ahead} 人` : currentLang === 'en' ? `${q.ahead} ahead` : `${q.ahead} di hadapan`;
-      const waitTxt = currentLang === 'zh' ? `预计约 ${qWait} 分钟` : currentLang === 'en' ? `Est. ~${qWait} min` : `Anggaran ~${qWait} min`;
-      return `
-        <div class="q-item-card ${isSel ? 'selected' : ''}" onclick="selectQueueCard('${q.no}')">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
-            <b>${q.patient}</b>
-            ${statusBadge(q.status)}
-          </div>
-          <div style="font-size:22px;font-weight:900;color:var(--blue);margin:6px 0">${q.no}</div>
-          <div class="muted">${clinicName(q.deptKey)} · ${aheadTxt} · <b>${waitTxt}</b></div>
-        </div>
-      `;
-    }).join('');
+  const dashStack = document.getElementById('dashQueueStack');
+
+  if (tracked.length === 0) {
+    dashStack.innerHTML = `
+      <div class="queue-card" style="opacity:.85">
+        <div style="font-size:12px;color:#475569">${noneLabel}</div>
+        <div class="queue-number">${noneLabel}</div>
+        <div class="muted">${
+          currentLang === 'zh'
+            ? '轻度预约由 AI 自动同意并生成诊室号；中度预约经 Admin 批准后生成 M 序号。'
+            : currentLang === 'en'
+            ? 'Mild bookings get a clinic queue number automatically; moderate bookings get an M queue number once approved by Admin.'
+            : 'Tempahan ringan mendapat giliran klinik automatik; sederhana mendapat giliran M selepas lulus Admin.'
+        }</div>
+      </div>
+    `;
+
+    document.getElementById('multiQueueCardsGrid').innerHTML = `<p class="muted">${
+      currentLang === 'zh'
+        ? '目前没有已生效的排队号码。'
+        : currentLang === 'en'
+        ? 'No active queue numbers yet.'
+        : 'Tiada nombor giliran aktif lagi.'
+    }</p>`;
+    document.getElementById('vqDetailCard').classList.add('hidden');
+    document.getElementById('queueAlertBanner').innerHTML = currentLang === 'zh'
+      ? `ℹ️ <b>当前无排队记录：</b> 轻度预约由 AI 自动生成排队号；中度预约需 Admin 批准后生成 M 序号。`
+      : currentLang === 'en'
+      ? `ℹ️ <b>No Active Queue:</b> Mild bookings receive clinic queue numbers automatically; moderate bookings receive M numbers upon Admin approval.`
+      : `ℹ️ <b>Tiada Giliran Aktif:</b> Giliran ringan dijana automatik oleh AI; giliran sederhana (M) dijana selepas lulus Admin.`;
+    return;
   }
 
-  document.getElementById('vqHeaderDept').textContent = `${clinicName(activeItem.deptKey)} · ${clinicCounter(activeItem.deptKey)}`;
+  dashStack.innerHTML = tracked.map(q => {
+    const qWait = q.ahead * 3;
+    const qPct = Math.min(100, Math.max(10, 100 - q.ahead * 4));
+    const qServing = q.no.startsWith('M') ? 'M' + Math.max(1, q.servingNum - 9) : 'A' + String(q.servingNum).padStart(3, '0');
+    const aheadTxt = currentLang === 'zh' ? `${q.ahead} 人在前方` : currentLang === 'en' ? `${q.ahead} ahead` : `${q.ahead} di hadapan`;
+    const waitTxt = `${waitUnit}${qWait} ${minUnit}`;
+    const servingTxt = currentLang === 'zh' ? `当前正在看诊：<b>${qServing}</b>` : currentLang === 'en' ? `Now Serving: <b>${qServing}</b>` : `Sedang Dilayan: <b>${qServing}</b>`;
+    const isSel = q.no === selectedQueueTicketNo;
+
+    return `
+      <div class="queue-card ${isSel ? 'selected-mini' : ''}" onclick="jumpToQueueItem('${q.no}')">
+        <div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#475569;gap:8px;flex-wrap:wrap">
+          <span><b>${q.patient}</b> · ${severityBadge(q.severity || 'Mild')} · ${clinicName(q.deptKey)}</span>
+          <span>${servingTxt}</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-top:4px">
+          <div class="queue-number" style="margin:0">${q.no}</div>
+          ${statusBadge(q.status)}
+        </div>
+        <div class="progress" style="margin:8px 0"><i style="width:${qPct}%"></i></div>
+        <div style="display:flex;justify-content:space-between;font-size:11px;color:#475569">
+          <span>${aheadTxt}</span>
+          <b>${waitTxt}</b>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  document.getElementById('vqDetailCard').classList.remove('hidden');
+  if (!tracked.some(t => t.no === selectedQueueTicketNo)) {
+    selectedQueueTicketNo = tracked[0].no;
+  }
+  const activeItem = tracked.find(t => t.no === selectedQueueTicketNo) || tracked[0];
+  const estWait = activeItem.ahead * 3;
+  const pct = Math.min(100, Math.max(10, 100 - activeItem.ahead * 4));
+  const servingCode = activeItem.no.startsWith('M')
+    ? 'M' + Math.max(1, activeItem.servingNum - 9)
+    : 'A' + String(activeItem.servingNum).padStart(3, '0');
+
+  document.getElementById('multiQueueCardsGrid').innerHTML = tracked.map(q => {
+    const qWait = q.ahead * 3;
+    const isSel = q.no === activeItem.no;
+    const aheadTxt = currentLang === 'zh' ? `前方 ${q.ahead} 人` : currentLang === 'en' ? `${q.ahead} ahead` : `${q.ahead} di hadapan`;
+    const waitTxt = currentLang === 'zh' ? `预计约 ${qWait} 分钟` : currentLang === 'en' ? `Est. ~${qWait} min` : `Anggaran ~${qWait} min`;
+    return `
+      <div class="q-item-card ${isSel ? 'selected' : ''}" onclick="selectQueueCard('${q.no}')">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+          <b>${q.patient}</b>
+          ${statusBadge(q.status)}
+        </div>
+        <div style="margin-top:4px">${severityBadge(q.severity || 'Mild')}</div>
+        <div style="font-size:22px;font-weight:900;color:var(--blue);margin:6px 0">${q.no}</div>
+        <div class="muted">${clinicName(q.deptKey)} · ${aheadTxt} · <b>${waitTxt}</b></div>
+      </div>
+    `;
+  }).join('');
+
+  document.getElementById('vqHeaderDept').textContent = `${clinicName(activeItem.deptKey)} · ${clinicCounter(activeItem.deptKey)} · ${severityLabel(activeItem.severity || 'Mild')}`;
   document.getElementById('vqNumber').textContent = activeItem.no;
   document.getElementById('vqPatientNameLine').textContent = currentLang === 'zh'
-    ? `当前查看对象：${activeItem.patient}${activeItem.assignedDoc && activeItem.assignedDoc !== '-' ? ' · 医生：' + activeItem.assignedDoc : ''}`
+    ? `当前查看对象：${activeItem.patient}（${severityLabel(activeItem.severity || 'Mild')}）${activeItem.assignedDoc && activeItem.assignedDoc !== '-' ? ' · 医生：' + activeItem.assignedDoc : ''}`
     : currentLang === 'en'
-    ? `Viewing: ${activeItem.patient}${activeItem.assignedDoc && activeItem.assignedDoc !== '-' ? ' · Doctor: ' + activeItem.assignedDoc : ''}`
-    : `Melihat: ${activeItem.patient}${activeItem.assignedDoc && activeItem.assignedDoc !== '-' ? ' · Doktor: ' + activeItem.assignedDoc : ''}`;
+    ? `Viewing: ${activeItem.patient} (${severityLabel(activeItem.severity || 'Mild')})${activeItem.assignedDoc && activeItem.assignedDoc !== '-' ? ' · Doctor: ' + activeItem.assignedDoc : ''}`
+    : `Melihat: ${activeItem.patient} (${severityLabel(activeItem.severity || 'Mild')})${activeItem.assignedDoc && activeItem.assignedDoc !== '-' ? ' · Doktor: ' + activeItem.assignedDoc : ''}`;
 
   document.getElementById('vqServing').textContent = servingCode;
   document.getElementById('vqAhead').textContent = activeItem.ahead;
   document.getElementById('vqWait').textContent = `${estWait} ${minUnit}`;
   document.getElementById('vqProgress').style.width = pct + '%';
 
-  const regDoneText = currentLang === 'zh' ? '已完成签到' : currentLang === 'en' ? 'Checked-in' : 'Selesai Check-in';
-  document.getElementById('etaReg').textContent = activeUser.arrival === 'Checked-in' ? regDoneText : `~5 ${minUnit}`;
+  document.getElementById('etaReg').textContent = `~5 ${minUnit}`;
   document.getElementById('etaConsult').textContent = `~${estWait} ${minUnit}`;
   document.getElementById('etaPharm').textContent = `~${Math.max(8, Math.round(estWait * 0.45))} ${minUnit}`;
 
-  const alertBox = document.getElementById('queueAlertBanner');
-  alertBox.innerHTML = currentLang === 'zh'
-    ? `🔔 <b>当前叫号：${servingCode}</b> · <b>${activeItem.patient}</b> 前方 <b>${activeItem.ahead}</b> 人（约 <b>${estWait}</b> 分钟）`
+  document.getElementById('queueAlertBanner').innerHTML = currentLang === 'zh'
+    ? `🔔 <b>共 ${tracked.length} 条已生效排队</b> · 当前选中 <b>${activeItem.patient} (${activeItem.no})</b> · 当前叫号：<b>${servingCode}</b> · 前方 <b>${activeItem.ahead}</b> 人（约 <b>${estWait}</b> 分钟）`
     : currentLang === 'en'
-    ? `🔔 <b>Now Serving: ${servingCode}</b> · <b>${activeItem.patient}</b> has <b>${activeItem.ahead}</b> ahead (~<b>${estWait}</b> min)`
-    : `🔔 <b>Sedang Dilayan: ${servingCode}</b> · <b>${activeItem.patient}</b> ada <b>${activeItem.ahead}</b> di hadapan (~<b>${estWait}</b> min)`;
+    ? `🔔 <b>${tracked.length} Active Queue(s)</b> · Selected <b>${activeItem.patient} (${activeItem.no})</b> · Now Serving: <b>${servingCode}</b> · <b>${activeItem.ahead}</b> ahead (~<b>${estWait}</b> min)`
+    : `🔔 <b>${tracked.length} Giliran Aktif</b> · Dipilih <b>${activeItem.patient} (${activeItem.no})</b> · Sedang Dilayan: <b>${servingCode}</b> · <b>${activeItem.ahead}</b> di hadapan (~<b>${estWait}</b> min)`;
 
   const vqPill = document.getElementById('vqStatusPill');
   const stMap = {
@@ -2660,42 +3441,36 @@ function renderQueueViews() {
   vqPill.textContent = stMap[currentLang][activeItem.status] || activeItem.status;
   vqPill.className = 'status-pill ' + (activeItem.status === 'Called' || activeItem.status === 'Serving' ? 'st-serving' : activeItem.status === 'Completed' ? 'st-completed' : activeItem.status === 'Cancelled' ? 'st-cancelled' : 'st-waiting');
 
-  document.getElementById('ciQueueDisplay').textContent = activeUser.arrival === 'Checked-in' ? activeUser.queueNo : notCheckedLabel;
-  document.getElementById('ciDeptCounter').textContent = `${clinicName(activeUser.deptKey)} · ${clinicCounter(activeUser.deptKey)}`;
-
-  const lblPat = currentLang === 'zh' ? '病人' : currentLang === 'en' ? 'Patient' : 'Pesakit';
-  const lblCli = currentLang === 'zh' ? '诊室' : currentLang === 'en' ? 'Clinic' : 'Klinik';
-  document.getElementById('patientCheckinInfoBox').innerHTML = `
-    <b>${lblPat}:</b> ${activeUser.name} <span class="gender-tag">${genderLabel(activeUser.gender)}</span> (${activeUser.patientId})<br>
-    <b>${lblCli}:</b> ${clinicName(activeUser.deptKey)} (${clinicCounter(activeUser.deptKey)})<br>
-    ${statusBadge(activeUser.arrival)}
-  `;
-}
-
-function simulateQueueStep() {
-  if (!activeUser) return;
-  const tracked = getTrackedQueueItems();
-  const item = tracked.find(t => t.no === selectedQueueTicketNo) || tracked[0];
-  if (item) {
-    if (item.ahead > 0) {
-      const step = Math.min(3, item.ahead);
-      item.ahead -= step;
-      item.servingNum += step;
-    } else {
-      item.status = 'Called';
-    }
-    if (item.patient === activeUser.name) {
-      activeUser.ahead = item.ahead;
-      activeUser.servingNum = item.servingNum;
-      activeUser.status = item.status;
-    }
-    document.getElementById('vqUpdated').textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-    renderQueueViews();
+  const unableBtn = document.getElementById('vqUnableBtn');
+  if (unableBtn) {
+    const uKey = `vq-unable-${activeItem.apptId}`;
+    unableBtn.className = getCancelButtonClass(uKey, 'btn btn-red');
+    unableBtn.textContent = getCancelButtonText(uKey, i18n[currentLang].btnUnableAttend);
   }
 }
 
-function unableToAttend() {
-  updatePatientArrival('Cancelled');
+function simulateQueueStep() {
+  clearPendingCancel();
+  const tracked = getTrackedQueueItems();
+  const item = tracked.find(t => t.no === selectedQueueTicketNo) || tracked[0];
+  if (item) {
+    const step = item.ahead > 0 ? Math.min(2, item.ahead) : 0;
+    state.queueList.forEach(q => {
+      if (q.deptKey === item.deptKey && (q.status === 'Waiting' || q.status === 'Called' || q.status === 'Serving')) {
+        if (q.ahead > 0 && step > 0) {
+          const dStep = Math.min(step, q.ahead);
+          q.ahead -= dStep;
+          q.servingNum += dStep;
+        }
+      }
+    });
+    if (item.ahead === 0 && item.status === 'Waiting') {
+      item.status = 'Called';
+    }
+    document.getElementById('vqUpdated').textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    saveToStorage();
+    renderQueueViews();
+  }
 }
 
 function selectIndoorZone(zoneKey, btn) {
@@ -2753,15 +3528,15 @@ function renderStaffViews() {
 
   document.getElementById('staffScopeBanner').innerHTML = `<b>${activeUser.name}</b> (${genderLabel(activeUser.gender)}) · <b>${clinicName(key)}</b> (${clinicCounter(key)}) · ${currentLang === 'zh' ? '诊室总候诊：' : currentLang === 'en' ? 'Clinic waiting: ' : 'Menunggu klinik: '}<b>${metrics.waitingCount}</b> ${patUnit}`;
 
-  const myAppts = state.appointments.filter(a => a.status !== 'Cancelled' && isItemForCurrentStaff(a));
+  const myAppts = state.appointments.filter(a => a.status === 'Confirmed' && isItemForCurrentStaff(a));
   const verifyBtnTxt = currentLang === 'zh' ? '✓ 签到并派号' : currentLang === 'en' ? '✓ Check-in' : '✓ Check-in';
 
   document.getElementById('staffCheckinTable').innerHTML = myAppts.length === 0
-    ? `<tr><td colspan="6" class="muted">${currentLang === 'zh' ? '暂无分配给您的病人' : currentLang === 'en' ? 'No patients assigned to you' : 'Tiada pesakit diagihkan kepada anda'}</td></tr>`
+    ? `<tr><td colspan="6" class="muted">${currentLang === 'zh' ? '暂无已确认分配给您的病人' : currentLang === 'en' ? 'No confirmed patients assigned to you yet' : 'Tiada pesakit disahkan untuk anda'}</td></tr>`
     : myAppts.map(a => `
       <tr>
         <td><b>${a.id}</b></td>
-        <td>${a.patient} <span class="gender-tag">${genderLabel(a.patientGender)}</span></td>
+        <td>${a.patient} <span class="gender-tag">${genderLabel(a.patientGender)}</span> ${severityBadge(a.severity)}</td>
         <td>${clinicName(a.deptKey)} · ${a.time}</td>
         <td>${statusBadge(a.arrival)}</td>
         <td><b>${a.queueNo}</b></td>
@@ -2783,38 +3558,41 @@ function renderStaffViews() {
 
   document.getElementById('staffActiveQueueTable').innerHTML = activeQueues.length === 0
     ? `<tr><td colspan="5" class="muted">${currentLang === 'zh' ? '暂无您的排队病人' : currentLang === 'en' ? 'No active queue patients for you' : 'Tiada giliran aktif untuk anda'}</td></tr>`
-    : activeQueues.map(item => `
-      <tr>
-        <td><b>${item.no}</b></td>
-        <td>${item.patient}</td>
-        <td>${clinicName(item.deptKey)} · ${clinicCounter(item.deptKey)}</td>
-        <td>${statusBadge(item.status)}</td>
-        <td>
-          <button class="btn btn-amber btn-sm" onclick="staffUpdateQueue('${item.no}', 'Called')">${qBtns[0]}</button>
-          <button class="btn btn-primary btn-sm" onclick="staffUpdateQueue('${item.no}', 'Serving')">${qBtns[1]}</button>
-          <button class="btn btn-green btn-sm" onclick="staffUpdateQueue('${item.no}', 'Completed')">${qBtns[2]}</button>
-          <button class="btn btn-red btn-sm" onclick="staffUpdateQueue('${item.no}', 'Missed')">${qBtns[3]}</button>
-        </td>
-      </tr>
-    `).join('');
+    : activeQueues.map(item => {
+      const mKey = `staff-missed-${item.no}`;
+      return `
+        <tr>
+          <td><b>${item.no}</b></td>
+          <td>${item.patient} ${severityBadge(item.severity || 'Mild')}</td>
+          <td>${clinicName(item.deptKey)} · ${clinicCounter(item.deptKey)}</td>
+          <td>${statusBadge(item.status)}</td>
+          <td>
+            <button class="btn btn-amber btn-sm" onclick="staffUpdateQueue('${item.no}', 'Called')">${qBtns[0]}</button>
+            <button class="btn btn-primary btn-sm" onclick="staffUpdateQueue('${item.no}', 'Serving')">${qBtns[1]}</button>
+            <button class="btn btn-green btn-sm" onclick="staffUpdateQueue('${item.no}', 'Completed')">${qBtns[2]}</button>
+            <button class="${getCancelButtonClass(mKey)}" onclick="requestStaffMissedQueue('${item.no}')">${getCancelButtonText(mKey, qBtns[3])}</button>
+          </td>
+        </tr>
+      `;
+    }).join('');
 
   document.getElementById('staffCompletedQueueTable').innerHTML = finishedQueues.length === 0
     ? `<tr><td colspan="4" class="muted">—</td></tr>`
     : finishedQueues.map(item => `
       <tr>
         <td><b>${item.no}</b></td>
-        <td>${item.patient}</td>
+        <td>${item.patient} ${severityBadge(item.severity || 'Mild')}</td>
         <td>${clinicName(item.deptKey)} · ${clinicCounter(item.deptKey)}</td>
         <td>${statusBadge(item.status)}</td>
       </tr>
     `).join('');
 
   document.getElementById('staffTodayTable').innerHTML = myAppts.length === 0
-    ? `<tr><td colspan="5" class="muted">${currentLang === 'zh' ? '暂无分配给您的今日预约' : currentLang === 'en' ? 'No appointments assigned to you today' : 'Tiada temujanji untuk anda hari ini'}</td></tr>`
+    ? `<tr><td colspan="5" class="muted">${currentLang === 'zh' ? '暂无分配给您的今日已确认预约' : currentLang === 'en' ? 'No confirmed appointments assigned to you today' : 'Tiada temujanji disahkan untuk anda hari ini'}</td></tr>`
     : myAppts.map(a => `
       <tr>
         <td><b>${a.id}</b></td>
-        <td>${a.patient} <span class="gender-tag">${genderLabel(a.patientGender)}</span></td>
+        <td>${a.patient} <span class="gender-tag">${genderLabel(a.patientGender)}</span> ${severityBadge(a.severity)}</td>
         <td>${clinicName(a.deptKey)}</td>
         <td>${a.time}</td>
         <td>${statusBadge(a.arrival)}</td>
@@ -2824,29 +3602,18 @@ function renderStaffViews() {
 
 function staffVerifyCheckin(id) {
   const appt = state.appointments.find(a => a.id === id);
-  if (appt) {
+  if (appt && appt.status === 'Confirmed') {
     appt.arrival = 'Checked-in';
-    appt.status = 'Confirmed';
-    if (appt.queueNo === '-') appt.queueNo = appt.deptKey.slice(0,2).toUpperCase() + Math.floor(10 + Math.random() * 80);
-    const docName = (appt.matchedDoc && appt.matchedDoc !== '-') ? appt.matchedDoc : (activeUser ? activeUser.name : '-');
-    const docGen = appt.matchedDocGender || (activeUser ? activeUser.gender : null);
-    if (!state.queueList.find(q => q.no === appt.queueNo)) {
-      state.queueList.push({
-        no: appt.queueNo,
-        patient: appt.patient,
-        deptKey: appt.deptKey,
-        assignedDoc: docName,
-        assignedDocGender: docGen,
-        status: 'Waiting',
-        ahead: 6,
-        servingNum: 10
-      });
-    }
     renderAll();
   }
 }
 
+function requestStaffMissedQueue(qNo) {
+  triggerTwoStepCancel(`staff-missed-${qNo}`, () => staffUpdateQueue(qNo, 'Missed'));
+}
+
 function staffUpdateQueue(qNo, newStatus) {
+  clearPendingCancel();
   const item = state.queueList.find(q => q.no === qNo);
   if (item) {
     item.status = newStatus;
@@ -2854,6 +3621,11 @@ function staffUpdateQueue(qNo, newStatus) {
       const appt = state.appointments.find(a => a.queueNo === qNo);
       if (appt) appt.status = newStatus === 'Completed' ? 'Completed' : 'Cancelled';
     }
+    toast(newStatus === 'Completed'
+      ? (currentLang === 'zh' ? `已完成 ${qNo}（${item.patient}），该病人可再次预约` : currentLang === 'en' ? `Completed ${qNo} (${item.patient}); eligible to book again` : `Selesai ${qNo} (${item.patient}); boleh menempah lagi`)
+      : newStatus === 'Missed'
+      ? (currentLang === 'zh' ? `已标记 ${qNo} 为“已过号”` : currentLang === 'en' ? `Marked ${qNo} as Missed` : `${qNo} ditandakan Terlepas`)
+      : (currentLang === 'zh' ? `已更新 ${qNo} 状态` : currentLang === 'en' ? `Updated ${qNo}` : `Status ${qNo} dikemas kini`));
     renderAll();
   }
 }
@@ -2872,122 +3644,441 @@ function renderAdminStaffTable() {
   `).join('');
 }
 
-function generatePharmTicket() {
-  const d = document.getElementById('pharmDate').value;
-  const s = document.getElementById('pharmSlot').value;
-  const rx = document.getElementById('rxRef').value;
-  document.getElementById('pharmTicketBox').classList.remove('hidden');
-  document.getElementById('pharmTicketMeta').innerHTML = `<b>${rx}</b> · ${d} · ${s}`;
+/* ==================== FAST-TRACK PHARMACY (LIGHTWEIGHT REALISTIC) ==================== */
+function applyPharmPreset(rxNo, noteMs, noteEn, noteZh) {
+  const rxInput = document.getElementById('rxRef');
+  const noteInput = document.getElementById('pharmMedNote');
+  if (rxInput) rxInput.value = rxNo;
+  if (noteInput) {
+    noteInput.value = currentLang === 'zh' ? noteZh : currentLang === 'en' ? noteEn : noteMs;
+  }
 }
 
-function renderFamilyView() {
-  const famBtns = {
-    ms: ['Tempah Untuk Ahli Ini', 'Semak Giliran', 'Buang'],
-    en: ['Book For Member', 'Check Queue', 'Remove'],
-    zh: ['帮 TA 预约', '查看排队', '移除']
-  }[currentLang];
-  const authLbl = currentLang === 'zh' ? '已授权' : currentLang === 'en' ? 'Authorised' : 'Dibenarkan';
-  const arrMap = {
-    ms: { 'Not Arrived': 'Belum Tiba', 'Checked-in': 'Sudah Tiba', Cancelled: 'Dibatalkan' },
-    en: { 'Not Arrived': 'Not Arrived', 'Checked-in': 'Checked-in', Cancelled: 'Cancelled' },
-    zh: { 'Not Arrived': '还未到', 'Checked-in': '已到院', Cancelled: '已取消' }
-  }[currentLang];
+function renderPharmacyView() {
+  if (!activeUser || activeUser.role !== 'patient') return;
 
-  document.getElementById('familyList').innerHTML = state.family.map((f, idx) => `
-    <div class="list-row">
-      <div style="display:flex;align-items:center;gap:12px">
-        <div class="avatar" style="background:#e0e7ff;color:#4338ca">${f.name.slice(0,2).toUpperCase()}</div>
-        <div>
-          <b>${f.name}</b> <span class="gender-tag">${genderLabel(f.gender)}</span> <span class="muted">(${i18n[currentLang][f.relKey]} · ${f.ic})</span>
-          <div class="muted">${f.nextApptDate} · ${clinicName(f.deptKey)} · <b>${arrMap[f.arrival]}</b> (${f.time})</div>
-        </div>
-      </div>
-      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-        <span class="status-pill st-confirmed">${authLbl}</span>
-        <button class="btn btn-primary btn-sm" onclick="bookForFamilyMember('${f.name}','${f.gender}')">📅 ${famBtns[0]}</button>
-        <button class="btn btn-outline btn-sm" onclick="openMemberQueue('${f.name}')">🎟️ ${famBtns[1]}</button>
-        <button class="btn btn-outline btn-sm" onclick="removeFamily(${idx})">${famBtns[2]}</button>
-      </div>
-    </div>
-  `).join('');
-}
+  const summaryBox = document.getElementById('pharmLiveSummaryBox');
+  const chipsBox = document.getElementById('pharmPresetChips');
+  const recipientSel = document.getElementById('pharmRecipientSelect');
+  const listBox = document.getElementById('pharmTicketList');
+  if (!summaryBox || !chipsBox || !recipientSel || !listBox) return;
 
-function bookForFamilyMember(memberName, memberGender) {
-  bookingForDependent = { name: memberName, gender: memberGender };
-  document.getElementById('bkPatientName').value = memberName;
-  document.getElementById('bkPatientGender').value = memberGender;
-  navTo('p-booking');
-  evaluateTriageRules();
-  toast(currentLang === 'zh'
-    ? `已切换为帮 ${memberName} 预约`
+  const myTickets = state.pharmTickets.filter(t => t.ownerUsername === activeUser.name && t.status !== 'Cancelled');
+  const activeReady = myTickets.filter(t => t.status === 'Ready');
+  const lobbyWaiting = 2 + activeReady.length;
+  const estMins = lobbyWaiting * 3;
+
+  summaryBox.innerHTML = currentLang === 'zh'
+    ? `✅ <b>复诊长期药核验说明：</b> 仅适用于持有<b>复诊重复处方编号（Repeat Prescription）</b>的慢性病/长期用药病人；当前快速药房窗口仅有 <b>${lobbyWaiting}</b> 人等候（预计约 <b>${estMins} 分钟</b>内直接领药）。`
     : currentLang === 'en'
-    ? `Switched to booking for ${memberName}`
-    : `Beralih ke tempahan untuk ${memberName}`);
+    ? `✅ <b>Repeat Prescription Check:</b> Exclusively for follow-up patients holding a valid <b>Repeat Prescription Ref No.</b>; fast-track pharmacy currently has <b>${lobbyWaiting}</b> waiting (~<b>${estMins} min</b> express pickup).`
+    : `✅ <b>Semakan Preskripsi Ulangan:</b> Khusus untuk pesakit susulan dengan <b>No. Rujukan Preskripsi Ulangan</b>; kaunter ekspres farmasi kini mempunyai <b>${lobbyWaiting}</b> menunggu (~<b>${estMins} min</b> pengambilan pantas).`;
+
+  const presets = [
+    {
+      rx: 'RX-HSB-88412',
+      ms: 'Ubat darah tinggi & kolesterol (1 bulan)',
+      en: 'Hypertension & cholesterol repeat supply (1 month)',
+      zh: '高血压与降血脂长期药（1个月药量）',
+      lbl: currentLang === 'zh' ? '💊 样例1：高血压/血脂复诊药 (RX-HSB-88412)' : currentLang === 'en' ? '💊 Sample 1: Hypertension Repeat Rx (RX-HSB-88412)' : '💊 Contoh 1: Ubat Darah Tinggi (RX-HSB-88412)'
+    },
+    {
+      rx: 'RX-HSB-90215',
+      ms: 'Ubat kawalan kencing manis (bekalan susulan)',
+      en: 'Diabetes maintenance medication (follow-up refill)',
+      zh: '糖尿病控制长期药（复诊续药）',
+      lbl: currentLang === 'zh' ? '💊 样例2：糖尿病复诊长期药 (RX-HSB-90215)' : currentLang === 'en' ? '💊 Sample 2: Diabetes Repeat Rx (RX-HSB-90215)' : '💊 Contoh 2: Ubat Kencing Manis (RX-HSB-90215)'
+    }
+  ];
+
+  chipsBox.innerHTML = presets.map(p =>
+    `<button type="button" class="chip" onclick="applyPharmPreset('${p.rx}','${p.ms}','${p.en}','${p.zh}')">${p.lbl}</button>`
+  ).join('');
+
+  const prevRecipient = recipientSel.value;
+  const selfOpt = `<option value="SELF">${activeUser.name} (${currentLang === 'zh' ? '本人' : currentLang === 'en' ? 'Self' : 'Sendiri'} · IC: ${activeUser.ic})</option>`;
+  const famOpts = state.family.map(f =>
+    `<option value="${f.id}">${f.name} (${i18n[currentLang][f.relKey]} · IC: ${f.ic})</option>`
+  ).join('');
+  recipientSel.innerHTML = selfOpt + famOpts;
+  if (prevRecipient && Array.from(recipientSel.options).some(o => o.value === prevRecipient)) {
+    recipientSel.value = prevRecipient;
+  }
+
+  if (myTickets.length === 0) {
+    listBox.innerHTML = `<p class="muted">${
+      currentLang === 'zh'
+        ? '暂无长期药快取凭证。请在上方确认领药人与复诊处方编号后点击生成。'
+        : currentLang === 'en'
+        ? 'No repeat medication pickup tickets yet. Select recipient and prescription ref above to book.'
+        : 'Tiada tiket pengambilan ubat ulangan lagi. Pilih penerima dan rujukan preskripsi di atas.'
+    }</p>`;
+    return;
+  }
+
+  const collectBtnLbl = currentLang === 'zh' ? '✓ 已在窗口领药' : currentLang === 'en' ? '✓ Mark Collected' : '✓ Telah Diambil';
+  const cancelBaseLbl = currentLang === 'zh' ? '取消' : currentLang === 'en' ? 'Cancel' : 'Batal';
+
+  listBox.innerHTML = myTickets.map(t => {
+    const isCollected = t.status === 'Collected';
+    const stHtml = isCollected
+      ? `<span class="status-pill st-completed">${currentLang === 'zh' ? '已领药' : currentLang === 'en' ? 'Collected' : 'Telah Diambil'}</span>`
+      : `<span class="status-pill st-confirmed">${currentLang === 'zh' ? '待窗口领药' : currentLang === 'en' ? 'Ready for Pickup' : 'Sedia Diambil'}</span>`;
+    const cKey = `pharm-cancel-${t.ticketNo}`;
+
+    return `
+      <div class="pharm-card ${isCollected ? 'collected' : ''}">
+        <div style="display:flex;align-items:center;gap:12px">
+          <div class="qr"></div>
+          <div style="min-width:0;flex:1">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">
+              <strong style="font-size:17px;color:var(--navy)">${t.ticketNo}</strong>
+              ${stHtml}
+            </div>
+            <div style="font-size:12px;margin-top:3px"><b>${t.recipientName}</b> <span class="muted">(IC: ${t.recipientIc})</span></div>
+            <div class="muted">Rx: <b>${t.rx}</b> · ${t.date} · <b>${t.slot}</b></div>
+            <div class="muted">${t.counter}</div>
+            ${t.note ? `<div class="muted" style="margin-top:2px;color:#0f766e">💊 ${t.note}</div>` : ''}
+          </div>
+        </div>
+        ${!isCollected ? `
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button type="button" class="btn btn-green btn-sm" onclick="markPharmTicketCollected('${t.ticketNo}')">${collectBtnLbl}</button>
+            <button type="button" class="${getCancelButtonClass(cKey)}" onclick="requestCancelPharmTicket('${t.ticketNo}')">${getCancelButtonText(cKey, cancelBaseLbl)}</button>
+          </div>
+        ` : ''}
+      </div>
+    `;
+  }).join('');
 }
 
-function openMemberQueue(memberName) {
-  const qItem = state.queueList.find(q => q.patient === memberName);
-  if (qItem) selectedQueueTicketNo = qItem.no;
-  navTo('p-queue');
+function generatePharmTicket() {
+  if (!activeUser || activeUser.role !== 'patient') return;
+  const rx = (document.getElementById('rxRef')?.value || '').trim();
+  const note = (document.getElementById('pharmMedNote')?.value || '').trim();
+  const date = document.getElementById('pharmDate')?.value || '2026-12-10';
+  const slot = document.getElementById('pharmSlot')?.value || '09:00 AM – 09:30 AM';
+  const counter = document.getElementById('pharmCounterSelect')?.value || '';
+  const recipientVal = document.getElementById('pharmRecipientSelect')?.value || 'SELF';
+
+  if (!rx || rx.length < 4) {
+    toast(currentLang === 'zh'
+      ? '请输入有效的复诊重复处方编号（例如 RX-HSB-88412）'
+      : currentLang === 'en'
+      ? 'Please enter a valid Repeat Prescription Ref No. (e.g. RX-HSB-88412)'
+      : 'Sila masukkan No. Rujukan Preskripsi Ulangan yang sah (cth: RX-HSB-88412)');
+    return;
+  }
+
+  let recipientName = activeUser.name;
+  let recipientIc = activeUser.ic;
+  let recipientId = 'SELF';
+
+  if (recipientVal !== 'SELF') {
+    const fam = state.family.find(f => f.id === recipientVal);
+    if (fam) {
+      recipientName = fam.name;
+      recipientIc = fam.ic;
+      recipientId = fam.id;
+    }
+  }
+
+  const dupReady = state.pharmTickets.find(t =>
+    t.ownerUsername === activeUser.name &&
+    t.recipientId === recipientId &&
+    t.status === 'Ready'
+  );
+  if (dupReady) {
+    toast(currentLang === 'zh'
+      ? `${recipientName} 已有待领药凭证 ${dupReady.ticketNo}，请先完成领药或取消后再约`
+      : currentLang === 'en'
+      ? `${recipientName} already has active pickup ticket ${dupReady.ticketNo}`
+      : `${recipientName} sudah mempunyai tiket aktif ${dupReady.ticketNo}`);
+    return;
+  }
+
+  const ticketNo = allocateNextPharmNo();
+  state.pharmTickets.unshift({
+    ticketNo,
+    ownerUsername: activeUser.name,
+    recipientId,
+    recipientName,
+    recipientIc,
+    rx,
+    note,
+    date,
+    slot,
+    counter,
+    status: 'Ready'
+  });
+
+  toast(currentLang === 'zh'
+    ? `已生成快速药房取药凭证 ${ticketNo}（${recipientName}）`
+    : currentLang === 'en'
+    ? `Fast-Track Pharmacy Ticket ${ticketNo} generated for ${recipientName}`
+    : `Tiket Farmasi Fast-Track ${ticketNo} dijana untuk ${recipientName}`);
+
+  renderAll();
+}
+
+function markPharmTicketCollected(ticketNo) {
+  const t = state.pharmTickets.find(x => x.ticketNo === ticketNo);
+  if (t) {
+    t.status = 'Collected';
+    toast(currentLang === 'zh'
+      ? `凭证 ${ticketNo} 已完成领药`
+      : currentLang === 'en'
+      ? `Ticket ${ticketNo} marked as collected`
+      : `Tiket ${ticketNo} ditandakan telah diambil`);
+    renderAll();
+  }
+}
+
+function requestCancelPharmTicket(ticketNo) {
+  triggerTwoStepCancel(`pharm-cancel-${ticketNo}`, () => {
+    const t = state.pharmTickets.find(x => x.ticketNo === ticketNo);
+    if (t) {
+      t.status = 'Cancelled';
+      toast(currentLang === 'zh'
+        ? `已取消快速领药凭证 ${ticketNo}`
+        : currentLang === 'en'
+        ? `Cancelled pickup ticket ${ticketNo}`
+        : `Tiket ${ticketNo} telah dibatalkan`);
+      renderAll();
+    }
+  });
+}
+
+/* ==================== FAMILY PASS (WITH EDIT & REMOVE) ==================== */
+function renderFamilyView() {
+  const dict = i18n[currentLang];
+  const bookForBtn = currentLang === 'zh' ? '帮 TA 预约 →' : currentLang === 'en' ? 'Book For Member →' : 'Tempah Untuk Ahli Ini →';
+  const editBtnLbl = currentLang === 'zh' ? '✏️ 编辑' : currentLang === 'en' ? '✏️ Edit' : '✏️ Edit';
+  const removeBtnBaseLbl = currentLang === 'zh' ? '移除' : currentLang === 'en' ? 'Remove' : 'Buang';
+
+  document.getElementById('familyList').innerHTML = state.family.length === 0
+    ? `<p class="muted">${currentLang === 'zh' ? '暂无已绑定家属。' : currentLang === 'en' ? 'No family members registered yet.' : 'Tiada ahli keluarga berdaftar lagi.'}</p>`
+    : state.family.map((m, i) => {
+      const mId = m.id || `FAM-${i + 1}`;
+      m.id = mId;
+      const activeForMember = getActiveBookingForPerson(m.name, {
+        isDependent: true,
+        dependentId: mId,
+        dependentIc: m.ic,
+        selfName: activeUser ? activeUser.name : '',
+        selfIc: activeUser ? activeUser.ic : ''
+      });
+      const rKey = `fam-remove-${mId}`;
+
+      return `
+        <div class="list-row">
+          <div>
+            <b>${m.name}</b> <span class="gender-tag">${genderLabel(m.gender)}</span> <span class="muted">(${dict[m.relKey]})</span>
+            ${activeForMember ? `<span class="status-pill st-pending">${currentLang === 'zh' ? `当前有预约 ${activeForMember.id}` : currentLang === 'en' ? `Active ${activeForMember.id}` : `Aktif ${activeForMember.id}`}</span>` : ''}
+            <div class="muted">IC / MyKid: ${m.ic}</div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button type="button" class="btn btn-primary btn-sm" onclick="bookForFamilyMember(${i})">${bookForBtn}</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="openEditFamilyMember('${mId}')">${editBtnLbl}</button>
+            <button type="button" class="${getCancelButtonClass(rKey)}" onclick="requestRemoveFamilyMember('${mId}')">${getCancelButtonText(rKey, removeBtnBaseLbl)}</button>
+          </div>
+        </div>
+      `;
+    }).join('');
+}
+
+function openEditFamilyMember(mId) {
+  clearPendingCancel();
+  const member = state.family.find(f => f.id === mId);
+  if (!member) return;
+  editingFamilyId = mId;
+
+  const box = document.getElementById('editFamilyBox');
+  const nameInp = document.getElementById('editFamName');
+  const icInp = document.getElementById('editFamIc');
+  const genSel = document.getElementById('editFamGender');
+  const relSel = document.getElementById('editFamRel');
+
+  if (nameInp) nameInp.value = member.name;
+  if (icInp) icInp.value = member.ic;
+  if (genSel) genSel.value = member.gender || 'female';
+  if (relSel) relSel.value = member.relKey || 'relParent';
+  if (box) box.classList.remove('hidden');
+}
+
+function closeEditFamily() {
+  editingFamilyId = null;
+  document.getElementById('editFamilyBox')?.classList.add('hidden');
+}
+
+function saveEditedFamilyMember() {
+  if (!editingFamilyId) return;
+  const member = state.family.find(f => f.id === editingFamilyId);
+  if (!member) return;
+
+  const newName = (document.getElementById('editFamName')?.value || '').trim();
+  const newIcInput = (document.getElementById('editFamIc')?.value || '').trim();
+  const newGender = document.getElementById('editFamGender')?.value || 'female';
+  const newRel = document.getElementById('editFamRel')?.value || 'relParent';
+
+  if (!isValidPatientName(newName)) {
+    toast(currentLang === 'zh'
+      ? '请输入有效的家属姓名'
+      : currentLang === 'en'
+      ? 'Please enter a valid family member name'
+      : 'Sila masukkan nama ahli keluarga yang sah');
+    return;
+  }
+
+  const newIc = newIcInput || member.ic || generateRandomDemoIc();
+  member.name = newName;
+  member.ic = newIc;
+  member.gender = newGender;
+  member.relKey = newRel;
+
+  // Sync active appointments, queues & pharmacy tickets belonging to this dependent
+  state.appointments.forEach(a => {
+    if (a.isDependent && a.dependentId === member.id) {
+      a.patient = newName;
+      a.patientIc = newIc;
+      a.patientGender = newGender;
+    }
+  });
+  state.queueList.forEach(q => {
+    if (q.dependentId === member.id) {
+      q.patient = newName;
+    }
+  });
+  state.pharmTickets.forEach(t => {
+    if (t.recipientId === member.id) {
+      t.recipientName = newName;
+      t.recipientIc = newIc;
+    }
+  });
+
+  if (bookingForDependent && bookingForDependent.id === member.id) {
+    bookingForDependent = { ...member };
+    const bkNameEl = document.getElementById('bkPatientName');
+    const bkGenEl = document.getElementById('bkPatientGender');
+    if (bkNameEl) bkNameEl.value = newName;
+    if (bkGenEl) bkGenEl.value = newGender;
+  }
+
+  closeEditFamily();
+  toast(currentLang === 'zh'
+    ? `已更新家属资料：${newName}`
+    : currentLang === 'en'
+    ? `Updated family member: ${newName}`
+    : `Maklumat ahli keluarga dikemas kini: ${newName}`);
+  renderAll();
+}
+
+function requestRemoveFamilyMember(mId) {
+  const member = state.family.find(f => f.id === mId);
+  if (!member) return;
+
+  const activeForMember = getActiveBookingForPerson(member.name, {
+    isDependent: true,
+    dependentId: mId,
+    dependentIc: member.ic,
+    selfName: activeUser ? activeUser.name : '',
+    selfIc: activeUser ? activeUser.ic : ''
+  });
+
+  if (activeForMember) {
+    toast(currentLang === 'zh'
+      ? `${member.name} 当前仍有未完成预约（${activeForMember.id}），请先在“我的预约”中取消后再移除`
+      : currentLang === 'en'
+      ? `${member.name} has active booking ${activeForMember.id}; cancel it first before removing`
+      : `${member.name} mempunyai tempahan aktif ${activeForMember.id}; batalkan dahulu sebelum membuang`);
+    return;
+  }
+
+  triggerTwoStepCancel(`fam-remove-${mId}`, () => {
+    state.family = state.family.filter(f => f.id !== mId);
+    if (editingFamilyId === mId) closeEditFamily();
+    if (bookingForDependent && bookingForDependent.id === mId) {
+      bookingForDependent = null;
+      if (activeUser) {
+        document.getElementById('bkPatientName').value = activeUser.name;
+      }
+    }
+    toast(currentLang === 'zh'
+      ? `已移除家属：${member.name}`
+      : currentLang === 'en'
+      ? `Removed family member: ${member.name}`
+      : `Ahli keluarga dibuang: ${member.name}`);
+    renderAll();
+  });
+}
+
+function bookForFamilyMember(idx) {
+  clearPendingCancel();
+  const member = state.family[idx];
+  if (!member) return;
+  bookingForDependent = { ...member };
+  navTo('p-booking');
+  document.getElementById('bkPatientName').value = member.name;
+  document.getElementById('bkPatientGender').value = member.gender;
+  document.getElementById('bkDoctorPref').value = member.gender;
+  populateDoctorOptions();
+  renderBookingTargetBanner();
+  renderBookingPreview();
 }
 
 function addFamilyMember() {
+  clearPendingCancel();
   const name = document.getElementById('famName').value.trim();
-  const ic = document.getElementById('famIc').value.trim() || '600101-02-5000';
+  const icInput = document.getElementById('famIc').value.trim();
   const gender = document.getElementById('famGender').value;
   const relKey = document.getElementById('famRel').value;
-  if (!name) return;
-  state.family.push({ name, gender, ic, relKey, nextApptDate: '2026-12-10', deptKey: 'outpt', arrival: 'Not Arrived', time: '10:30 AM' });
+  if (!isValidPatientName(name)) {
+    toast(currentLang === 'zh'
+      ? '请输入有效的家属姓名'
+      : currentLang === 'en'
+      ? 'Please enter a valid family member name'
+      : 'Sila masukkan nama ahli keluarga yang sah');
+    return;
+  }
+  const ic = icInput || generateRandomDemoIc();
+  const newFamId = 'FAM-' + Date.now() + '-' + Math.floor(10 + Math.random() * 89);
+  state.family.push({ id: newFamId, name, ic, gender, relKey });
   document.getElementById('famName').value = '';
   document.getElementById('famIc').value = '';
-  renderFamilyView();
-}
-
-function removeFamily(idx) {
-  state.family.splice(idx, 1);
-  renderFamilyView();
+  toast(currentLang === 'zh'
+    ? `已成功绑定家属：${name}`
+    : currentLang === 'en'
+    ? `Registered family member: ${name}`
+    : `Berjaya mendaftar ahli keluarga: ${name}`);
+  renderAll();
 }
 
 function saveProfileChanges() {
   if (!activeUser || activeUser.role !== 'patient') return;
   const newName = document.getElementById('profNameInput').value.trim();
   const newGender = document.getElementById('profGenderSelect').value;
-  if (!newName) return;
-
-  const oldName = activeUser.name;
-  activeUser.name = newName;
+  if (isValidPatientName(newName)) activeUser.name = newName;
   activeUser.gender = newGender;
-
-  document.getElementById('userAvatar').textContent = newName.slice(0, 2).toUpperCase();
-  document.getElementById('userName').textContent = newName;
-  state.appointments.forEach(a => {
-    if (a.patient === oldName) {
-      a.patient = newName;
-      a.patientGender = newGender;
-    }
-  });
-  state.queueList.forEach(q => { if (q.patient === oldName) q.patient = newName; });
-
+  document.getElementById('userName').textContent = activeUser.name;
+  document.getElementById('userAvatar').textContent = activeUser.name.slice(0, 2).toUpperCase();
   applyLanguage();
   renderAll();
 }
 
 function renderNotifications() {
-  document.getElementById('patientNotifList').innerHTML = state.notifications.slice(0, 4).map(n => `
+  document.getElementById('patientNotifList').innerHTML = state.notifications.map(n => `
     <div class="list-row">
-      <div>
-        <b style="font-size:12px">${msgText(n.titleKey)}</b>
-        <div class="muted">${msgText(n.msgKey)}</div>
-      </div>
-      <span class="muted" style="white-space:nowrap">${msgText(n.timeKey)}</span>
+      <div><b>${msgText(n.titleKey)}</b><div class="muted">${msgText(n.msgKey)}</div></div>
+      <span class="muted">${msgText(n.timeKey)}</span>
     </div>
   `).join('');
 }
 
+loadFromStorage();
 selectLoginRole('patient');
 applyLanguage();
+renderSlotGrid();
 populateDoctorOptions();
-evaluateTriageRules();
 renderAll();
 </script>
 </body>
